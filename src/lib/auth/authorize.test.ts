@@ -107,8 +107,29 @@ describe("parseAccess", () => {
 
 describe("navFor", () => {
   it("only offers pages the person can open", () => {
-    expect(navFor(clientOfA).map((i) => i.href)).toEqual(["/", "/accounts"]);
+    // Accounts is reachable but not a nav item, so a client with just
+    // accounts.view sees only Home.
+    expect(navFor(clientOfA).map((i) => i.href)).toEqual(["/"]);
     expect(navFor(noPermissions).map((i) => i.href)).toEqual(["/"]);
     expect(navFor(SIGNED_OUT)).toEqual([]);
+  });
+
+  it("offers each product page the person's permissions unlock, in registry order", () => {
+    const staff = signedIn({
+      kind: "staff",
+      role: "account_manager",
+      permissions: ["accounts.view", "delivery.view", "delivery.edit", "performance.view", "approvals.view"],
+    });
+    expect(navFor(staff).map((i) => i.href)).toEqual([
+      "/",
+      "/work",
+      "/organic-social",
+      "/campaigns",
+      "/scope",
+      "/reports",
+      "/team",
+      "/people",
+      "/approvers",
+    ]);
   });
 });

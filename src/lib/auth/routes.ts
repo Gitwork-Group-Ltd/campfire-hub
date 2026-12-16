@@ -38,11 +38,21 @@ export type NavItem = { label: string };
 type Registry = Record<string, { rule: RouteEntry; nav?: NavItem }>;
 
 export const ROUTES = {
-  // Pages
+  // Pages — top navigation. The order here is the order in the nav.
   "/": { rule: { access: "signedIn" }, nav: { label: "Home" } },
+  "/work": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Work" } },
+  "/organic-social": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Organic social" } },
+  "/campaigns": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Campaigns" } },
+  "/scope": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Scope & delivery" } },
+  "/reports": { rule: { access: "permission", permission: "performance.view" }, nav: { label: "Reports" } },
+  "/team": { rule: { access: "permission", permission: "delivery.edit" }, nav: { label: "Team" } },
+  "/people": { rule: { access: "permission", permission: "delivery.edit" }, nav: { label: "People" } },
+  "/approvers": { rule: { access: "permission", permission: "approvals.view" }, nav: { label: "Approvers" } },
+
+  // Pages — reachable, but not shown in the top nav.
   "/sign-in": { rule: { access: "public" } },
   "/no-access": { rule: { access: "public" } },
-  "/accounts": { rule: { access: "permission", permission: "accounts.view" }, nav: { label: "Accounts" } },
+  "/accounts": { rule: { access: "permission", permission: "accounts.view" } },
   "/accounts/[accountId]": { rule: { access: "permission", permission: "accounts.view" } },
 
   // Route handlers

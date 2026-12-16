@@ -1,41 +1,32 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { SignOutButton } from "@/components/sign-out-button";
-import { getAuthState, requirePage } from "@/lib/auth/guard";
-import { navFor } from "@/lib/auth/nav";
+import { HomeClient } from "@/components/home-client";
+import { HomeStaff } from "@/components/home-staff";
+import { HubShell } from "@/components/hub-shell";
+import { requirePage } from "@/lib/auth/guard";
 
 export default function HomePage() {
   return (
-    <main className="page">
-      <Suspense fallback={<p>Loading…</p>}>
-        <Home />
-      </Suspense>
-    </main>
+    <Suspense fallback={<HomeLoading />}>
+      <Home />
+    </Suspense>
   );
 }
 
 async function Home() {
   const access = await requirePage("/");
-  const nav = navFor(await getAuthState());
-
   return (
-    <div className="stack">
-      <h1 className="page-title">Hello{access.fullName ? `, ${access.fullName}` : ""}</h1>
-      <p className="caption">
-        Signed in as {access.email} ({access.role.replace("_", " ")})
-      </p>
-      <nav aria-label="Main" className="card">
-        <ul className="list">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div>
-        <SignOutButton />
-      </div>
+    <HubShell access={access} current="/">
+      {access.kind === "staff" ? <HomeStaff access={access} /> : <HomeClient access={access} />}
+    </HubShell>
+  );
+}
+
+function HomeLoading() {
+  return (
+    <div className="hub">
+      <main className="hub-main">
+        <p className="hub-muted">Loading…</p>
+      </main>
     </div>
   );
 }

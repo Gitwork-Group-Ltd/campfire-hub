@@ -34,9 +34,10 @@ insert into public.profiles (id, email, full_name, role_id) values
   ('00000000-0000-4000-a000-000000000002', 'am@example.com',         'Amir Manager',       'account_manager'),
   ('00000000-0000-4000-a000-000000000003', 'client-one@example.com', 'Cleo Client-One',    'client_admin'),
   ('00000000-0000-4000-a000-000000000004', 'client-two@example.com', 'Theo Client-Two',    'client_user'),
-  -- The hidden demo entry (clicking the logo) signs in as this user. Client
-  -- user, member of the demo account only, can manage nothing.
-  ('00000000-0000-4000-a000-0000000000d0', 'demo@example.com',       'Demo Viewer',        'client_user');
+  -- The hidden demo entry (clicking the logo) signs in as this user. A staff
+  -- account manager so the demo shows the full staff hub, but assigned to the
+  -- demo brand only (no see-all), so it still sees nothing beyond the demo.
+  ('00000000-0000-4000-a000-0000000000d0', 'demo@example.com',       'Demo Viewer',        'account_manager');
 
 insert into public.accounts (id, name, is_demo) values
   ('00000000-0000-4000-b000-000000000001', 'Test Client One', false),

@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-dm-sans",
+});
+
+// Stands in for the brand's Awesome Serif (not freely available). Instrument
+// Serif is the display fallback named in DESIGN.md's --cf-font-serif stack.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={dmSans.variable}>
+    <html lang="en-GB" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
       <body>{children}</body>
     </html>
   );

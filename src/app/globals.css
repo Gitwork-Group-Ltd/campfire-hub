@@ -56,6 +56,16 @@
 :root {
   /* DM Sans is self-hosted by next/font (see layout.tsx), which gives it its own family name. */
   --cf-font-sans: var(--font-dm-sans), Arial, sans-serif;
+  /* Display serif: Instrument Serif stands in for Awesome Serif until the brand font is added. */
+  --cf-font-serif: var(--font-instrument-serif), "Instrument Serif", "Times New Roman", serif;
+
+  /* Dark-surface helpers for the signed-in hub (Ink background). Derived from
+   * palette tokens only. Raised with design: see ONBOARDING.md. */
+  --cf-on-dark: var(--cf-paper);
+  --cf-on-dark-secondary: color-mix(in srgb, #F6F3F0 65%, transparent);
+  --cf-on-dark-muted: color-mix(in srgb, #F6F3F0 45%, transparent);
+  --cf-border-on-dark: color-mix(in srgb, #FFFFFF 12%, transparent);
+  --cf-surface-dark-2: color-mix(in srgb, #2F2B2D 55%, #1B0D02);
 
   --cf-alert-error-bg: #FEF2F2;
   --cf-alert-error-text: #991B1B;
@@ -306,4 +316,362 @@ a {
   cursor: pointer;
   font: inherit;
   color: inherit;
+}
+
+/* ===========================================================================
+ * The signed-in hub: a dark shell (Ink) with the top navigation. Tokens only.
+ * ======================================================================== */
+
+.hub {
+  min-height: 100vh;
+  background: var(--cf-ink);
+  color: var(--cf-on-dark);
+}
+
+.hub-header {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-4) var(--cf-space-8);
+  flex-wrap: wrap;
+}
+
+.hub-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+.hub-flame {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.hub-wordmark {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cf-on-dark);
+}
+
+.hub-wordmark .is-muted {
+  color: var(--cf-on-dark-secondary);
+  font-weight: 500;
+}
+
+.hub-scope {
+  padding: var(--cf-space-2) var(--cf-space-4);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  margin-left: auto;
+}
+
+.hub-tag {
+  padding: var(--cf-space-2) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-surface-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+  color: var(--cf-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Top nav */
+.hub-nav {
+  display: flex;
+  gap: var(--cf-space-1);
+  flex-wrap: wrap;
+  margin: 0 var(--cf-space-8);
+  padding: var(--cf-space-1);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-pill);
+  width: fit-content;
+  max-width: calc(100% - var(--cf-space-16));
+}
+
+.hub-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--cf-space-4);
+  border-radius: var(--cf-radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cf-on-dark-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hub-nav a:hover {
+  color: var(--cf-on-dark);
+}
+
+.hub-nav a[aria-current="page"] {
+  background: var(--cf-orange);
+  color: var(--cf-ink);
+}
+
+/* Main column */
+.hub-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--cf-space-8);
+}
+
+.hub-breadcrumb {
+  display: inline-block;
+  margin-bottom: var(--cf-space-5);
+  padding: var(--cf-space-2) var(--cf-space-4);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-greeting {
+  margin: 0 0 var(--cf-space-2);
+  font-family: var(--cf-font-serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--cf-on-dark-secondary);
+}
+
+/* Hero headline. 56px is on the type scale (DESIGN.md §type); its usage note
+ * reserves it for marketing, so this product use is flagged for design. */
+.hub-hero {
+  margin: 0 0 var(--cf-space-3);
+  font-family: var(--cf-font-serif);
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 400;
+  color: var(--cf-on-dark);
+}
+
+@media (max-width: 700px) {
+  .hub-hero {
+    font-size: 40px;
+  }
+}
+
+.hub-hero .accent {
+  color: var(--cf-orange);
+}
+
+.hub-subline {
+  margin: 0;
+  color: var(--cf-on-dark-secondary);
+  font-size: 14px;
+}
+
+/* Cards on dark */
+.hub-card {
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+  padding: var(--cf-space-6);
+}
+
+.hub-card-label {
+  margin: 0 0 var(--cf-space-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-figure {
+  font-family: var(--cf-font-serif);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--cf-on-dark);
+}
+
+.hub-figure .unit {
+  font-size: 28px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-muted {
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-link {
+  color: var(--cf-orange);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hub-link:hover {
+  text-decoration: underline;
+}
+
+/* Layout helpers */
+.hub-grid {
+  display: grid;
+  gap: var(--cf-space-5);
+}
+
+.hub-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.hub-grid-hero {
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .hub-grid-3,
+  .hub-grid-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hub-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  flex-wrap: wrap;
+}
+
+.hub-section-gap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-8);
+}
+
+/* Brand filter pills */
+.hub-pills {
+  display: flex;
+  gap: var(--cf-space-2);
+  flex-wrap: wrap;
+}
+
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  min-height: 40px;
+  padding: 0 var(--cf-space-4);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  color: var(--cf-on-dark-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hub-pill.is-active {
+  background: var(--cf-orange);
+  border-color: transparent;
+  color: var(--cf-ink);
+}
+
+.hub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-on-dark-muted);
+}
+
+/* Working-days dots */
+.hub-days {
+  display: flex;
+  gap: var(--cf-space-1);
+  flex-wrap: wrap;
+  margin: var(--cf-space-2) 0 var(--cf-space-4);
+}
+
+.hub-day {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--cf-radius-pill);
+  border: 1px solid var(--cf-orange);
+}
+
+.hub-day.is-done {
+  background: var(--cf-orange);
+}
+
+/* Progress bar */
+.hub-bar {
+  height: 8px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  overflow: hidden;
+}
+
+.hub-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--cf-orange);
+}
+
+/* A labelled "in build" chip for pages still being fitted out */
+.hub-chip {
+  display: inline-block;
+  padding: var(--cf-space-1) var(--cf-space-3);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+  color: var(--cf-on-dark-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hub-page-title {
+  margin: 0 0 var(--cf-space-2);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--cf-on-dark);
+}
+
+.hub-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--cf-space-5);
+  border-radius: var(--cf-radius-pill);
+  border: 1px solid var(--cf-border-on-dark);
+  background: transparent;
+  color: var(--cf-on-dark);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hub-btn-ghost:hover {
+  background: color-mix(in srgb, #FFFFFF 10%, transparent);
 }
