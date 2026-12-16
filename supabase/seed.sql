@@ -15,6 +15,13 @@ insert into auth.users (
   ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-000000000004', 'authenticated', 'authenticated', 'client-two@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-0000000000d0', 'authenticated', 'authenticated', 'demo@example.com',          now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
 
+-- The demo user gets a password so the hidden demo login (server-side) can sign in.
+-- This is a demo-only credential for an account of made-up data; it is never shown
+-- to the browser. Keep DEMO_LOGIN_PASSWORD in env matching this value.
+update auth.users
+  set encrypted_password = extensions.crypt('demo-hub-local-2026', extensions.gen_salt('bf'))
+  where email = 'demo@example.com';
+
 insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
 select gen_random_uuid(), id, id::text, 'email',
        jsonb_build_object('sub', id::text, 'email', email, 'email_verified', true),

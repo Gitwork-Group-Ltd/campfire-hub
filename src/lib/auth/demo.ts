@@ -12,9 +12,9 @@ import "server-only";
  *     environment that holds, or will hold, real client data.
  *   - It only ever signs in DEMO_LOGIN_EMAIL, a client user who belongs to the
  *     demo account alone and can manage nothing.
- *   - The 6-digit code is made and checked on the server for that one click.
- *     Nothing is hardcoded in the page and no code is shown, so there is no
- *     standing credential to find or share.
+ *   - The sign-in happens on the server with a password kept in server env
+ *     (DEMO_LOGIN_PASSWORD), never sent to the browser, so there is no
+ *     credential in the page to find or share.
  *
  * It is NOT a real access control: anyone who finds the click can enter the
  * demo. That is the point, and it is why the demo account must never hold real
@@ -26,4 +26,8 @@ export function isDemoLoginEnabled(): boolean {
 
 export function demoLoginEmail(): string {
   return process.env.DEMO_LOGIN_EMAIL ?? "demo@example.com";
+}
+
+export function demoLoginPassword(): string | null {
+  return process.env.DEMO_LOGIN_PASSWORD ?? null;
 }
