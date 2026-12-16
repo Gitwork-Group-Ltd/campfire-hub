@@ -33,8 +33,7 @@ npm run db:start
 ```
 
 When it finishes it prints a block of URLs and keys. You need two of them:
-`API_URL` and `PUBLISHABLE_KEY` (and `SECRET_KEY` for the demo login and tests).
-You can reprint them any time with:
+`API_URL` and `PUBLISHABLE_KEY`. You can reprint them any time with:
 
 ```bash
 npx supabase status -o env
@@ -50,9 +49,9 @@ Then fill in `.env.local`:
 
 - `NEXT_PUBLIC_SUPABASE_URL` → the `API_URL` (usually `http://127.0.0.1:54321`).
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` → the `PUBLISHABLE_KEY`.
-- `SUPABASE_SECRET_KEY` → the `SECRET_KEY` (server only; never prefixed
-  `NEXT_PUBLIC`). Used by the demo login and the database tests.
 - `DEMO_LOGIN_ENABLED=true` to try the hidden demo entry locally.
+- `DEMO_LOGIN_PASSWORD` is already set to match the demo user in the seed; leave
+  it as is for local.
 
 `.env.local` is git-ignored. Never commit it.
 
@@ -110,7 +109,6 @@ src/
     supabase/
       server.ts            Supabase client for server code (respects RLS).
       browser.ts           Supabase client for sign-in in the browser.
-      admin.ts             Service-key client (server only, demo login only).
 supabase/
   migrations/              The schema: roles, permissions, accounts, RLS.
   seed.sql                 Local made-up data. No real client ever.
