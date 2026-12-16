@@ -1,0 +1,309 @@
+/*
+ * Campfire design tokens. Copied verbatim from DESIGN.md ("CSS variables").
+ * DESIGN.md is the source of truth: change it there first, then here.
+ * Use var(--cf-…) everywhere. No raw hex values anywhere else in the app.
+ */
+:root {
+  /* Brand */
+  --cf-orange: #FF7700;
+  --cf-orange-ember: #EF680E;
+  --cf-orange-300: #FFA21A;
+  --cf-orange-text: #C2410C;
+  --cf-ink: #1B0D02;
+  --cf-ink-secondary: #6B6560;
+  --cf-ink-muted: #888079;
+  /* Neutrals */
+  --cf-paper: #F6F3F0;
+  --cf-light-200: #FAF7F4;
+  --cf-light-300: #F5F0EC;
+  --cf-light-400: #EBE4DE;
+  --cf-white: #FFFFFF;
+  --cf-surface-dark: #2F2B2D;
+  --cf-border: color-mix(in srgb, #1B0D02 20%, transparent);
+  /* Products */
+  --cf-spark: #FF7700;
+  --cf-beacon: #FD4634;
+  --cf-creator-lab: #8B2CE2;
+  --cf-vibecheck: #2361CE;
+  /* Type */
+  --cf-font-sans: "DM Sans", Arial, sans-serif;
+  --cf-font-serif: "Awesome Serif", "Instrument Serif", "Times New Roman", serif;
+  /* Shape */
+  --cf-radius-sm: 8px;
+  --cf-radius-md: 20px;
+  --cf-radius-lg: 40px;
+  --cf-radius-pill: 9999px;
+  /* Spacing (4px base) */
+  --cf-space-1: 4px;
+  --cf-space-2: 8px;
+  --cf-space-3: 12px;
+  --cf-space-4: 16px;
+  --cf-space-5: 20px;
+  --cf-space-6: 24px;
+  --cf-space-8: 32px;
+  --cf-space-10: 40px;
+  --cf-space-12: 48px;
+  --cf-space-16: 64px;
+  /* Elevation */
+  --cf-shadow-float: 0 10px 15px -3px rgb(27 13 2 / 0.08), 0 4px 6px -4px rgb(27 13 2 / 0.06);
+  --cf-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #1B0D02;
+}
+
+/*
+ * Hub additions. Values come from DESIGN.md tables that have no CSS variable
+ * of their own (Alerts, Buttons). Raised with design: see ONBOARDING.md.
+ */
+:root {
+  /* DM Sans is self-hosted by next/font (see layout.tsx), which gives it its own family name. */
+  --cf-font-sans: var(--font-dm-sans), Arial, sans-serif;
+
+  --cf-alert-error-bg: #FEF2F2;
+  --cf-alert-error-text: #991B1B;
+  --cf-alert-error-border: #FECACA;
+  --cf-alert-success-bg: #F0FDF4;
+  --cf-alert-success-text: #166534;
+  --cf-alert-success-border: #BBF7D0;
+  --cf-destructive: #B91C1C;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cf-paper);
+  color: var(--cf-ink);
+  font-family: var(--cf-font-sans);
+  /* Body */
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.57;
+}
+
+a {
+  color: var(--cf-orange-text);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--cf-focus-ring);
+}
+
+/* Type scale (product UI roles only) */
+.page-title {
+  margin: 0 0 var(--cf-space-6);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  margin: 0 0 var(--cf-space-3);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.44;
+}
+
+.body-large {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.caption {
+  color: var(--cf-ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.33;
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 24px;
+  }
+}
+
+/* Layout */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--cf-space-8) var(--cf-space-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+
+/* Cards are flat with a 1px border (DESIGN.md, Elevation). */
+.card {
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  padding: var(--cf-space-6);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--cf-light-400);
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--cf-space-2) 0;
+  font-weight: 500;
+}
+
+/* Buttons: DESIGN.md variants only */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--cf-space-6);
+  border: none;
+  border-radius: var(--cf-radius-pill);
+  font-family: inherit;
+  /* Label */
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.43;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  background: var(--cf-light-300);
+  color: var(--cf-ink-muted);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--cf-ink);
+  color: var(--cf-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--cf-surface-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cf-ink);
+  border: 1px solid var(--cf-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--cf-light-300);
+}
+
+/* Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.input {
+  min-height: 44px;
+  padding: 0 var(--cf-space-3);
+  background: var(--cf-white);
+  color: var(--cf-ink);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.input:hover {
+  border-color: var(--cf-ink-muted);
+}
+
+.input:focus-visible {
+  border-color: var(--cf-ink);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--cf-destructive);
+}
+
+.input:disabled {
+  background: var(--cf-light-300);
+  color: var(--cf-ink-muted);
+  cursor: not-allowed;
+}
+
+/* Alerts */
+.alert {
+  padding: var(--cf-space-3) var(--cf-space-4);
+  border-radius: var(--cf-radius-sm);
+}
+
+.alert-error {
+  background: var(--cf-alert-error-bg);
+  color: var(--cf-alert-error-text);
+  border: 1px solid var(--cf-alert-error-border);
+}
+
+.alert-success {
+  background: var(--cf-alert-success-bg);
+  color: var(--cf-alert-success-text);
+  border: 1px solid var(--cf-alert-success-border);
+}
+
+/* Empty state */
+.empty {
+  background: var(--cf-white);
+  border: 1px dashed var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  padding: var(--cf-space-8);
+  text-align: center;
+}
+
+.narrow {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Sign-in wordmark. Stands in for the official logo SVG until it is added. */
+.wordmark {
+  display: inline-block;
+  font-family: var(--cf-font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--cf-ink);
+}
+
+.wordmark-button {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
