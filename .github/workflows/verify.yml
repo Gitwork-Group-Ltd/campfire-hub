@@ -1,0 +1,45 @@
+name: Verify
+
+# Runs the same checks as `npm run verify`, on every pull request and on the
+# development branch. The database tests that prove client isolation run here
+# too, against a real local Supabase stack.
+
+on:
+  pull_request:
+  push:
+    branches: [claude/kind-ramanujan-4de8qd]
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start Supabase
+        run: npx supabase start -x studio,realtime,storage-api,imgproxy,inbucket,vector,edge-runtime
+
+      - name: Verify
+        run: npm run verify
+        env:
+          # Build and runtime need these; values are the Supabase local defaults.
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          # Database tests must run in CI, never silently skip.
+          VERIFY_REQUIRE_DB: "true"
+
+      - name: Stop Supabase
+        if: always()
+        run: npx supabase stop --no-backup
