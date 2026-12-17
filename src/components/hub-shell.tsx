@@ -71,6 +71,12 @@ export function HubShell({
       </aside>
 
       <div className="hub-content">
+        {access.seeAllAccounts ? null : (
+          <div className="hub-demo-banner">
+            <strong>Demo</strong>
+            <span>Made-up data for showing Hub. No real client is named here.</span>
+          </div>
+        )}
         <main className="hub-main">{children}</main>
       </div>
     </div>

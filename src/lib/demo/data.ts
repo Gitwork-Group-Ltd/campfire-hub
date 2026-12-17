@@ -160,6 +160,69 @@ export type Approval = {
   status: { label: string; tone: Tone };
 };
 
+export type Tool = {
+  name: string;
+  category: string;
+  signIn: string;
+  scope: string;
+  status: { label: string; tone: Tone };
+};
+
+export const TOOLS: Tool[] = [
+  { name: "CreatorLab", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" } },
+  { name: "Later", category: "Creative", signIn: "Shared login", scope: "All clients", status: { label: "Live", tone: "ok" } },
+  { name: "Frame.io", category: "Creative", signIn: "Ask your account manager", scope: "Per account", status: { label: "Live", tone: "ok" } },
+  { name: "Slack Connect", category: "Comms", signIn: "Invite only", scope: "Per account", status: { label: "Live", tone: "ok" } },
+  { name: "Google Drive", category: "Creative", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" } },
+  { name: "Xero", category: "Finance", signIn: "Google SSO", scope: "Campfire only", status: { label: "Live", tone: "ok" } },
+  { name: "Brandwatch", category: "Reporting", signIn: "Ask your account manager", scope: "Campfire only", status: { label: "Coming soon", tone: "warn" } },
+];
+
+export type Integration = {
+  name: string;
+  kind: string;
+  scope: string;
+  status: { label: string; tone: Tone };
+  detail: string;
+};
+
+export const INTEGRATIONS: Integration[] = [
+  { name: "CreatorLab API", kind: "Performance data", scope: "Workspace", status: { label: "Connected", tone: "ok" }, detail: "Server-side. Last sync 12 min ago." },
+  { name: "Slack", kind: "Comms", scope: "Workspace", status: { label: "Connected", tone: "ok" }, detail: "Posts approval alerts to #campfire." },
+  { name: "Google Drive", kind: "Files", scope: "Workspace", status: { label: "Connected", tone: "ok" }, detail: "Shared drive per account." },
+  { name: "Meta Ads — Lumen Beauty", kind: "Ad platform", scope: "Account", status: { label: "Needs reconnect", tone: "warn" }, detail: "Token expires in 2 days." },
+  { name: "Xero", kind: "Accounting", scope: "Workspace", status: { label: "Not connected", tone: "neutral" }, detail: "For invoices and spend." },
+  { name: "TikTok Ads — Vera Wilde", kind: "Ad platform", scope: "Account", status: { label: "Failing", tone: "bad" }, detail: "Last sync failed 3h ago." },
+];
+
+export type ApiKey = {
+  label: string;
+  prefix: string;
+  owner: string;
+  lastUsed: string;
+  status: { label: string; tone: Tone };
+};
+
+export const API_KEYS: ApiKey[] = [
+  { label: "Scoro sync", prefix: "cfh_live_9f2…", owner: "Priya Nair", lastUsed: "2 min ago", status: { label: "Active", tone: "ok" } },
+  { label: "Reporting export", prefix: "cfh_live_4ab…", owner: "Automation", lastUsed: "Yesterday", status: { label: "Active", tone: "ok" } },
+  { label: "Old Zapier hook", prefix: "cfh_live_71c…", owner: "Tom Fisher", lastUsed: "41 days ago", status: { label: "Revoked", tone: "bad" } },
+];
+
+export type FeatureToggle = {
+  id: string;
+  name: string;
+  detail: string;
+  on: boolean;
+};
+
+export const FEATURES: FeatureToggle[] = [
+  { id: "performance", name: "Performance", detail: "CreatorLab figures on the account.", on: true },
+  { id: "tools", name: "Tools", detail: "The tools repository per account.", on: true },
+  { id: "invoices", name: "Invoices", detail: "Client-visible invoices and spend.", on: false },
+  { id: "integrations", name: "Integrations", detail: "Per-account service connections.", on: true },
+];
+
 export const APPROVALS: Approval[] = [
   { item: "Bold lip, 6 ways — carousel", brand: "vera", type: "Organic post", submitted: "2h ago", waitingOn: "Sofia Renn", status: { label: "Waiting", tone: "warn" } },
   { item: "January kit — trail reel", brand: "fieldday", type: "Organic post", submitted: "5h ago", waitingOn: "Henry Clarke", status: { label: "Waiting", tone: "warn" } },

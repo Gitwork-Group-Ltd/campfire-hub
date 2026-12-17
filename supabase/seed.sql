@@ -39,6 +39,14 @@ insert into public.profiles (id, email, full_name, role_id) values
   -- demo brand only (no see-all), so it still sees nothing beyond the demo.
   ('00000000-0000-4000-a000-0000000000d0', 'demo@example.com',       'Demo Viewer',        'account_manager');
 
+-- The demo represents a full Campfire view for pitching, so grant it the admin
+-- product permissions on top of its role (the plan's "role, then exceptions").
+-- It still has no accounts.seeAll, so its account scope stays the demo brand
+-- only and client isolation is unchanged.
+update public.profiles
+  set permission_grants = array['integrations.manage', 'api.keys', 'demo.manage', 'tools.manage']
+  where email = 'demo@example.com';
+
 insert into public.accounts (id, name, is_demo) values
   ('00000000-0000-4000-b000-000000000001', 'Test Client One', false),
   ('00000000-0000-4000-b000-000000000002', 'Test Client Two', false),
