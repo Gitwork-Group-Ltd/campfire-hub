@@ -70,20 +70,34 @@ export const CAMPAIGNS: Campaign[] = [
 ];
 
 export type Post = {
-  when: string;
+  // Day of the month in the calendar's month (December 2026).
+  day: number;
+  time: string;
   brand: string;
   platform: string;
   caption: string;
   status: { label: string; tone: Tone };
 };
 
+// The calendar month the Organic social page renders.
+export const CALENDAR_YEAR = 2026;
+export const CALENDAR_MONTH = 11; // zero-based: December
+
 export const POSTS: Post[] = [
-  { when: "Today · 17:00", brand: "lumen", platform: "Instagram", caption: "Behind the glow — winter shoot diary", status: { label: "Scheduled", tone: "neutral" } },
-  { when: "Tomorrow · 12:30", brand: "harbour", platform: "TikTok", caption: "3 gifts under £30 that never miss", status: { label: "Scheduled", tone: "neutral" } },
-  { when: "Thu · 09:00", brand: "vera", platform: "Instagram", caption: "The bold lip, 6 ways", status: { label: "Needs approval", tone: "warn" } },
-  { when: "Thu · 18:00", brand: "norr", platform: "TikTok", caption: "Quiet luxury starts at home", status: { label: "Draft", tone: "neutral" } },
-  { when: "Fri · 11:00", brand: "ode", platform: "YouTube", caption: "Studio Sessions — ep. 04", status: { label: "Approved", tone: "ok" } },
-  { when: "Mon · 08:00", brand: "fieldday", platform: "Instagram", caption: "Trail-tested: the January kit", status: { label: "Needs approval", tone: "warn" } },
+  { day: 1, time: "09:00", brand: "lumen", platform: "Instagram", caption: "Advent countdown — day one", status: { label: "Published", tone: "accent" } },
+  { day: 2, time: "17:00", brand: "harbour", platform: "TikTok", caption: "Gift guide teaser", status: { label: "Published", tone: "accent" } },
+  { day: 4, time: "12:30", brand: "vera", platform: "Instagram", caption: "The bold lip, 6 ways", status: { label: "Published", tone: "accent" } },
+  { day: 8, time: "08:00", brand: "ode", platform: "YouTube", caption: "Studio Sessions — ep. 03", status: { label: "Published", tone: "accent" } },
+  { day: 10, time: "18:00", brand: "norr", platform: "TikTok", caption: "Quiet luxury at home", status: { label: "Published", tone: "accent" } },
+  { day: 15, time: "11:00", brand: "fieldday", platform: "Instagram", caption: "Trail-tested: winter kit", status: { label: "Published", tone: "accent" } },
+  { day: 17, time: "17:00", brand: "lumen", platform: "Instagram", caption: "Behind the glow — shoot diary", status: { label: "Scheduled", tone: "neutral" } },
+  { day: 17, time: "19:30", brand: "harbour", platform: "TikTok", caption: "Last-minute gifts under £30", status: { label: "Scheduled", tone: "neutral" } },
+  { day: 18, time: "12:30", brand: "vera", platform: "Instagram", caption: "Party edit — swatch reel", status: { label: "Needs approval", tone: "warn" } },
+  { day: 19, time: "09:00", brand: "norr", platform: "TikTok", caption: "Hosting, the slow way", status: { label: "Draft", tone: "neutral" } },
+  { day: 22, time: "11:00", brand: "ode", platform: "YouTube", caption: "Studio Sessions — ep. 04", status: { label: "Approved", tone: "ok" } },
+  { day: 23, time: "08:00", brand: "fieldday", platform: "Instagram", caption: "The January kit, pre-order", status: { label: "Needs approval", tone: "warn" } },
+  { day: 29, time: "10:00", brand: "lumen", platform: "TikTok", caption: "New year, new routine", status: { label: "Draft", tone: "neutral" } },
+  { day: 31, time: "16:00", brand: "harbour", platform: "Instagram", caption: "Year in gifting — recap", status: { label: "Scheduled", tone: "neutral" } },
 ];
 
 export type Report = {

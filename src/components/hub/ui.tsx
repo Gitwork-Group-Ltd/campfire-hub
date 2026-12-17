@@ -1,3 +1,4 @@
+import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
 import Link from "next/link";
 import type { Tone } from "@/lib/demo/data";
 
@@ -167,6 +168,7 @@ type ButtonProps = {
   /** If given, renders a link styled as a button. */
   href?: string;
   type?: "button" | "submit";
+  onClick?: () => void;
 };
 
 /**
@@ -174,19 +176,19 @@ type ButtonProps = {
  * `href` is set. Use `variant="solid"` for the primary action on a view, at
  * most one per view.
  */
-export function Button({ children, variant = "ghost", size = "md", href, type = "button" }: ButtonProps) {
+export function Button({ children, variant = "ghost", size = "md", href, type = "button", onClick }: ButtonProps) {
   const cls = [variant === "solid" ? "hub-btn-solid" : "hub-btn-ghost", size === "sm" ? "hub-btn-sm" : ""]
     .filter(Boolean)
     .join(" ");
   if (href) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} onClick={onClick}>
         {children}
       </Link>
     );
   }
   return (
-    <button type={type} className={cls}>
+    <button type={type} className={cls} onClick={onClick}>
       {children}
     </button>
   );
@@ -273,4 +275,249 @@ export function Avatar({ initials }: { initials: string }) {
       {initials}
     </span>
   );
+}
+
+// --- Forms -----------------------------------------------------------------
+
+/** A labelled form control. Wrap an Input, Textarea or Select; the label is linked by nesting. */
+export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <label className="hub-field">
+      <span className="hub-field-label">{label}</span>
+      {children}
+      {hint ? <span className="hub-field-hint">{hint}</span> : null}
+    </label>
+  );
+}
+
+export function Input({ className, ...rest }: React.InputHTMLAttributes<HTMLInputElement>) {
+  return <input className={["hub-input", className].filter(Boolean).join(" ")} {...rest} />;
+}
+
+export function Textarea({ className, rows = 4, ...rest }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea className={["hub-input", className].filter(Boolean).join(" ")} rows={rows} {...rest} />;
+}
+
+export function Select({ className, children, ...rest }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <select className={["hub-select", className].filter(Boolean).join(" ")} {...rest}>
+      {children}
+    </select>
+  );
+}
+
+// --- Feedback --------------------------------------------------------------
+
+const ALERT_ICON = {
+  info: Info,
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  danger: XCircle,
+} as const;
+
+export type AlertTone = keyof typeof ALERT_ICON;
+
+/** A banner callout. Use sparingly, for something the reader must notice. */
+export function Alert({ tone = "info", title, children }: { tone?: AlertTone; title?: string; children?: React.ReactNode }) {
+  const Icon = ALERT_ICON[tone];
+  return (
+    <div className={`hub-alert hub-alert-${tone}`} role="status">
+      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+      <div>
+        {title ? <p className="hub-alert-title">{title}</p> : null}
+        {children ? <div className="hub-alert-body">{children}</div> : null}
+      </div>
+    </div>
+  );
+}
+
+// --- Figures & charts ------------------------------------------------------
+
+/**
+ * A big, figure-led number for the top of a dashboard. The hero stat, with an
+ * optional unit, a percent chip and a sub-line. Lead with these instead of a
+ * table when the story is a few key numbers.
+ */
+export function Figure({
+  label,
+  value,
+  unit,
+  pct,
+  note,
+  tone = "accent",
+}: {
+  label: string;
+  value: string;
+  unit?: string;
+  pct?: number;
+  note?: string;
+  tone?: Tone;
+}) {
+  return (
+    <div className="hub-figblock">
+      <p className="hub-card-label">{label}</p>
+      <p className={`hub-figure tone-text-${tone}`}>
+        {value}
+        {unit ? <span className="unit">{unit}</span> : null}
+        {pct !== undefined ? <span className="hub-figure-pct">{pct}%</span> : null}
+      </p>
+      {note ? <p className="hub-subline" style={{ margin: 0 }}>{note}</p> : null}
+    </div>
+  );
+}
+
+export type BarSegment = { value: number; tone: Tone; label: string };
+
+/**
+ * A single stacked progress bar with a legend, for "x of y" splits (confirmed
+ * vs pending, spent vs budget). An optional marker shows where a target sits.
+ * One clear bar reads faster than a table of the same numbers.
+ */
+export function StackedBar({ segments, markerPct, caption }: { segments: BarSegment[]; markerPct?: number; caption?: string }) {
+  const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
+  return (
+    <div className="hub-stacked">
+      <div className="hub-stacked-track">
+        {segments.map((s) => (
+          <span
+            key={s.label}
+            className={`tone-fill-${s.tone}`}
+            style={{ width: `${(s.value / total) * 100}%` }}
+          />
+        ))}
+        {markerPct !== undefined ? (
+          <span className="hub-stacked-marker" style={{ left: `${Math.max(0, Math.min(100, markerPct))}%` }} aria-hidden="true" />
+        ) : null}
+      </div>
+      <div className="hub-stacked-legend">
+        {segments.map((s) => (
+          <span key={s.label} className="hub-legend-item">
+            <span className={`hub-legend-dot tone-fill-${s.tone}`} aria-hidden="true" />
+            {s.label}
+          </span>
+        ))}
+      </div>
+      {caption ? <p className="hub-subline" style={{ margin: 0 }}>{caption}</p> : null}
+    </div>
+  );
+}
+
+export type TimelineStep = { label: string; state: string; tone: Tone; active?: boolean };
+
+/** A horizontal strip of periods (months, stages), one highlighted. Scrolls on small screens. */
+export function Timeline({ steps }: { steps: TimelineStep[] }) {
+  return (
+    <div className="hub-timeline">
+      {steps.map((s) => (
+        <div key={s.label} className={`hub-timeline-step${s.active ? " is-active" : ""}`}>
+          <span className="hub-timeline-label">{s.label}</span>
+          <span className={`hub-timeline-state tone-text-${s.tone}`}>
+            <span className={`hub-dot tone-fill-${s.tone}`} aria-hidden="true" />
+            {s.state}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// --- Page scaffolding ------------------------------------------------------
+
+/**
+ * The big page title the whole hub leads with: an eyebrow tag, the serif title
+ * with its bracket motif, and optional right-aligned actions (a toggle, a
+ * button). Use this once at the top of a page, not PageHeader.
+ */
+export function HeroHeader({
+  eyebrow,
+  title,
+  actions,
+}: {
+  eyebrow?: string;
+  title: string;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div className="hub-herohead">
+      <div>
+        {eyebrow ? <span className="hub-breadcrumb">{eyebrow}</span> : null}
+        <h1 className="hub-hero-title-wrap">
+          <span className="hub-hero-title">{title}</span>
+        </h1>
+      </div>
+      {actions ? <div className="hub-hero-actions">{actions}</div> : null}
+    </div>
+  );
+}
+
+/** A quiet, full-width note under a page title. For a rule or a "who sees this". */
+export function InfoBanner({ children }: { children: React.ReactNode }) {
+  return <div className="hub-note">{children}</div>;
+}
+
+export type FilterChip = { label: string; count?: number; active?: boolean };
+
+/** A row of filter chips with counts, one active. Presentational in the demo. */
+export function FilterChips({ items }: { items: FilterChip[] }) {
+  return (
+    <div className="hub-chiprow">
+      {items.map((i) => (
+        <span key={i.label} className={`hub-fchip${i.active ? " is-active" : ""}`}>
+          {i.label}
+          {i.count !== undefined ? <span className="hub-fchip-count">{i.count}</span> : null}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A person as a card: avatar, name, role and an optional sub-line. */
+export function PersonCard({
+  initials,
+  name,
+  role,
+  note,
+  badge,
+}: {
+  initials: string;
+  name: string;
+  role: string;
+  note?: React.ReactNode;
+  badge?: React.ReactNode;
+}) {
+  return (
+    <div className="hub-card hub-person">
+      <div className="hub-person-head">
+        <Avatar initials={initials} />
+        <div style={{ minWidth: 0 }}>
+          <p className="hub-cell-strong" style={{ margin: 0 }}>{name}</p>
+          <p className="hub-subline" style={{ margin: "2px 0 0" }}>{role}</p>
+        </div>
+        {badge ? <div style={{ marginLeft: "auto" }}>{badge}</div> : null}
+      </div>
+      {note ? <p className="hub-subline" style={{ margin: 0 }}>{note}</p> : null}
+    </div>
+  );
+}
+
+/** The page footer. One line, three parts. Rendered once in the hub layout. */
+export function Footer() {
+  return (
+    <footer className="hub-footer">
+      <span>Campfire Hub · Demo</span>
+      <span>Confidential</span>
+      <span>Data stored in London, UK · Every figure shows its source and when it was last updated.</span>
+    </footer>
+  );
+}
+
+/** Make initials from a name. */
+export function initialsOf(name: string): string {
+  const parts = name.split(/\s+/).filter(Boolean);
+  return (parts.length >= 2 ? parts[0][0] + parts[1][0] : name.slice(0, 2)).toUpperCase();
+}
+
+/** The standard red/amber/green tone for a 0–100 progress figure. */
+export function brandMeterTone(pct: number): Tone {
+  return pct >= 70 ? "ok" : pct >= 40 ? "warn" : "bad";
 }

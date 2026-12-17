@@ -1267,3 +1267,742 @@ a {
 .hub-tool-link:hover svg {
   color: var(--cf-orange);
 }
+
+/* ======================================================================
+   Component library additions: forms, feedback, figures, tabs, modal
+   ====================================================================== */
+
+/* ---- Forms ---- */
+.hub-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.hub-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-field-hint {
+  font-size: 12px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-input,
+.hub-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--cf-space-4);
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark);
+  color: var(--cf-on-dark);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+textarea.hub-input {
+  min-height: 0;
+  padding: var(--cf-space-3) var(--cf-space-4);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.hub-input::placeholder {
+  color: var(--cf-on-dark-muted);
+}
+
+.hub-input:focus,
+.hub-select:focus {
+  outline: none;
+  border-color: var(--cf-orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-orange) 22%, transparent);
+}
+
+.hub-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--cf-on-dark-secondary) 50%),
+    linear-gradient(135deg, var(--cf-on-dark-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* ---- Alert ---- */
+.hub-alert {
+  display: flex;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4) var(--cf-space-5);
+  border-radius: var(--cf-radius-md);
+  border: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark);
+}
+
+.hub-alert > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-alert-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-alert-body {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-alert-success {
+  border-color: color-mix(in srgb, var(--cf-status-ok) 45%, transparent);
+}
+.hub-alert-success > svg {
+  color: var(--cf-status-ok);
+}
+.hub-alert-warning {
+  border-color: color-mix(in srgb, var(--cf-status-warn) 45%, transparent);
+}
+.hub-alert-warning > svg {
+  color: var(--cf-status-warn);
+}
+.hub-alert-danger {
+  border-color: color-mix(in srgb, var(--cf-status-bad) 45%, transparent);
+}
+.hub-alert-danger > svg {
+  color: var(--cf-status-bad);
+}
+
+/* ---- Figure (big stat) ---- */
+.hub-figblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.hub-figblock .hub-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cf-space-2);
+}
+
+.hub-figure-pct {
+  font-family: var(--cf-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-on-dark-secondary);
+  background: var(--cf-surface-dark);
+  border-radius: var(--cf-radius-pill);
+  padding: 2px var(--cf-space-3);
+  align-self: center;
+}
+
+/* ---- Stacked bar + legend ---- */
+.hub-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+
+.hub-stacked-track {
+  position: relative;
+  display: flex;
+  height: 12px;
+  border-radius: var(--cf-radius-pill);
+  overflow: hidden;
+  background: var(--cf-surface-dark);
+}
+
+.hub-stacked-track > span {
+  display: block;
+  height: 100%;
+}
+
+.hub-stacked-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--cf-on-dark);
+  border-radius: 2px;
+}
+
+.hub-stacked-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-5);
+}
+
+.hub-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  font-size: 13px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+/* ---- Timeline strip ---- */
+.hub-timeline {
+  display: flex;
+  gap: var(--cf-space-3);
+  overflow-x: auto;
+  padding-bottom: var(--cf-space-2);
+}
+
+.hub-timeline-step {
+  flex: 0 0 auto;
+  min-width: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  border-radius: var(--cf-radius-md);
+  border: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark);
+}
+
+.hub-timeline-step.is-active {
+  background: var(--cf-orange);
+  border-color: transparent;
+}
+
+.hub-timeline-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-timeline-step.is-active .hub-timeline-label,
+.hub-timeline-step.is-active .hub-timeline-state {
+  color: var(--cf-ink);
+}
+
+.hub-timeline-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hub-timeline-step.is-active .hub-dot {
+  background: var(--cf-ink);
+}
+
+/* ---- Tabs ---- */
+.hub-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+.hub-tablist {
+  display: flex;
+  gap: var(--cf-space-2);
+  border-bottom: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-tab {
+  padding: var(--cf-space-3) var(--cf-space-4);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--cf-on-dark-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hub-tab:hover {
+  color: var(--cf-on-dark);
+}
+
+.hub-tab.is-active {
+  color: var(--cf-on-dark);
+  border-bottom-color: var(--cf-orange);
+}
+
+/* ---- Modal ---- */
+.hub-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cf-space-5);
+  background: color-mix(in srgb, #000000 60%, transparent);
+}
+
+.hub-modal {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-6);
+  border-radius: var(--cf-radius-lg);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  box-shadow: var(--cf-shadow-float);
+}
+
+.hub-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-4);
+}
+
+.hub-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-modal-body {
+  font-size: 14px;
+  color: var(--cf-on-dark-secondary);
+}
+
+/* ---- Toaster ---- */
+.hub-toaster {
+  position: fixed;
+  right: var(--cf-space-5);
+  bottom: var(--cf-space-5);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  max-width: min(360px, calc(100vw - var(--cf-space-8)));
+}
+
+.hub-toast {
+  padding: var(--cf-space-4) var(--cf-space-5);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  color: var(--cf-on-dark);
+  font-size: 14px;
+  box-shadow: var(--cf-shadow-float);
+}
+
+/* Borderless figure grid, for a row of big stats inside a card. */
+.hub-figrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--cf-space-6);
+}
+
+/* A padded row split left/right, divided by a top border when stacked in a card. */
+.hub-split-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-4) var(--cf-space-6);
+}
+
+@media (max-width: 560px) {
+  .hub-split-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cf-space-3);
+  }
+}
+
+.tone-text-neutral { color: var(--cf-on-dark-secondary); }
+
+/* A responsive grid of cards (campaigns, reports, brands). */
+.hub-cardgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--cf-space-5);
+}
+
+/* A card header: title block on the left, a status on the right. */
+.hub-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cf-space-4);
+  margin-bottom: var(--cf-space-4);
+}
+
+/* A card that leads with a big number. */
+.hub-card .hub-figure-sm {
+  font-family: var(--cf-font-serif);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--cf-on-dark);
+}
+
+/* Rows stacked inside one card, divided by hairlines. */
+.hub-rows {
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+  overflow: hidden;
+}
+.hub-rows > * + * {
+  border-top: 1px solid var(--cf-border-on-dark);
+}
+
+/* ======================================================================
+   Page scaffolding: hero title, note, filter chips, person, segmented, footer
+   ====================================================================== */
+
+.hub-herohead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cf-space-5);
+  flex-wrap: wrap;
+}
+
+.hub-herohead > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  align-items: flex-start;
+}
+
+/* The serif title with its orange bracket motif. */
+.hub-hero-title-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: var(--cf-space-2) var(--cf-space-4);
+  background: color-mix(in srgb, var(--cf-orange) 10%, transparent);
+}
+
+.hub-hero-title-wrap::before,
+.hub-hero-title-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--cf-orange);
+}
+.hub-hero-title-wrap::before {
+  left: 0;
+}
+.hub-hero-title-wrap::after {
+  right: 0;
+}
+
+.hub-hero-title {
+  font-family: var(--cf-font-serif);
+  font-weight: 600;
+  font-size: clamp(38px, 6vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--cf-on-dark);
+}
+
+.hub-hero-actions {
+  display: flex;
+  gap: var(--cf-space-3);
+  align-items: center;
+}
+
+/* Quiet note banner. */
+.hub-note {
+  padding: var(--cf-space-4) var(--cf-space-5);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+  font-size: 14px;
+  color: var(--cf-on-dark-secondary);
+}
+
+/* Filter chips with counts. */
+.hub-chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+}
+
+.hub-fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-2) var(--cf-space-4);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+  color: var(--cf-on-dark-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hub-fchip.is-active {
+  background: var(--cf-orange);
+  border-color: transparent;
+  color: var(--cf-ink);
+}
+
+.hub-fchip-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.hub-fchip.is-active .hub-fchip-count {
+  opacity: 0.8;
+}
+
+/* Person card. */
+.hub-person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+
+.hub-person-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+/* Segmented toggle. */
+.hub-seg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+.hub-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-seg-btn {
+  padding: var(--cf-space-2) var(--cf-space-4);
+  border: none;
+  border-radius: var(--cf-radius-pill);
+  background: none;
+  color: var(--cf-on-dark-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hub-seg-btn.is-active {
+  background: var(--cf-orange);
+  color: var(--cf-ink);
+}
+
+/* Footer. */
+.hub-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2) var(--cf-space-6);
+  justify-content: space-between;
+  padding: var(--cf-space-6) var(--cf-space-10) var(--cf-space-10);
+  margin-top: var(--cf-space-8);
+  border-top: 1px solid var(--cf-border-on-dark);
+  font-size: 12px;
+  color: var(--cf-on-dark-muted);
+}
+
+@media (max-width: 860px) {
+  .hub-footer {
+    padding: var(--cf-space-6) var(--cf-space-5) var(--cf-space-10);
+  }
+}
+
+/* Small numbered badge for ordered row lists (Work). */
+.hub-index {
+  flex: none;
+  min-width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+  background: color-mix(in srgb, var(--cf-orange) 14%, transparent);
+  color: var(--cf-orange);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A figure number that can stand on its own (outside a card). */
+.hub-figure-sm {
+  font-family: var(--cf-font-serif);
+  line-height: 1;
+  color: var(--cf-on-dark);
+}
+
+/* An approval step with nobody named yet. */
+.hub-approver-unset {
+  color: var(--cf-status-warn);
+  font-weight: 500;
+}
+
+/* ======================================================================
+   Content calendar (Organic social)
+   ====================================================================== */
+
+.hub-cal {
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-lg);
+  background: var(--cf-surface-dark);
+  overflow: hidden;
+}
+
+.hub-cal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-5) var(--cf-space-6);
+  border-bottom: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-cal-month {
+  margin: 0;
+  font-family: var(--cf-font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.hub-cal-weekday {
+  padding: var(--cf-space-3) var(--cf-space-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cf-on-dark-muted);
+  border-bottom: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark-2);
+}
+
+.hub-cal-cell {
+  min-height: 118px;
+  padding: var(--cf-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  border-right: 1px solid var(--cf-border-on-dark);
+  border-bottom: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-cal-cell:nth-child(7n + 7) {
+  border-right: none;
+}
+
+.hub-cal-cell.is-empty {
+  background: color-mix(in srgb, var(--cf-ink) 30%, transparent);
+}
+
+.hub-cal-date {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-cal-cell.is-today .hub-cal-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+  color: var(--cf-ink);
+}
+
+.hub-cal-posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-1);
+}
+
+.hub-cal-post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--cf-space-2) var(--cf-space-2) var(--cf-space-2) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-surface-dark-2);
+  overflow: hidden;
+}
+
+.hub-cal-post-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.hub-cal-post-time {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cf-on-dark-muted);
+}
+
+.hub-cal-post-cap {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-on-dark);
+  line-height: 1.25;
+}
+
+.hub-cal-post-meta {
+  font-size: 10px;
+  color: var(--cf-on-dark-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-3);
+  align-items: center;
+}
+
+/* On narrow screens the month grid scrolls sideways rather than crushing. */
+@media (max-width: 860px) {
+  .hub-cal {
+    overflow-x: auto;
+  }
+  .hub-cal-grid {
+    min-width: 720px;
+  }
+}

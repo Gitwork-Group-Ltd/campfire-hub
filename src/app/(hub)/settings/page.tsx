@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { DataTable, PageHeader, StatusBadge, rowCells } from "@/components/hub/ui";
+import { DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { API_KEYS, FEATURES, INTEGRATIONS } from "@/lib/demo/data";
 
@@ -17,10 +17,12 @@ async function Section() {
 
   return (
       <div className="hub-section-gap">
-        <PageHeader
-          title="Settings"
-          subtitle="Workspace and account setup: the services Hub connects to, the keys that reach its API, and what each account can see."
-        />
+        <HeroHeader eyebrow="Workspace" title="Settings" />
+
+        <p className="hub-note">
+          Workspace and account setup: the services Hub connects to, the keys
+          that reach its API, and what each account can see.
+        </p>
 
         {/* Integrations */}
         <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>

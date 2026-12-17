@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { ChromeServer, DemoBanner } from "@/components/hub/chrome-server";
+import { Footer } from "@/components/hub/ui";
+import { ToastProvider } from "@/components/hub/ui-client";
 
 /**
  * The persistent hub frame. This layout is NOT re-rendered when the page
@@ -9,16 +11,19 @@ import { ChromeServer, DemoBanner } from "@/components/hub/chrome-server";
  */
 export default function HubLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="hub">
-      <Suspense fallback={<aside className="hub-sidebar" aria-hidden="true" />}>
-        <ChromeServer />
-      </Suspense>
-      <div className="hub-content">
-        <Suspense fallback={null}>
-          <DemoBanner />
+    <ToastProvider>
+      <div className="hub">
+        <Suspense fallback={<aside className="hub-sidebar" aria-hidden="true" />}>
+          <ChromeServer />
         </Suspense>
-        <main className="hub-main">{children}</main>
+        <div className="hub-content">
+          <Suspense fallback={null}>
+            <DemoBanner />
+          </Suspense>
+          <main className="hub-main">{children}</main>
+          <Footer />
+        </div>
       </div>
-    </div>
+    </ToastProvider>
   );
 }

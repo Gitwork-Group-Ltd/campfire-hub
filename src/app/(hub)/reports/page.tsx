@@ -1,11 +1,12 @@
 import { Suspense } from "react";
-import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import { BrandBar, EmptyState, HeroHeader, StatusBadge } from "@/components/hub/ui";
+import { Segmented } from "@/components/hub/ui-client";
 import { requirePage } from "@/lib/auth/guard";
-import { REPORTS } from "@/lib/demo/data";
+import { BRANDS, REPORTS } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<p className="hub-muted">Loading…</p>}>
       <Section />
     </Suspense>
   );
@@ -13,49 +14,84 @@ export default function Page() {
 
 async function Section() {
   await requirePage("/reports");
+  const delivered = REPORTS.filter((r) => r.status.label === "Published");
 
   return (
-      <div className="hub-section-gap">
-        <PageHeader
-          title="Reports"
-          subtitle="Monthly performance across brands, pulled from CreatorLab. Reach, engagement and the month-on-month move."
-          action={<span className="hub-btn-ghost">Export deck</span>}
-        />
+    <div className="hub-section-gap">
+      <HeroHeader eyebrow="Reports · FY27" title="Reports" />
 
-        <div>
-          <p className="hub-card-label" style={{ marginBottom: "var(--cf-space-4)" }}>
-            Latest — November 2026, all brands
-          </p>
-          <StatTiles>
-            <StatTile label="Total reach" value="4.8M" note="+12% vs October" tone="ok" />
-            <StatTile label="Engagements" value="312k" note="+8% vs October" tone="ok" />
-            <StatTile label="Engagement rate" value="4.1" unit="%" note="+0.3pt" tone="ok" />
-            <StatTile label="Creator posts" value="146" note="Across 6 brands" />
-          </StatTiles>
-        </div>
+      <BrandBar brands={BRANDS.map((b) => b.name)} />
 
-        <div>
-          <p className="hub-card-label" style={{ marginBottom: "var(--cf-space-4)" }}>
-            All reports
-          </p>
-          <DataTable
-            columns={["Period", "Brand", "Reach", "Engagements", "MoM", "Status"]}
-            rows={REPORTS.map((r) => rowCells(
-              <span className="hub-cell-strong">{r.period}</span>,
-              r.brand,
-              <span className="hub-cell-sub">{r.reach}</span>,
-              <span className="hub-cell-sub">{r.engagement}</span>,
-              <span className={`tone-text-${r.deltaTone}`} style={{ fontWeight: 600 }}>
-                {r.delta}
-              </span>,
-              <StatusBadge label={r.status.label} tone={r.status.tone} />,
-            ))}
-          />
-        </div>
+      {/* Next report due */}
+      <div className="hub-card hub-section-gap" style={{ gap: "var(--cf-space-3)" }}>
+        <p className="hub-card-label" style={{ margin: 0 }}>Next report due</p>
+        <p className="hub-figure" style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--cf-space-4)", flexWrap: "wrap" }}>
+          Fri 15 Jan · 12:00
+          <span className="hub-chip">14 working days left</span>
+        </p>
+        <p className="hub-subline" style={{ margin: 0 }}>The December 2026 monthly report, for all brands.</p>
+        <p className="hub-cell-sub">Rule: 10th UK working day of the month, 12:00 UK time, skipping bank holidays. As of Thu 17 Dec, 10:22.</p>
       </div>
-  );
-}
 
-function Loading() {
-  return <p className="hub-muted">Loading…</p>;
+      <Segmented
+        align="end"
+        options={[
+          {
+            id: "delivered",
+            label: "Delivered reports",
+            content: (
+              <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
+                <div>
+                  <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>Delivered reports</h2>
+                  <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
+                    Newest first. Monthly reports cover every brand; campaign reports show under their brand.
+                  </p>
+                </div>
+                <div className="hub-cardgrid">
+                  {delivered.map((r, i) => (
+                    <div key={`${r.period}-${r.brand}-${i}`} className="hub-card hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
+                      <div className="hub-card-head" style={{ margin: 0 }}>
+                        <div>
+                          <p className="hub-cell-strong" style={{ margin: 0, fontSize: "16px" }}>{r.period}</p>
+                          <p className="hub-subline" style={{ margin: "2px 0 0" }}>{r.brand}</p>
+                        </div>
+                        <StatusBadge label={r.delta} tone={r.deltaTone} />
+                      </div>
+                      <div className="hub-figrow" style={{ gridTemplateColumns: "1fr 1fr" }}>
+                        <div>
+                          <p className="hub-card-label" style={{ margin: 0 }}>Reach</p>
+                          <p className="hub-figure-sm">{r.reach}</p>
+                        </div>
+                        <div>
+                          <p className="hub-card-label" style={{ margin: 0 }}>Engagement</p>
+                          <p className="hub-figure-sm">{r.engagement}</p>
+                        </div>
+                      </div>
+                      <span className="hub-link">Open report →</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="hub-cell-sub">
+                  Source: Campfire Hub, as of Thu 17 Dec 10:22. Each download is recorded and comes through a link that works for 60 seconds; there are never public links.
+                </p>
+              </section>
+            ),
+          },
+          {
+            id: "live",
+            label: "Live dashboards",
+            content: (
+              <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
+                <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>Live dashboards</h2>
+                <EmptyState
+                  title="Live dashboards open in Spark"
+                  note="Always-on performance from CreatorLab. Figures refresh through the day; the monthly report is the signed-off snapshot."
+                />
+              </section>
+            ),
+          },
+        ]}
+      />
+    </div>
+  );
 }

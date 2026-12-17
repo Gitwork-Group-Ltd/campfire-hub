@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { Suspense } from "react";
-import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import { Button, DataTable, HeroHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { TOOLS } from "@/lib/demo/data";
 
@@ -18,11 +18,16 @@ async function Section() {
 
   return (
       <div className="hub-section-gap">
-        <PageHeader
+        <HeroHeader
+          eyebrow="Workspace"
           title="Tools"
-          subtitle="One place for every tool Campfire uses, internally and with clients. Each card carries how to sign in, never a password."
-          action={<span className="hub-btn-ghost">Add tool</span>}
+          actions={<Button variant="ghost">Add tool</Button>}
         />
+
+        <p className="hub-note">
+          One place for every tool Campfire uses, internally and with clients.
+          Each card carries how to sign in, never a password.
+        </p>
 
         <StatTiles>
           <StatTile label="Tools" value={String(TOOLS.length)} note="4 categories" />

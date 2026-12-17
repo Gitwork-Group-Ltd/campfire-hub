@@ -1,7 +1,19 @@
 import { Suspense } from "react";
-import { BrandBar, DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import {
+  BrandBar,
+  Button,
+  FilterChips,
+  HeroHeader,
+  StatusBadge,
+} from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
-import { BRANDS, POSTS, brandName } from "@/lib/demo/data";
+import {
+  BRANDS,
+  CALENDAR_MONTH,
+  CALENDAR_YEAR,
+  POSTS,
+  brandName,
+} from "@/lib/demo/data";
 
 export default function Page() {
   return (
@@ -11,38 +23,107 @@ export default function Page() {
   );
 }
 
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
 async function Section() {
   await requirePage("/organic-social");
+
   const needsApproval = POSTS.filter((p) => p.status.label === "Needs approval").length;
+  const scheduled = POSTS.filter((p) => p.status.tone === "neutral").length;
+  const published = POSTS.filter((p) => p.status.tone === "accent").length;
+
+  // Build the month grid. getDay() is 0=Sun..6=Sat; shift to a Mon-first week.
+  const first = new Date(CALENDAR_YEAR, CALENDAR_MONTH, 1);
+  const daysInMonth = new Date(CALENDAR_YEAR, CALENDAR_MONTH + 1, 0).getDate();
+  const leadBlanks = (first.getDay() + 6) % 7;
+  const cells: (number | null)[] = [
+    ...Array(leadBlanks).fill(null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+  ];
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  const today = 17; // demo "today" in the fixed month
+  const postsOn = (day: number) => POSTS.filter((p) => p.day === day);
 
   return (
-      <div className="hub-section-gap">
-        <PageHeader
-          title="Organic social"
-          subtitle="The content calendar across every brand: what's scheduled, what's drafted, and what's waiting on a client."
-          action={<span className="hub-btn-ghost">Schedule post</span>}
-        />
+    <div className="hub-section-gap">
+      <HeroHeader
+        eyebrow="Organic social · FY27"
+        title="Organic social"
+        actions={<Button variant="solid" size="sm">Schedule post</Button>}
+      />
 
-        <StatTiles>
-          <StatTile label="Scheduled (7 days)" value={String(POSTS.length)} note="Across 6 brands" />
-          <StatTile label="Needs approval" value={String(needsApproval)} note="With clients now" tone="warn" />
-          <StatTile label="Published (Dec)" value="38" note="+9 vs November" tone="ok" />
-          <StatTile label="Avg engagement" value="4.1" unit="%" note="+0.4pt month on month" tone="ok" />
-        </StatTiles>
+      <p className="hub-note">
+        The content calendar across every brand: what&apos;s scheduled, what&apos;s
+        drafted, and what&apos;s waiting on a client.
+      </p>
 
-        <BrandBar brands={BRANDS.map((b) => b.name)} />
+      <BrandBar brands={BRANDS.map((b) => b.name)} />
 
-        <DataTable
-          columns={["When", "Brand", "Platform", "Caption", "Status"]}
-          rows={POSTS.map((p) => rowCells(
-            <span className="hub-cell-strong">{p.when}</span>,
-            brandName(p.brand),
-            <span className="hub-cell-sub">{p.platform}</span>,
-            <span className="hub-cell-sub">{p.caption}</span>,
-            <StatusBadge label={p.status.label} tone={p.status.tone} />,
+      <FilterChips
+        items={[
+          { label: "All", count: POSTS.length, active: true },
+          { label: "Needs approval", count: needsApproval },
+          { label: "Scheduled", count: scheduled },
+          { label: "Published", count: published },
+        ]}
+      />
+
+      <div className="hub-cal">
+        <div className="hub-cal-head">
+          <h2 className="hub-cal-month">
+            {MONTH_NAMES[CALENDAR_MONTH]} {CALENDAR_YEAR}
+          </h2>
+          <span className="hub-cell-sub">{POSTS.length} posts</span>
+        </div>
+
+        <div className="hub-cal-grid">
+          {WEEKDAYS.map((w) => (
+            <div key={w} className="hub-cal-weekday">{w}</div>
           ))}
-        />
+
+          {cells.map((day, i) => (
+            <div
+              key={i}
+              className={
+                "hub-cal-cell" +
+                (day === null ? " is-empty" : "") +
+                (day === today ? " is-today" : "")
+              }
+            >
+              {day !== null && (
+                <>
+                  <span className="hub-cal-date">{day}</span>
+                  <div className="hub-cal-posts">
+                    {postsOn(day).map((p, j) => (
+                      <div key={j} className="hub-cal-post">
+                        <span className={"hub-cal-post-bar tone-fill-" + p.status.tone} />
+                        <span className="hub-cal-post-time">{p.time}</span>
+                        <span className="hub-cal-post-cap">{p.caption}</span>
+                        <span className="hub-cal-post-meta">
+                          {brandName(p.brand)} · {p.platform}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
+
+      <div className="hub-cal-legend">
+        <StatusBadge label="Published" tone="accent" />
+        <StatusBadge label="Approved" tone="ok" />
+        <StatusBadge label="Needs approval" tone="warn" />
+        <StatusBadge label="Scheduled / draft" tone="neutral" />
+      </div>
+    </div>
   );
 }
 

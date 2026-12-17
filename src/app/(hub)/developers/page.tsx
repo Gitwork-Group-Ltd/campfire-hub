@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { DataTable, PageHeader, StatusBadge, rowCells } from "@/components/hub/ui";
+import { DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 
 export default function Page() {
@@ -32,10 +32,13 @@ async function Section() {
 
   return (
       <div className="hub-section-gap">
-        <PageHeader
-          title="API & MCP"
-          subtitle="Hub is something other tools can talk to and Campfire's AI tools can use, not only a website. Everything here runs through the same permission check and account scope as the app."
-        />
+        <HeroHeader eyebrow="Workspace" title="API & MCP" />
+
+        <p className="hub-note">
+          Hub is something other tools can talk to and Campfire&apos;s AI tools can
+          use, not only a website. Everything here runs through the same
+          permission check and account scope as the app.
+        </p>
 
         <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
           <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
