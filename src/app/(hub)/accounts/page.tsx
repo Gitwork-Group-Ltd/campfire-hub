@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { PageSkeleton } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { createClient } from "@/lib/supabase/server";
 
 export default function AccountsPage() {
   return (
-    <Suspense fallback={<p className="hub-muted">Loading accounts…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <AccountList />
     </Suspense>
   );

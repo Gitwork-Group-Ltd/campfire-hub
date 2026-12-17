@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import { DataTable, PageHeader, PageSkeleton, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { createClient } from "@/lib/supabase/server";
 import { APPROVALS, DELIVERABLES, TOOLS } from "@/lib/demo/data";
@@ -10,7 +10,7 @@ type Params = { accountId: string };
 
 export default function AccountPage({ params }: { params: Promise<Params> }) {
   return (
-    <Suspense fallback={<p className="hub-muted">Loading account…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <Account params={params} />
     </Suspense>
   );

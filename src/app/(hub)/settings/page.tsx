@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
+import { PageSkeleton, DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { API_KEYS, FEATURES, INTEGRATIONS } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );
@@ -141,6 +141,3 @@ async function Section() {
   );
 }
 
-function Loading() {
-  return <p className="hub-muted">Loading…</p>;
-}

@@ -44,6 +44,7 @@ import {
   Switch,
   Tag,
   TextLink,
+  PageSkeleton,
   rowCells,
 } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
@@ -51,7 +52,7 @@ import type { Tone } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="hub-muted">Loading…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );

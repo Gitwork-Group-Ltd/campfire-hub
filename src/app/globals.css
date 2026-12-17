@@ -319,6 +319,163 @@ a {
 }
 
 /* ===========================================================================
+ * Sign-in: a branded dark screen that matches the product, with a campfire
+ * glow. Overrides of the shared form classes are scoped under .signin so the
+ * light components used elsewhere are untouched. Tokens only.
+ * ======================================================================== */
+.signin {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--cf-space-8) var(--cf-space-4);
+  background: var(--cf-ink);
+  color: var(--cf-on-dark);
+  overflow: hidden;
+}
+
+/* A warm radial glow, top-centre, like firelight. */
+.signin-glow {
+  position: absolute;
+  top: -22%;
+  left: 50%;
+  width: min(760px, 120vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cf-orange) 24%, transparent) 0%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.signin-inner {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-8);
+}
+
+.signin-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cf-space-3);
+  text-align: center;
+}
+
+.signin-flame {
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* The DemoLogo renders .wordmark; lift it onto the dark background. */
+.signin .wordmark {
+  font-family: var(--cf-font-sans);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--cf-on-dark);
+  border-radius: var(--cf-radius-sm);
+}
+
+.signin .wordmark-button:hover {
+  color: var(--cf-orange-text);
+}
+
+.signin-tag {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cf-on-dark-secondary);
+}
+
+.signin-card {
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-lg);
+  padding: var(--cf-space-8) var(--cf-space-6);
+}
+
+.signin-title {
+  margin: 0 0 var(--cf-space-5);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cf-on-dark);
+}
+
+.signin-foot {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-on-dark-muted);
+}
+
+/* Form controls, themed for the dark card. */
+.signin .label {
+  color: var(--cf-on-dark-secondary);
+}
+
+.signin .input {
+  background: var(--cf-surface-dark);
+  color: var(--cf-on-dark);
+  border-color: var(--cf-border-on-dark);
+}
+
+.signin .input::placeholder {
+  color: var(--cf-on-dark-muted);
+}
+
+.signin .input:hover {
+  border-color: var(--cf-on-dark-muted);
+}
+
+.signin .input:focus-visible {
+  border-color: var(--cf-orange);
+}
+
+.signin .body-large {
+  color: var(--cf-on-dark-secondary);
+}
+
+.signin .btn-primary {
+  background: var(--cf-orange);
+  color: var(--cf-ink);
+}
+
+.signin .btn-primary:hover:not(:disabled) {
+  background: var(--cf-orange-300);
+}
+
+.signin .btn-secondary {
+  background: transparent;
+  color: var(--cf-on-dark);
+  border-color: var(--cf-border-on-dark);
+}
+
+.signin .btn-secondary:hover:not(:disabled) {
+  background: var(--cf-surface-dark);
+}
+
+.signin .btn:disabled {
+  background: var(--cf-surface-dark);
+  color: var(--cf-on-dark-muted);
+}
+
+/* Error alert on the dark card. */
+.signin .alert-error {
+  background: color-mix(in srgb, var(--cf-destructive) 16%, transparent);
+  color: color-mix(in srgb, var(--cf-destructive) 65%, white);
+  border-color: color-mix(in srgb, var(--cf-destructive) 42%, transparent);
+}
+
+/* ===========================================================================
  * The signed-in hub: a dark shell (Ink) with the top navigation. Tokens only.
  * ======================================================================== */
 
@@ -1682,37 +1839,59 @@ textarea.hub-input {
   align-items: flex-start;
 }
 
-/* The serif title with its orange bracket motif. */
+/* The display title with its orange annotation-bracket motif: thin vertical
+   lines, each capped with a dot (top-left, bottom-right), over a soft fade. */
 .hub-hero-title-wrap {
   position: relative;
   display: inline-block;
   margin: 0;
-  padding: var(--cf-space-2) var(--cf-space-4);
-  background: color-mix(in srgb, var(--cf-orange) 10%, transparent);
+  padding: var(--cf-space-3) var(--cf-space-6);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--cf-orange) 16%, transparent) 0%,
+    color-mix(in srgb, var(--cf-orange) 7%, transparent) 45%,
+    transparent 82%
+  );
 }
 
-.hub-hero-title-wrap::before,
-.hub-hero-title-wrap::after {
-  content: "";
+/* Each bracket is a 2px vertical line; its ::before is the dot terminal. */
+.hub-hero-bracket {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 2px;
   background: var(--cf-orange);
 }
-.hub-hero-title-wrap::before {
+.hub-hero-bracket::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+  transform: translateX(-50%);
+}
+.hub-hero-bracket-l {
   left: 0;
 }
-.hub-hero-title-wrap::after {
+.hub-hero-bracket-l::before {
+  top: -4px;
+}
+.hub-hero-bracket-r {
   right: 0;
 }
+.hub-hero-bracket-r::before {
+  bottom: -4px;
+}
 
+/* DESIGN.md: display headings are DM Sans 600, fluid 36–56px, tight tracking. */
 .hub-hero-title {
-  font-family: var(--cf-font-serif);
+  font-family: var(--cf-font-sans);
   font-weight: 600;
-  font-size: clamp(38px, 6vw, 56px);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-size: clamp(36px, 5.5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
   color: var(--cf-on-dark);
 }
 
@@ -1832,6 +2011,38 @@ textarea.hub-input {
     padding: var(--cf-space-6) var(--cf-space-5) var(--cf-space-10);
   }
 }
+
+/* Loading skeleton: a page-shaped placeholder with a quiet shimmer. */
+.hub-sk {
+  display: block;
+  border-radius: var(--cf-radius-md);
+  background:
+    linear-gradient(
+      100deg,
+      var(--cf-surface-dark) 30%,
+      var(--cf-surface-dark-2) 50%,
+      var(--cf-surface-dark) 70%
+    );
+  background-size: 200% 100%;
+  animation: hub-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-sk {
+    animation: none;
+  }
+}
+
+@keyframes hub-shimmer {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+
+.hub-sk-eyebrow { width: 180px; height: 34px; border-radius: var(--cf-radius-pill); }
+.hub-sk-title { width: min(420px, 70%); height: 68px; }
+.hub-sk-bar { width: 100%; height: 44px; border-radius: var(--cf-radius-pill); }
+.hub-sk-tile { height: 150px; }
+.hub-sk-block { width: 100%; height: 320px; }
 
 /* Small numbered badge for ordered row lists (Work). */
 .hub-index {

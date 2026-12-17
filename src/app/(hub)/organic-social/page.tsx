@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import {
+import { PageSkeleton,
   BrandBar,
   Button,
   FilterChips,
@@ -17,7 +17,7 @@ import {
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );
@@ -127,6 +127,3 @@ async function Section() {
   );
 }
 
-function Loading() {
-  return <p className="hub-muted">Loading…</p>;
-}

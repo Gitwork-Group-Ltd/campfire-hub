@@ -442,7 +442,9 @@ export function HeroHeader({
       <div>
         {eyebrow ? <span className="hub-breadcrumb">{eyebrow}</span> : null}
         <h1 className="hub-hero-title-wrap">
+          <span className="hub-hero-bracket hub-hero-bracket-l" aria-hidden="true" />
           <span className="hub-hero-title">{title}</span>
+          <span className="hub-hero-bracket hub-hero-bracket-r" aria-hidden="true" />
         </h1>
       </div>
       {actions ? <div className="hub-hero-actions">{actions}</div> : null}
@@ -508,6 +510,28 @@ export function Footer() {
       <span>Confidential</span>
       <span>Data stored in London, UK · Every figure shows its source and when it was last updated.</span>
     </footer>
+  );
+}
+
+/**
+ * The instant placeholder shown while a page's data loads. It is what the CDN
+ * serves first (the prerendered shell), so navigation paints a page-shaped
+ * skeleton at once instead of a blank "Loading…" line.
+ */
+export function PageSkeleton() {
+  return (
+    <div className="hub-section-gap" aria-hidden="true">
+      <span className="hub-sk hub-sk-eyebrow" />
+      <span className="hub-sk hub-sk-title" />
+      <span className="hub-sk hub-sk-bar" />
+      <div className="hub-figrow">
+        <span className="hub-sk hub-sk-tile" />
+        <span className="hub-sk hub-sk-tile" />
+        <span className="hub-sk hub-sk-tile" />
+        <span className="hub-sk hub-sk-tile" />
+      </div>
+      <span className="hub-sk hub-sk-block" />
+    </div>
   );
 }
 

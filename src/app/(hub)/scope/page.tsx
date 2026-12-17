@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import {
+import { PageSkeleton,
   BrandBar,
   Figure,
   HeroHeader,
@@ -14,7 +14,7 @@ import { BRANDS, SCOPE, TEAM, brandName } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="hub-muted">Loading…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );

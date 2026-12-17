@@ -1,12 +1,12 @@
 import { ExternalLink } from "lucide-react";
 import { Suspense } from "react";
-import { Button, DataTable, HeroHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import { PageSkeleton, Button, DataTable, HeroHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { TOOLS } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );
@@ -62,6 +62,3 @@ async function Section() {
   );
 }
 
-function Loading() {
-  return <p className="hub-muted">Loading…</p>;
-}

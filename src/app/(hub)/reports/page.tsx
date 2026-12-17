@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import { BrandBar, EmptyState, HeroHeader, StatusBadge } from "@/components/hub/ui";
+import { PageSkeleton, BrandBar, EmptyState, HeroHeader, StatusBadge } from "@/components/hub/ui";
 import { Segmented } from "@/components/hub/ui-client";
 import { requirePage } from "@/lib/auth/guard";
 import { BRANDS, REPORTS } from "@/lib/demo/data";
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="hub-muted">Loading…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <Section />
     </Suspense>
   );
