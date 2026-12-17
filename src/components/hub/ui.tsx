@@ -1,11 +1,30 @@
+import Link from "next/link";
 import type { Tone } from "@/lib/demo/data";
 
 /**
- * Presentational building blocks for the hub's dark section pages: page header,
- * status badges, stat tiles, a simple data table, brand filter and a meter.
- * Static server components — no data access, no client JS. The colours come
- * from the --cf-* tokens only.
+ * Hub component library — the one set of building blocks every hub page uses, so
+ * buttons, cards, badges and the rest are built once and reused, never
+ * hand-rolled per page.
+ *
+ * Rules:
+ *   - Static server components. No data access, no client JS.
+ *   - Colour, type and spacing come from the --cf-* tokens only (DESIGN.md);
+ *     never a raw hex here or at a call site.
+ *   - See the live catalogue at /design-system for every component and variant.
+ *
+ * Layout:  Stack
+ * Type:    PageHeader, Breadcrumb, TextLink, InlineCode, CodeBlock
+ * Surface: Card, CardLabel, EmptyState
+ * Data:    StatTiles/StatTile, DataTable/rowCells, Meter, BrandBar
+ * Status:  StatusBadge, Tag, Chip
+ * Action:  Button, Switch
+ * Identity: Avatar
  */
+
+/** Vertical rhythm between the blocks of a section page. */
+export function Stack({ children }: { children: React.ReactNode }) {
+  return <div className="hub-section-gap">{children}</div>;
+}
 
 export function PageHeader({
   title,
@@ -135,5 +154,123 @@ export function BrandBar({ brands, active = "All brands" }: { brands: string[]; 
         </span>
       ))}
     </div>
+  );
+}
+
+// --- Actions ---------------------------------------------------------------
+
+type ButtonProps = {
+  children: React.ReactNode;
+  /** solid = primary orange; ghost = outlined. */
+  variant?: "solid" | "ghost";
+  size?: "md" | "sm";
+  /** If given, renders a link styled as a button. */
+  href?: string;
+  type?: "button" | "submit";
+};
+
+/**
+ * The one button. Renders a real <button> by default, or a styled link when
+ * `href` is set. Use `variant="solid"` for the primary action on a view, at
+ * most one per view.
+ */
+export function Button({ children, variant = "ghost", size = "md", href, type = "button" }: ButtonProps) {
+  const cls = [variant === "solid" ? "hub-btn-solid" : "hub-btn-ghost", size === "sm" ? "hub-btn-sm" : ""]
+    .filter(Boolean)
+    .join(" ");
+  if (href) {
+    return (
+      <Link href={href} className={cls}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <button type={type} className={cls}>
+      {children}
+    </button>
+  );
+}
+
+/** A visual on/off switch. Presentational: pass `checked`; wire the change where it is used. */
+export function Switch({ checked = false, label }: { checked?: boolean; label?: string }) {
+  return (
+    <span className={`hub-switch${checked ? " is-on" : ""}`} role="img" aria-label={`${label ?? "Toggle"}: ${checked ? "on" : "off"}`}>
+      <span className="hub-switch-knob" aria-hidden="true" />
+    </span>
+  );
+}
+
+// --- Surface ---------------------------------------------------------------
+
+/** A padded surface panel. Wrap any grouped content. */
+export function Card({ children }: { children: React.ReactNode }) {
+  return <div className="hub-card">{children}</div>;
+}
+
+/** The small, upper-case label at the top of a card. */
+export function CardLabel({ children }: { children: React.ReactNode }) {
+  return <p className="hub-card-label">{children}</p>;
+}
+
+/** Shown when a list or table has nothing in it yet. */
+export function EmptyState({ title, note }: { title: string; note?: string }) {
+  return (
+    <div className="hub-empty">
+      <p className="hub-empty-title">{title}</p>
+      {note ? <p className="hub-subline">{note}</p> : null}
+    </div>
+  );
+}
+
+// --- Type ------------------------------------------------------------------
+
+/** The pill breadcrumb at the top of a drilled-in view. */
+export function Breadcrumb({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (href) {
+    return (
+      <Link href={href} className="hub-breadcrumb">
+        {children}
+      </Link>
+    );
+  }
+  return <span className="hub-breadcrumb">{children}</span>;
+}
+
+/** An inline text link in body copy. */
+export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="hub-link">
+      {children}
+    </Link>
+  );
+}
+
+export function InlineCode({ children }: { children: React.ReactNode }) {
+  return <code className="hub-inline-code">{children}</code>;
+}
+
+export function CodeBlock({ children }: { children: React.ReactNode }) {
+  return <pre className="hub-code">{children}</pre>;
+}
+
+// --- Status / identity -----------------------------------------------------
+
+/** A quiet, neutral label. For a status with a colour, use StatusBadge. */
+export function Tag({ children }: { children: React.ReactNode }) {
+  return <span className="hub-tag">{children}</span>;
+}
+
+/** A rounded filter/category chip. */
+export function Chip({ children, active = false }: { children: React.ReactNode; active?: boolean }) {
+  return <span className={`hub-chip${active ? " is-active" : ""}`}>{children}</span>;
+}
+
+/** A round initials avatar. */
+export function Avatar({ initials }: { initials: string }) {
+  return (
+    <span className="hub-avatar" aria-hidden="true">
+      {initials}
+    </span>
   );
 }

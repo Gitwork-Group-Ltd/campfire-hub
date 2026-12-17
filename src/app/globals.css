@@ -662,6 +662,26 @@ a {
   color: var(--cf-on-dark-secondary);
 }
 
+/* Empty state: shown when a list or table has nothing in it yet. */
+.hub-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-10);
+  text-align: center;
+  background: var(--cf-surface-dark);
+  border: 1px dashed var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+}
+
+.hub-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
 .hub-figure {
   font-family: var(--cf-font-serif);
   font-size: 56px;
@@ -801,6 +821,12 @@ a {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+.hub-chip.is-active {
+  background: var(--cf-orange);
+  border-color: transparent;
+  color: var(--cf-ink);
 }
 
 .hub-page-title {
