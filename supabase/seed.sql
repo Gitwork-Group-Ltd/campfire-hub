@@ -44,7 +44,7 @@ insert into public.profiles (id, email, full_name, role_id) values
 -- It still has no accounts.seeAll, so its account scope stays the demo brand
 -- only and client isolation is unchanged.
 update public.profiles
-  set permission_grants = array['integrations.manage', 'api.keys', 'demo.manage', 'tools.manage']
+  set permission_grants = array['integrations.manage', 'api.keys', 'demo.manage', 'tools.manage', 'invoices.view']
   where email = 'demo@example.com';
 
 insert into public.accounts (id, name, is_demo) values

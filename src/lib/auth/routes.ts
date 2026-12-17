@@ -48,8 +48,10 @@ export const ROUTES = {
   "/team": { rule: { access: "permission", permission: "delivery.edit" }, nav: { label: "Team" } },
   "/people": { rule: { access: "permission", permission: "delivery.edit" }, nav: { label: "People" } },
   "/approvers": { rule: { access: "permission", permission: "approvals.view" }, nav: { label: "Approvers" } },
+  "/invoices": { rule: { access: "permission", permission: "invoices.view" }, nav: { label: "Invoices" } },
   "/tools": { rule: { access: "permission", permission: "tools.view" }, nav: { label: "Tools" } },
   "/settings": { rule: { access: "permission", permission: "integrations.manage" }, nav: { label: "Settings" } },
+  "/developers": { rule: { access: "permission", permission: "api.keys" } },
 
   // Pages — reachable, but not shown in the top nav.
   "/sign-in": { rule: { access: "public" } },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { HubShell } from "@/components/hub-shell";
 import { DataTable, PageHeader, StatusBadge, rowCells } from "@/components/hub/ui";
@@ -104,6 +105,24 @@ async function Section() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Developer docs */}
+        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
+          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
+            Developers
+          </h2>
+          <Link href="/developers" className="hub-card hub-account-card">
+            <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
+              API &amp; MCP
+            </p>
+            <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
+              REST endpoints, API-key auth, webhooks and the MCP server for Claude and other AI tools.
+            </p>
+            <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
+              Open developer docs →
+            </p>
+          </Link>
         </section>
       </div>
     </HubShell>

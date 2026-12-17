@@ -151,6 +151,23 @@ export const PEOPLE: Contact[] = [
   { name: "Mia Lindqvist", brand: "norr", role: "Creative manager", access: { label: "Viewer", tone: "neutral" }, last: "4h ago" },
 ];
 
+export type Invoice = {
+  number: string;
+  brand: string;
+  period: string;
+  amount: string;
+  due: string;
+  status: { label: string; tone: Tone };
+};
+
+export const INVOICES: Invoice[] = [
+  { number: "CF-2041", brand: "lumen", period: "December retainer", amount: "£18,000", due: "Due 31 Dec", status: { label: "Sent", tone: "warn" } },
+  { number: "CF-2038", brand: "harbour", period: "December retainer", amount: "£9,500", due: "Paid 08 Dec", status: { label: "Paid", tone: "ok" } },
+  { number: "CF-2037", brand: "vera", period: "Campaign — Bold Lip Drop", amount: "£12,250", due: "Due 02 Jan", status: { label: "Sent", tone: "warn" } },
+  { number: "CF-2031", brand: "norr", period: "November retainer", amount: "£7,000", due: "Paid 28 Nov", status: { label: "Paid", tone: "ok" } },
+  { number: "CF-2029", brand: "ode", period: "November retainer", amount: "£6,000", due: "Overdue 12 days", status: { label: "Overdue", tone: "bad" } },
+];
+
 export type Approval = {
   item: string;
   brand: string;

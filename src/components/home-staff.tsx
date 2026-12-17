@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Access } from "@/lib/auth/access";
 
 /**
@@ -27,7 +28,12 @@ export function HomeStaff({ access }: { access: Access }) {
             <h1 className="hub-hero">
               December is <span className="accent">64% delivered</span>
             </h1>
-            <p className="hub-subline">Wed 16 Dec 2026 · All brands · Demo data</p>
+            <p className="hub-subline">All brands · Demo data</p>
+            <p style={{ marginTop: "var(--cf-space-5)" }}>
+              <Link href="/accounts" className="hub-btn-ghost">
+                Open a client account →
+              </Link>
+            </p>
           </div>
 
           <div className="hub-card">
@@ -67,7 +73,7 @@ export function HomeStaff({ access }: { access: Access }) {
           <p className="hub-card-label">Needs your attention</p>
           <p className="hub-figure">2</p>
           <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            2 deliverables due. <span className="hub-link">See the list</span>
+            2 deliverables due. <Link href="/work" className="hub-link">See the list</Link>
           </p>
           <p className="hub-subline" style={{ marginTop: "var(--cf-space-4)" }}>
             Source: Campfire Hub · demo data
