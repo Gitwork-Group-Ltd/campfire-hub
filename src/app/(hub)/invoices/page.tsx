@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { INVOICES, brandName } from "@/lib/demo/data";
@@ -13,12 +12,11 @@ export default function Page() {
 }
 
 async function Section() {
-  const access = await requirePage("/invoices");
+  await requirePage("/invoices");
   const outstanding = INVOICES.filter((i) => i.status.tone !== "ok").length;
   const overdue = INVOICES.filter((i) => i.status.tone === "bad").length;
 
   return (
-    <HubShell access={access} current="/invoices">
       <div className="hub-section-gap">
         <PageHeader
           title="Invoices"
@@ -45,16 +43,9 @@ async function Section() {
           ))}
         />
       </div>
-    </HubShell>
   );
 }
 
 function Loading() {
-  return (
-    <div className="hub">
-      <main className="hub-main">
-        <p className="hub-muted">Loading…</p>
-      </main>
-    </div>
-  );
+  return <p className="hub-muted">Loading…</p>;
 }

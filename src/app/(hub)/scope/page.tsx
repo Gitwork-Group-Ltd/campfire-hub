@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { DataTable, Meter, PageHeader, StatTile, StatTiles, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { SCOPE, brandName } from "@/lib/demo/data";
@@ -13,13 +12,12 @@ export default function Page() {
 }
 
 async function Section() {
-  const access = await requirePage("/scope");
+  await requirePage("/scope");
   const sold = SCOPE.reduce((a, r) => a + r.sold, 0);
   const delivered = SCOPE.reduce((a, r) => a + r.delivered, 0);
   const pct = Math.round((delivered / sold) * 100);
 
   return (
-    <HubShell access={access} current="/scope">
       <div className="hub-section-gap">
         <PageHeader
           title="Scope & delivery"
@@ -50,16 +48,9 @@ async function Section() {
           })}
         />
       </div>
-    </HubShell>
   );
 }
 
 function Loading() {
-  return (
-    <div className="hub">
-      <main className="hub-main">
-        <p className="hub-muted">Loading…</p>
-      </main>
-    </div>
-  );
+  return <p className="hub-muted">Loading…</p>;
 }

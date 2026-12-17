@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { createClient } from "@/lib/supabase/server";
@@ -11,15 +10,7 @@ type Params = { accountId: string };
 
 export default function AccountPage({ params }: { params: Promise<Params> }) {
   return (
-    <Suspense
-      fallback={
-        <div className="hub">
-          <main className="hub-main">
-            <p className="hub-muted">Loading account…</p>
-          </main>
-        </div>
-      }
-    >
+    <Suspense fallback={<p className="hub-muted">Loading account…</p>}>
       <Account params={params} />
     </Suspense>
   );
@@ -27,7 +18,7 @@ export default function AccountPage({ params }: { params: Promise<Params> }) {
 
 async function Account({ params }: { params: Promise<Params> }) {
   const { accountId } = await params;
-  const access = await requirePage("/accounts/[accountId]", { accountId });
+  await requirePage("/accounts/[accountId]", { accountId });
 
   const supabase = await createClient();
   const { data: account } = await supabase
@@ -43,7 +34,6 @@ async function Account({ params }: { params: Promise<Params> }) {
   const clientTools = TOOLS.filter((t) => t.scope !== "Campfire only").slice(0, 4);
 
   return (
-    <HubShell access={access} current="/accounts">
       <div className="hub-section-gap">
         <div>
           <p style={{ margin: "0 0 var(--cf-space-4)" }}>
@@ -158,6 +148,5 @@ async function Account({ params }: { params: Promise<Params> }) {
           </div>
         </section>
       </div>
-    </HubShell>
   );
 }

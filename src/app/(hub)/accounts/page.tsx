@@ -1,20 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { requirePage } from "@/lib/auth/guard";
 import { createClient } from "@/lib/supabase/server";
 
 export default function AccountsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="hub">
-          <main className="hub-main">
-            <p className="hub-muted">Loading accounts…</p>
-          </main>
-        </div>
-      }
-    >
+    <Suspense fallback={<p className="hub-muted">Loading accounts…</p>}>
       <AccountList />
     </Suspense>
   );
@@ -31,7 +22,6 @@ async function AccountList() {
     .order("name");
 
   return (
-    <HubShell access={access} current="/accounts">
       <div className="hub-section-gap">
         <div>
           <h1 className="hub-page-title" style={{ margin: 0 }}>
@@ -71,6 +61,5 @@ async function AccountList() {
           </div>
         )}
       </div>
-    </HubShell>
   );
 }

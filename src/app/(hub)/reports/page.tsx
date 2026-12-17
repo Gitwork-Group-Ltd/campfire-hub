@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { REPORTS } from "@/lib/demo/data";
@@ -13,10 +12,9 @@ export default function Page() {
 }
 
 async function Section() {
-  const access = await requirePage("/reports");
+  await requirePage("/reports");
 
   return (
-    <HubShell access={access} current="/reports">
       <div className="hub-section-gap">
         <PageHeader
           title="Reports"
@@ -55,16 +53,9 @@ async function Section() {
           />
         </div>
       </div>
-    </HubShell>
   );
 }
 
 function Loading() {
-  return (
-    <div className="hub">
-      <main className="hub-main">
-        <p className="hub-muted">Loading…</p>
-      </main>
-    </div>
-  );
+  return <p className="hub-muted">Loading…</p>;
 }

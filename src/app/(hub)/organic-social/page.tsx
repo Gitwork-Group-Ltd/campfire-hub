@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { BrandBar, DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { BRANDS, POSTS, brandName } from "@/lib/demo/data";
@@ -13,11 +12,10 @@ export default function Page() {
 }
 
 async function Section() {
-  const access = await requirePage("/organic-social");
+  await requirePage("/organic-social");
   const needsApproval = POSTS.filter((p) => p.status.label === "Needs approval").length;
 
   return (
-    <HubShell access={access} current="/organic-social">
       <div className="hub-section-gap">
         <PageHeader
           title="Organic social"
@@ -45,16 +43,9 @@ async function Section() {
           ))}
         />
       </div>
-    </HubShell>
   );
 }
 
 function Loading() {
-  return (
-    <div className="hub">
-      <main className="hub-main">
-        <p className="hub-muted">Loading…</p>
-      </main>
-    </div>
-  );
+  return <p className="hub-muted">Loading…</p>;
 }

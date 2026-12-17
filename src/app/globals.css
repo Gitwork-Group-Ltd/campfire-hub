@@ -360,6 +360,16 @@ a {
   min-width: 0;
 }
 
+/* Mobile top bar + slide-out drawer. Hidden on desktop; shown below the
+ * breakpoint, where the sidebar is hidden instead. */
+.hub-topbar {
+  display: none;
+}
+
+.hub-drawer-overlay {
+  display: none;
+}
+
 .hub-brand {
   display: flex;
   align-items: center;
@@ -514,28 +524,74 @@ a {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 860px) {
   .hub {
-    flex-direction: column;
+    display: block;
   }
+
+  /* The persistent desktop sidebar steps aside for the top bar. */
   .hub-sidebar {
-    position: static;
-    height: auto;
-    width: auto;
-    flex: none;
-    border-right: none;
-    border-bottom: 1px solid var(--cf-border-on-dark);
+    display: none;
   }
-  .hub-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .hub-side-foot {
-    margin-top: 0;
-    flex-direction: row;
+
+  .hub-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--cf-space-4);
+    height: 56px;
+    padding: 0 var(--cf-space-5);
+    background: var(--cf-surface-dark-2);
+    border-bottom: 1px solid var(--cf-border-on-dark);
   }
+
+  .hub-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid var(--cf-border-on-dark);
+    border-radius: var(--cf-radius-sm);
+    background: var(--cf-surface-dark);
+    color: var(--cf-on-dark);
+    cursor: pointer;
+  }
+
+  .hub-drawer-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: color-mix(in srgb, #000000 55%, transparent);
+  }
+
+  .hub-drawer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(286px, 84vw);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-6);
+    padding: var(--cf-space-5);
+    background: var(--cf-surface-dark-2);
+    border-right: 1px solid var(--cf-border-on-dark);
+    overflow-y: auto;
+  }
+
+  .hub-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cf-space-4);
+  }
+
   .hub-main {
     padding: var(--cf-space-8) var(--cf-space-5) var(--cf-space-12);
   }

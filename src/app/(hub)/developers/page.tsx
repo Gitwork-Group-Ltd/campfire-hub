@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { HubShell } from "@/components/hub-shell";
 import { DataTable, PageHeader, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 
@@ -29,10 +28,9 @@ const MCP_TOOLS: Array<[string, string, string]> = [
 ];
 
 async function Section() {
-  const access = await requirePage("/developers");
+  await requirePage("/developers");
 
   return (
-    <HubShell access={access} current="/settings">
       <div className="hub-section-gap">
         <PageHeader
           title="API & MCP"
@@ -101,16 +99,9 @@ async function Section() {
           </p>
         </section>
       </div>
-    </HubShell>
   );
 }
 
 function Loading() {
-  return (
-    <div className="hub">
-      <main className="hub-main">
-        <p className="hub-muted">Loading…</p>
-      </main>
-    </div>
-  );
+  return <p className="hub-muted">Loading…</p>;
 }
