@@ -52,6 +52,8 @@ export const ROUTES = {
   "/tools": { rule: { access: "permission", permission: "tools.view" }, nav: { label: "Tools" } },
   "/settings": { rule: { access: "permission", permission: "integrations.manage" }, nav: { label: "Settings" } },
   "/developers": { rule: { access: "permission", permission: "api.keys" } },
+  // The living component catalogue. Internal: same gate as Settings.
+  "/design-system": { rule: { access: "permission", permission: "integrations.manage" } },
 
   // Pages — reachable, but not shown in the top nav.
   "/sign-in": { rule: { access: "public" } },

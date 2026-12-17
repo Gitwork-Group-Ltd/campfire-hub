@@ -110,17 +110,30 @@ async function Section() {
           <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
             Developers
           </h2>
-          <Link href="/developers" className="hub-card hub-account-card">
-            <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
-              API &amp; MCP
-            </p>
-            <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-              REST endpoints, API-key auth, webhooks and the MCP server for Claude and other AI tools.
-            </p>
-            <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
-              Open developer docs →
-            </p>
-          </Link>
+          <div className="hub-tiles">
+            <Link href="/developers" className="hub-card hub-account-card">
+              <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
+                API &amp; MCP
+              </p>
+              <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
+                REST endpoints, API-key auth, webhooks and the MCP server for Claude and other AI tools.
+              </p>
+              <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
+                Open developer docs →
+              </p>
+            </Link>
+            <Link href="/design-system" className="hub-card hub-account-card">
+              <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
+                Design system
+              </p>
+              <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
+                The living catalogue: tokens, icons and every shared component, so the build stays consistent and nothing is re-rolled.
+              </p>
+              <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
+                Open the catalogue →
+              </p>
+            </Link>
+          </div>
         </section>
       </div>
   );

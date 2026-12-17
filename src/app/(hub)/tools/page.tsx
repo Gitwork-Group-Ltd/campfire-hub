@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { Suspense } from "react";
 import { DataTable, PageHeader, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
@@ -33,7 +34,19 @@ async function Section() {
         <DataTable
           columns={["Tool", "Category", "Scope", "How to sign in", "Status"]}
           rows={TOOLS.map((t) => rowCells(
-            <span className="hub-cell-strong">{t.name}</span>,
+            t.url ? (
+              <a
+                href={t.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hub-cell-strong hub-tool-link"
+              >
+                {t.name}
+                <ExternalLink size={13} strokeWidth={1.8} aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="hub-cell-strong">{t.name}</span>
+            ),
             <span className="hub-cell-sub">{t.category}</span>,
             <span className="hub-cell-sub">{t.scope}</span>,
             <span className="hub-cell-sub">{t.signIn}</span>,

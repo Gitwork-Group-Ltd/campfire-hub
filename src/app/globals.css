@@ -1157,3 +1157,113 @@ a {
 
 .hub-method-get { color: var(--cf-status-ok); }
 .hub-method-post { color: var(--cf-orange-300); }
+
+/* ---- Design system catalogue (/design-system) ---- */
+.hub-ds-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-8);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+}
+
+.hub-ds-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.hub-ds-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+
+.hub-ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--cf-space-5);
+}
+
+.hub-ds-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.hub-ds-chip {
+  height: 48px;
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-ds-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-ds-spacerow {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+}
+
+.hub-ds-bar {
+  height: 16px;
+  background: var(--cf-orange);
+  border-radius: var(--cf-radius-sm);
+}
+
+.hub-ds-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--cf-space-4);
+}
+
+.hub-ds-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-sm);
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-ds-icon .hub-ds-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-on-dark-secondary);
+}
+
+/* A tool name that links out to the tool. */
+.hub-tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  color: var(--cf-on-dark);
+  text-decoration: none;
+}
+
+.hub-tool-link svg {
+  color: var(--cf-on-dark-muted);
+}
+
+.hub-tool-link:hover {
+  color: var(--cf-orange);
+}
+
+.hub-tool-link:hover svg {
+  color: var(--cf-orange);
+}

@@ -183,9 +183,12 @@ export type Tool = {
   signIn: string;
   scope: string;
   status: { label: string; tone: Tone };
+  /** When set, the tool name links out to it (opens in a new tab). */
+  url?: string;
 };
 
 export const TOOLS: Tool[] = [
+  { name: "Spark", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" }, url: "https://staging-campfire-dashboard.vercel.app/" },
   { name: "CreatorLab", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" } },
   { name: "Later", category: "Creative", signIn: "Shared login", scope: "All clients", status: { label: "Live", tone: "ok" } },
   { name: "Frame.io", category: "Creative", signIn: "Ask your account manager", scope: "Per account", status: { label: "Live", tone: "ok" } },
