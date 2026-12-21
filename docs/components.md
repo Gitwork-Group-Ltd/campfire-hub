@@ -1,0 +1,89 @@
+# Components
+
+The one blessed set. Build every Hub page from these. If something here covers
+what you need, use it; do not hand-roll markup or add inline `style` spacing.
+Missing a pattern? Add it to the library (`src/components/hub/ui.tsx` for
+server-safe, `ui-client.tsx` for anything stateful) with token-based CSS in
+`src/app/globals.css`, then use it.
+
+- **Live reference:** `/design-system` in the running app.
+- **Import:** `@/components/hub/ui` (server) and `@/components/hub/ui-client` (client).
+- **Tokens, not values:** colour/spacing/radius/motion come from `--cf-*`. Never a raw hex, never a pixel margin.
+
+## Layout & page
+
+| Component | Use it for |
+| --- | --- |
+| `Stack` | The vertical rhythm wrapper for a page's sections. |
+| `PageHeader` | The page title row, with an optional single `action`. |
+| `Breadcrumb` | The small "SECTION · CONTEXT" line above a title. |
+| `HeroHeader` | The large serif headline block on a dashboard. |
+| `Footer` | The confidential footer (already in the hub layout). |
+| `PageSkeleton` | Suspense fallback while a page's auth/data loads. |
+| `EmptyState` | A list or table with nothing in it yet. |
+
+Grid helpers (CSS classes): `hub-grid` + `hub-grid-3` / `hub-grid-hero`. Gap and
+columns are fixed; do not set your own grid gaps.
+
+## Surfaces
+
+| Component | Use it for |
+| --- | --- |
+| `Card` + `CardLabel` | The one card primitive. A flex column; white surface, soft shadow. |
+| `StatCard` | A headline figure: **label → figure → footer pinned to the bottom**. A row of them lines up on one plane. Pass `variant="date"` for short text values; `foot` for the meter/chip/link. Do not build a figure card by hand. |
+| `StatTiles` + `StatTile` | A compact row of small labelled stats with a tone. |
+| `Figure` | A large standalone figure block. |
+
+## Data
+
+| Component | Use it for |
+| --- | --- |
+| `DataTable` + `rowCells` | Every table. One style; `rowCells(...)` builds a row's cells. |
+| `Meter` | A single horizontal progress bar. |
+| `StackedBar` | A multi-segment bar with an optional marker. |
+| `Timeline` | A horizontal step/stage track. |
+| `BrandBar` / `FilterChips` | A row of brand pills / filter chips. |
+
+## Forms
+
+| Component | Use it for |
+| --- | --- |
+| `Field` | The labelled wrapper. Props: `hint`, `optional`, `count={{value,max}}`, `error`. Shows the counter and an inline error (via `role="alert"`), and sets the invalid state. |
+| `Input` / `Textarea` / `Select` | The controls. They spread native props, so pass `maxLength`, `required`, `aria-invalid`, `onBlur`. |
+| `Switch` | A boolean toggle. |
+| `Button` | Actions. `variant="solid"` for the one primary per view; `ghost` otherwise. `size="sm"` for dense rows. |
+
+**Validation pattern.** Validate on blur and on submit (not every keystroke).
+Show the error in the `Field`, cap length with `maxLength`, and keep the *same*
+rules on the server action — a POST can arrive without the form. Put the shared
+rules next to the feature, e.g. `src/lib/clients/validation.ts`, and import them
+in both the form and the action.
+
+## Overlays & feedback (client)
+
+| Component | Use it for |
+| --- | --- |
+| `Modal` | A focused task or form. White, scrollable, animates in. Close on Escape/overlay. |
+| `Tabs` / `Segmented` | In-page switching. |
+| `ToastProvider` + `useToast` | Transient success/error messages after an action. |
+| `Alert` | An inline message block. Tones: `info`, `success`, `warning`, `danger`. |
+| `StatusBadge` | A coloured status dot + label. Tones from `Tone`. |
+| `Tag` / `Chip` | A quiet label / a rounded filter chip. |
+
+## Identity & text
+
+`Avatar`, `TextLink`, `InlineCode`, `CodeBlock`, `PersonCard`, `InfoBanner`.
+
+## Icons
+
+`lucide-react` only. Import the named icon; never hand-draw an SVG path. Nav
+icons are mapped in `hub-chrome.tsx` — add the route's icon there.
+
+## Motion
+
+Use the tokens and utility classes, never ad-hoc durations:
+
+- Tokens: `--cf-motion-fast` (140ms), `--cf-motion` (200ms), `--cf-motion-slow`
+  (320ms); eases `--cf-ease`, `--cf-ease-out`.
+- Entrances: `cf-animate-fade`, `cf-animate-pop`, `cf-animate-rise`.
+- `prefers-reduced-motion` is handled globally; you don't need to guard per use.

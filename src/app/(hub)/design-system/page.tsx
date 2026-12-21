@@ -34,10 +34,14 @@ import {
   CodeBlock,
   DataTable,
   EmptyState,
+  Field,
   InlineCode,
+  Input,
   Meter,
   PageHeader,
+  Select,
   Stack,
+  StatCard,
   StatTile,
   StatTiles,
   StatusBadge,
@@ -186,6 +190,28 @@ async function Section() {
         </div>
       </Block>
 
+      <Block title="Stat cards" note="One anatomy: label → figure → footer pinned to the bottom. A row shares one plane.">
+        <div className="hub-grid hub-grid-3">
+          <StatCard
+            label="Needs attention"
+            value="2"
+            foot={<p className="hub-subline">2 deliverables due.</p>}
+          />
+          <StatCard
+            label="Delivered"
+            value="64"
+            unit="%"
+            foot={<Meter pct={64} />}
+          />
+          <StatCard
+            label="Next report"
+            value="Fri 15 Jan"
+            variant="date"
+            foot={<p><Chip>15 days left</Chip></p>}
+          />
+        </div>
+      </Block>
+
       <Block title="Cards & stat tiles">
         <StatTiles>
           <StatTile label="Overdue" value="2" note="Needs attention" tone="bad" />
@@ -236,6 +262,34 @@ async function Section() {
           <CodeBlock>{`import { Button, Card } from "@/components/hub/ui";
 
 <Button variant="solid">Save</Button>`}</CodeBlock>
+        </div>
+      </Block>
+
+      <Block title="Forms & validation" note="Validate on blur and submit. Cap length with maxLength and keep the same rules on the server action.">
+        <div className="hub-form">
+          <Field label="Client name" count={{ value: 7, max: 50 }}>
+            <Input defaultValue="L'Oréal" maxLength={50} />
+          </Field>
+          <Field label="Workspace label" optional hint="Defaults to the name." count={{ value: 0, max: 40 }}>
+            <Input placeholder="L'Oréal" maxLength={40} />
+          </Field>
+          <Field label="Accent colour" optional error="Use a 6-digit hex like #FFA11A.">
+            <Input defaultValue="red" aria-invalid maxLength={7} />
+          </Field>
+          <Field label="Account manager" optional>
+            <Select defaultValue="">
+              <option value="">Assign later</option>
+              <option value="1">Sam Ellison</option>
+            </Select>
+          </Field>
+        </div>
+      </Block>
+
+      <Block title="Motion" note="Use the --cf-motion-* tokens and cf-animate-* classes. prefers-reduced-motion is handled globally.">
+        <div className="hub-row">
+          <span className="hub-chip cf-animate-fade">fade</span>
+          <span className="hub-chip cf-animate-pop">pop</span>
+          <span className="hub-chip cf-animate-rise">rise</span>
         </div>
       </Block>
 

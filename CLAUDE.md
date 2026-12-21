@@ -97,6 +97,33 @@ spacing, components). It wins over anything else. Use the `--cf-*` CSS variables
 in `src/app/globals.css`; never a raw hex. If a design needs something not in
 `DESIGN.md`, stop and ask rather than inventing a value. UK English throughout.
 
+The hub is **light by default**. Dark is an optional treatment: add `.theme-dark`
+to the `.hub` element. Both come from the same surface tokens scoped on `.hub`,
+so never hard-code a light or dark colour in a component. Retint per client only
+through the accent tokens (`ClientTheme`), never by editing component CSS.
+
+## Components
+
+There is **one** component library: `src/components/hub/ui.tsx` (server) and
+`ui-client.tsx` (client, for anything with state). `docs/components.md` is the
+catalogue (what each is for, its import, when to use it); `/design-system` is the
+live reference. **Use the library. Do not hand-roll markup for anything it
+already covers, and do not add inline `style` margins or padding** — spacing
+comes from the `--cf-*` tokens and the primitives. If a pattern is missing, add
+it to the library with token-based CSS, then use it; don't one-off it in a page.
+
+Rules that keep the UI uniform:
+
+- **Cards:** `Card` / `StatCard`. A row of stat cards shares one plane: label →
+  figure → footer pinned to the bottom. Never a bare `.hub-card` with inline margins.
+- **Tables:** `DataTable` + `rowCells`. One table style everywhere.
+- **Forms:** `Field` wrapping `Input` / `Textarea` / `Select`. Validate on blur
+  and submit, show inline errors, cap length with `maxLength`, and enforce the
+  same rules on the server action (a POST can skip the form). Keep shared field
+  rules next to the feature, e.g. `src/lib/clients/validation.ts`.
+- **Motion:** the `--cf-motion-*` tokens and `cf-animate-*` classes; no ad-hoc
+  durations. `prefers-reduced-motion` is handled globally.
+
 ## Demo entry (hidden)
 
 Clicking the wordmark on the sign-in page signs in a fixed demo user, so Hub can
