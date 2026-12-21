@@ -201,6 +201,7 @@ type ButtonProps = {
   href?: string;
   type?: "button" | "submit";
   onClick?: () => void;
+  disabled?: boolean;
 };
 
 /**
@@ -208,19 +209,39 @@ type ButtonProps = {
  * `href` is set. Use `variant="solid"` for the primary action on a view, at
  * most one per view.
  */
-export function Button({ children, variant = "ghost", size = "md", href, type = "button", onClick }: ButtonProps) {
+export function Button({
+  children,
+  variant = "ghost",
+  size = "md",
+  href,
+  type = "button",
+  onClick,
+  disabled = false,
+}: ButtonProps) {
   const cls = [variant === "solid" ? "hub-btn-solid" : "hub-btn-ghost", size === "sm" ? "hub-btn-sm" : ""]
     .filter(Boolean)
     .join(" ");
   if (href) {
     return (
-      <Link href={href} className={cls} onClick={onClick}>
+      <Link
+        href={disabled ? "#" : href}
+        className={cls}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(e) => {
+          if (disabled) {
+            e.preventDefault();
+            return;
+          }
+          onClick?.();
+        }}
+      >
         {children}
       </Link>
     );
   }
   return (
-    <button type={type} className={cls} onClick={onClick}>
+    <button type={type} className={cls} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   );

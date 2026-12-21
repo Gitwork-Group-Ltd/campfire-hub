@@ -88,3 +88,21 @@ insert into public.client_configs (account_id, display_name, workspace_label, ki
     array['home', 'work', 'organic-social', 'campaigns', 'reports', 'approvers'],
     '{"organic-social": "Social"}'::jsonb
   );
+
+-- Demo integration connections, so the Integrations admin area shows a realistic
+-- mix. Connection state only — never credentials (those live server-side). Wella
+-- One is wired to most sources; L'Oréal is leaner, with one in an error state to
+-- show the status handling.
+insert into public.client_integrations (account_id, integration_key, status, last_synced_at) values
+  ('00000000-0000-4000-b000-0000000000d1', 'creatorlab', 'connected', now() - interval '2 hours'),
+  ('00000000-0000-4000-b000-0000000000d1', 'scoro',      'connected', now() - interval '1 day'),
+  ('00000000-0000-4000-b000-0000000000d1', 'slack',      'connected', now() - interval '20 minutes'),
+  ('00000000-0000-4000-b000-0000000000d1', 'gdrive',     'connected', now() - interval '3 days'),
+  ('00000000-0000-4000-b000-0000000000d1', 'meta',       'connected', now() - interval '5 hours'),
+  ('00000000-0000-4000-b000-0000000000d1', 'stripe',     'connected', now() - interval '6 hours'),
+  ('00000000-0000-4000-b000-0000000000d1', 'tiktok',     'error',     now() - interval '2 days'),
+  ('00000000-0000-4000-b000-0000000000d2', 'creatorlab', 'connected', now() - interval '4 hours'),
+  ('00000000-0000-4000-b000-0000000000d2', 'scoro',      'connected', now() - interval '2 days'),
+  ('00000000-0000-4000-b000-0000000000d2', 'meta',       'connected', now() - interval '1 hour'),
+  ('00000000-0000-4000-b000-0000000000d2', 'gdrive',     'connected', now() - interval '5 days'),
+  ('00000000-0000-4000-b000-0000000000d2', 'stripe',     'error',     now() - interval '3 days');
