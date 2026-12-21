@@ -887,6 +887,20 @@ a {
   max-width: 70ch;
 }
 
+/* The title + "In build" chip row of a placeholder page. */
+.hub-placeholder-head {
+  margin-bottom: var(--cf-space-3);
+}
+
+/* A plain bulleted list inside a card (placeholder "what this will hold"). */
+.hub-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  margin: 0;
+  padding-left: var(--cf-space-5);
+}
+
 /* A line of readable body copy at full ink colour (inside a card update, etc.). */
 .hub-body {
   margin: 0 0 var(--cf-space-2);
@@ -1162,7 +1176,7 @@ a {
 }
 
 .hub-page-title {
-  margin: 0 0 var(--cf-space-2);
+  margin: 0;
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1656,6 +1670,17 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--cf-space-4);
+}
+
+/* The showcase stack controls spacing with its gap, so its rows carry no margin
+ * of their own — call sites never need an inline reset. */
+.hub-ds-stack > * {
+  margin: 0;
+}
+
+/* Body-copy sample in the showcase, at full ink colour. */
+.hub-ds-body {
+  color: var(--cf-on-dark);
 }
 
 .hub-ds-swatches {
@@ -2412,6 +2437,11 @@ textarea.hub-input {
   gap: var(--cf-space-3);
 }
 
+/* Pushes a PersonCard's badge to the right edge of its head row. */
+.hub-person-badge {
+  margin-left: auto;
+}
+
 /* Segmented toggle. */
 .hub-seg-wrap {
   display: flex;
@@ -2420,12 +2450,17 @@ textarea.hub-input {
 }
 
 .hub-seg {
+  align-self: flex-start;
   display: inline-flex;
   gap: 2px;
   padding: 3px;
   border-radius: var(--cf-radius-pill);
   background: var(--cf-surface-dark);
   border: 1px solid var(--cf-border-on-dark);
+}
+
+.hub-seg.is-end {
+  align-self: flex-end;
 }
 
 .hub-seg-btn {

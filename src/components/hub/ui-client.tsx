@@ -48,7 +48,7 @@ export function Segmented({ options, align = "start" }: { options: TabItem[]; al
   const current = options.find((o) => o.id === active) ?? options[0];
   return (
     <div className="hub-seg-wrap">
-      <div className="hub-seg" style={{ alignSelf: align === "end" ? "flex-end" : "flex-start" }} role="tablist">
+      <div className={`hub-seg${align === "end" ? " is-end" : ""}`} role="tablist">
         {options.map((o) => (
           <button
             key={o.id}

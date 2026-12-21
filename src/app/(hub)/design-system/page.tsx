@@ -139,11 +139,11 @@ async function Section() {
 
       <Block title="Type" note="Set with the brand type scale.">
         <div className="hub-ds-stack">
-          <p className="hub-hero" style={{ margin: 0 }}>Hero serif — 56</p>
-          <h2 className="hub-page-title" style={{ margin: 0 }}>Page title — 28</h2>
-          <p style={{ margin: 0, color: "var(--cf-on-dark)" }}>Body — 15. The default paragraph size for reading.</p>
-          <p className="hub-subline" style={{ margin: 0 }}>Subline — a quieter line under a title.</p>
-          <p className="hub-card-label" style={{ margin: 0 }}>Card label — 12, upper</p>
+          <p className="hub-hero">Hero serif — 56</p>
+          <h2 className="hub-page-title">Page title — 28</h2>
+          <p className="hub-ds-body">Body — 15. The default paragraph size for reading.</p>
+          <p className="hub-subline">Subline — a quieter line under a title.</p>
+          <p className="hub-card-label">Card label — 12, upper</p>
         </div>
       </Block>
 

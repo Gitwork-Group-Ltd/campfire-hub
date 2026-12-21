@@ -80,14 +80,8 @@ export function PageHeader({
   return (
     <div className="hub-pagehead">
       <div>
-        <h1 className="hub-page-title" style={{ margin: 0 }}>
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)", maxWidth: "70ch" }}>
-            {subtitle}
-          </p>
-        ) : null}
+        <h1 className="hub-page-title">{title}</h1>
+        {subtitle ? <p className="hub-subline hub-sectionhead-sub">{subtitle}</p> : null}
       </div>
       {action ? <div className="hub-row">{action}</div> : null}
     </div>
@@ -128,7 +122,7 @@ export function StatTile({
         {unit ? <span className="unit">{unit}</span> : null}
       </p>
       {note ? (
-        <p className={`hub-subline${tone ? ` tone-text-${tone}` : ""}`} style={{ marginTop: "var(--cf-space-2)" }}>
+        <p className={`hub-subline hub-subhead${tone ? ` tone-text-${tone}` : ""}`}>
           {note}
         </p>
       ) : null}
@@ -600,7 +594,7 @@ export function Figure({
         {unit ? <span className="unit">{unit}</span> : null}
         {pct !== undefined ? <span className="hub-figure-pct">{pct}%</span> : null}
       </p>
-      {note ? <p className="hub-subline" style={{ margin: 0 }}>{note}</p> : null}
+      {note ? <p className="hub-subline">{note}</p> : null}
     </div>
   );
 }
@@ -636,7 +630,7 @@ export function StackedBar({ segments, markerPct, caption }: { segments: BarSegm
           </span>
         ))}
       </div>
-      {caption ? <p className="hub-subline" style={{ margin: 0 }}>{caption}</p> : null}
+      {caption ? <p className="hub-subline">{caption}</p> : null}
     </div>
   );
 }
@@ -730,13 +724,13 @@ export function PersonCard({
     <div className="hub-card hub-person">
       <div className="hub-person-head">
         <Avatar initials={initials} />
-        <div style={{ minWidth: 0 }}>
-          <p className="hub-cell-strong" style={{ margin: 0 }}>{name}</p>
-          <p className="hub-subline" style={{ margin: "2px 0 0" }}>{role}</p>
+        <div className="hub-rowmeta">
+          <p className="hub-cell-strong">{name}</p>
+          <p className="hub-subline">{role}</p>
         </div>
-        {badge ? <div style={{ marginLeft: "auto" }}>{badge}</div> : null}
+        {badge ? <div className="hub-person-badge">{badge}</div> : null}
       </div>
-      {note ? <p className="hub-subline" style={{ margin: 0 }}>{note}</p> : null}
+      {note ? <p className="hub-subline">{note}</p> : null}
     </div>
   );
 }

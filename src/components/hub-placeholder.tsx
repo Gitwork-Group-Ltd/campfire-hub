@@ -16,20 +16,16 @@ export function HubPlaceholder({
   return (
     <div className="hub-section-gap">
       <div>
-        <div className="hub-row" style={{ marginBottom: "var(--cf-space-3)" }}>
-          <h1 className="hub-page-title" style={{ margin: 0 }}>
-            {title}
-          </h1>
+        <div className="hub-row hub-placeholder-head">
+          <h1 className="hub-page-title">{title}</h1>
           <span className="hub-chip">In build</span>
         </div>
-        <p className="hub-subline" style={{ maxWidth: "60ch" }}>
-          {intro}
-        </p>
+        <p className="hub-subline hub-prose">{intro}</p>
       </div>
 
       <div className="hub-card">
         <p className="hub-card-label">What this section will hold</p>
-        <ul className="hub-section-gap" style={{ margin: 0, paddingLeft: "var(--cf-space-5)", gap: "var(--cf-space-2)" }}>
+        <ul className="hub-bullets">
           {points.map((point) => (
             <li key={point} className="hub-muted">
               {point}
