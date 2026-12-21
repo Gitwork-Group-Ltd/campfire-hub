@@ -14,13 +14,16 @@ server-safe, `ui-client.tsx` for anything stateful) with token-based CSS in
 
 | Component | Use it for |
 | --- | --- |
-| `Stack` | The vertical rhythm wrapper for a page's sections. |
+| `Stack` | The vertical rhythm wrapper. `gap`: `loose` (default, between a page's big blocks), `snug`, `tight`, `xtight` (a heading and its content, rows in a card). Never set an inline gap. |
 | `PageHeader` | The page title row, with an optional single `action`. |
+| `SectionHeader` | The one 20px heading **within** a page. Props: `title`, `subtitle`, `action`. Use this, never a hand-rolled `<h2>`. |
 | `Breadcrumb` | The small "SECTION · CONTEXT" line above a title. |
 | `HeroHeader` | The large serif headline block on a dashboard. |
 | `Footer` | The confidential footer (already in the hub layout). |
 | `PageSkeleton` | Suspense fallback while a page's auth/data loads. |
 | `EmptyState` | A list or table with nothing in it yet. |
+
+A section within a page is `Stack gap="tight"` → `SectionHeader` → its content.
 
 Grid helpers (CSS classes): `hub-grid` + `hub-grid-3` / `hub-grid-hero`. Gap and
 columns are fixed; do not set your own grid gaps.
@@ -30,16 +33,19 @@ columns are fixed; do not set your own grid gaps.
 | Component | Use it for |
 | --- | --- |
 | `Card` + `CardLabel` | The one card primitive. A flex column; white surface, soft shadow. |
+| `CardHead` | A card's header: `title` (+ `sub`) on the left, `end` on the right. `size="lg"` for a name-led card; `flush` when the `Card` is a gapped `Stack`. |
 | `StatCard` | A headline figure: **label → figure → footer pinned to the bottom**. A row of them lines up on one plane. Pass `variant="date"` for short text values; `foot` for the meter/chip/link. Do not build a figure card by hand. |
 | `StatTiles` + `StatTile` | A compact row of small labelled stats with a tone. |
+| `LinkCard` | An "open this" tile: `title` (+ `badge`), a line of copy, and a `cta` pinned to the bottom so a row of them aligns. For accounts, developer docs, etc. |
 | `Figure` | A large standalone figure block. |
 
 ## Data
 
 | Component | Use it for |
 | --- | --- |
-| `DataTable` + `rowCells` | Every table. One style; `rowCells(...)` builds a row's cells. |
-| `Meter` | A single horizontal progress bar. |
+| `DataTable` + `rowCells` | Every **columnar** table. One style; `rowCells(...)` builds a row's cells. |
+| `Rows` + `RowItem` | Every **flat list** (invoices, people, approvals). `RowItem` takes `title`, `sub`, an optional leading `index`, and a right-hand `end` cluster. One padding and alignment everywhere. |
+| `Meter` | A single horizontal progress bar. A meter sitting in a `RowItem` `end` uses `hub-meter-cell is-row`. |
 | `StackedBar` | A multi-segment bar with an optional marker. |
 | `Timeline` | A horizontal step/stage track. |
 | `BrandBar` / `FilterChips` | A row of brand pills / filter chips. |

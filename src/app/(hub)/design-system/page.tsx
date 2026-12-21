@@ -29,6 +29,7 @@ import {
   Breadcrumb,
   Button,
   Card,
+  CardHead,
   CardLabel,
   Chip,
   CodeBlock,
@@ -37,8 +38,12 @@ import {
   Field,
   InlineCode,
   Input,
+  LinkCard,
   Meter,
   PageHeader,
+  Rows,
+  RowItem,
+  SectionHeader,
   Select,
   Stack,
   StatCard,
@@ -224,7 +229,29 @@ async function Section() {
         </Card>
       </Block>
 
-      <Block title="Table">
+      <Block title="Section header, card head & link cards" note="One section heading, card header and 'open this' tile — use these, never a hand-rolled h2 or inline-margin card.">
+        <Stack gap="tight">
+          <SectionHeader
+            title="A section within a page"
+            subtitle="The 20px heading that leads a block, with an optional action."
+            action={<Button size="sm">Action</Button>}
+          />
+          <div className="hub-grid hub-grid-3">
+            <Card>
+              <CardHead title="Winter Glow" sub="Lumen Beauty · Dec" size="lg" end={<StatusBadge label="Live" tone="accent" />} />
+              <p className="hub-subline">A card head: title and sub left, status right.</p>
+            </Card>
+            <LinkCard href="/design-system" title="Open a section" cta="Open →">
+              A link tile. The CTA pins to the bottom so a row lines up.
+            </LinkCard>
+            <LinkCard href="/design-system" title="With a badge" badge={<Chip>Demo</Chip>} cta="Open →">
+              The optional badge sits top-right of the title.
+            </LinkCard>
+          </div>
+        </Stack>
+      </Block>
+
+      <Block title="Table" note="DataTable for columnar data.">
         <DataTable
           columns={["Deliverable", "Owner", "Due", "Status"]}
           rows={[
@@ -233,6 +260,23 @@ async function Section() {
             rowCells(<span className="hub-cell-strong">Unboxing r2</span>, "Priya Nair", <span className="hub-cell-sub">Mon 22 Dec</span>, <StatusBadge label="On track" tone="accent" />),
           ]}
         />
+      </Block>
+
+      <Block title="Row list" note="Rows + RowItem for a flat list. Optional leading index; a right-hand end cluster for value, status and actions.">
+        <Rows>
+          <RowItem
+            index="01"
+            title="CF-2041"
+            sub="Lumen Beauty · December retainer · Due 31 Dec"
+            end={<><span className="hub-amount">£18,000</span><StatusBadge label="Sent" tone="warn" /></>}
+          />
+          <RowItem
+            index="02"
+            title="CF-2038"
+            sub="Harbour & Hale · December retainer · Paid 08 Dec"
+            end={<><span className="hub-amount">£9,500</span><StatusBadge label="Paid" tone="ok" /></>}
+          />
+        </Rows>
       </Block>
 
       <Block title="Meter & brand bar">
