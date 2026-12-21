@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Access } from "@/lib/auth/access";
+import { Meter, StatCard } from "@/components/hub/ui";
 
 /**
  * The staff Home dashboard. A shaped, navigable foundation using made-up demo
@@ -69,42 +70,42 @@ export function HomeStaff({ access }: { access: Access }) {
       </div>
 
       <div className="hub-grid hub-grid-3">
-        <div className="hub-card">
-          <p className="hub-card-label">Needs your attention</p>
-          <p className="hub-figure">2</p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            2 deliverables due. <Link href="/work" className="hub-link">See the list</Link>
-          </p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-4)" }}>
-            Source: Campfire Hub · demo data
-          </p>
-        </div>
+        <StatCard
+          label="Needs your attention"
+          value="2"
+          foot={
+            <>
+              <p className="hub-subline">
+                2 deliverables due. <Link href="/work" className="hub-link">See the list</Link>
+              </p>
+              <p className="hub-subline">Source: Campfire Hub · demo data</p>
+            </>
+          }
+        />
 
-        <div className="hub-card">
-          <p className="hub-card-label">Team days this month</p>
-          <p className="hub-figure">
-            64<span className="unit">%</span>
-          </p>
-          <p className="hub-subline" style={{ margin: "var(--cf-space-3) 0 var(--cf-space-4)" }}>
-            28.1 of 44.1 days sold · confirmed for 7 of 13 people
-          </p>
-          <div className="hub-bar" aria-hidden="true">
-            <span style={{ width: "64%" }} />
-          </div>
-        </div>
+        <StatCard
+          label="Team days this month"
+          value="64"
+          unit="%"
+          foot={
+            <>
+              <p className="hub-subline">28.1 of 44.1 days sold · confirmed for 7 of 13 people</p>
+              <Meter pct={64} />
+            </>
+          }
+        />
 
-        <div className="hub-card">
-          <p className="hub-card-label">Next report due</p>
-          <p className="hub-figure" style={{ fontSize: "40px" }}>
-            Fri 15 Jan
-          </p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            December report, by 12:00 UK time
-          </p>
-          <p style={{ marginTop: "var(--cf-space-4)" }}>
-            <span className="hub-chip">15 working days left</span>
-          </p>
-        </div>
+        <StatCard
+          label="Next report due"
+          value="Fri 15 Jan"
+          variant="date"
+          foot={
+            <>
+              <p className="hub-subline">December report, by 12:00 UK time</p>
+              <p><span className="hub-chip">15 working days left</span></p>
+            </>
+          }
+        />
       </div>
 
       <div className="hub-card">

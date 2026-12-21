@@ -1,4 +1,5 @@
 import type { Access } from "@/lib/auth/access";
+import { StatCard } from "@/components/hub/ui";
 
 /**
  * The client Home. A client sees only their own brand's world: what is waiting
@@ -21,33 +22,29 @@ export function HomeClient({ access }: { access: Access }) {
       </div>
 
       <div className="hub-grid hub-grid-3">
-        <div className="hub-card">
-          <p className="hub-card-label">Approvals waiting</p>
-          <p className="hub-figure">3</p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            Soonest due Thu 18 Dec. <span className="hub-link">Review</span>
-          </p>
-        </div>
+        <StatCard
+          label="Approvals waiting"
+          value="3"
+          foot={
+            <p className="hub-subline">
+              Soonest due Thu 18 Dec. <span className="hub-link">Review</span>
+            </p>
+          }
+        />
 
-        <div className="hub-card">
-          <p className="hub-card-label">Delivered this month</p>
-          <p className="hub-figure">
-            12<span className="unit"> / 18</span>
-          </p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            6 still in progress across the retainer
-          </p>
-        </div>
+        <StatCard
+          label="Delivered this month"
+          value="12"
+          unit=" / 18"
+          foot={<p className="hub-subline">6 still in progress across the retainer</p>}
+        />
 
-        <div className="hub-card">
-          <p className="hub-card-label">Next report</p>
-          <p className="hub-figure" style={{ fontSize: "40px" }}>
-            Fri 15 Jan
-          </p>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-            Your December performance report
-          </p>
-        </div>
+        <StatCard
+          label="Next report"
+          value="Fri 15 Jan"
+          variant="date"
+          foot={<p className="hub-subline">Your December performance report</p>}
+        />
       </div>
     </div>
   );

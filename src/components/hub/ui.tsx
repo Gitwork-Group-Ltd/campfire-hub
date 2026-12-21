@@ -96,6 +96,38 @@ export function StatTile({
 }
 
 /**
+ * StatCard: the blessed headline-figure card. Fixed anatomy — label on top,
+ * the figure, then a footer pinned to the bottom — so a row of them lines up
+ * whatever each footer holds. Use this for any "big number + context" panel;
+ * do not hand-roll a card with inline margins.
+ */
+export function StatCard({
+  label,
+  value,
+  unit,
+  variant,
+  foot,
+}: {
+  label: string;
+  value: React.ReactNode;
+  unit?: string;
+  /** "date" shrinks the figure for short text values so it top-aligns with numeric cards. */
+  variant?: "date";
+  foot?: React.ReactNode;
+}) {
+  return (
+    <div className="hub-card hub-statcard">
+      <p className="hub-card-label">{label}</p>
+      <p className={`hub-figure${variant === "date" ? " hub-figure-date" : ""}`}>
+        {value}
+        {unit ? <span className="unit">{unit}</span> : null}
+      </p>
+      {foot ? <div className="hub-statcard-foot">{foot}</div> : null}
+    </div>
+  );
+}
+
+/**
  * Build one table row's cells. Variadic (not an array literal) so the cells,
  * which DataTable already keys itself when it renders each <td>, don't trip the
  * react/jsx-key lint rule at the call site.

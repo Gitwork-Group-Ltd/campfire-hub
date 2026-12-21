@@ -882,12 +882,36 @@ a {
   font-size: 14px;
 }
 
-/* Cards on dark */
+/* The one card primitive. A flex column so content stacks predictably and a
+ * StatCard can pin its footer to the bottom, keeping values and footers on the
+ * same plane across a row. White surface + soft shadow reads crisp on paper;
+ * the shadow is none under .theme-dark. */
 .hub-card {
-  background: var(--cf-surface-dark-2);
+  display: flex;
+  flex-direction: column;
+  background: var(--cf-surface-dark);
   border: 1px solid var(--cf-border-on-dark);
   border-radius: var(--cf-radius-md);
   padding: var(--cf-space-6);
+  box-shadow: var(--cf-card-shadow);
+}
+
+/* StatCard: label (top) → figure → footer (pinned bottom). Fixed anatomy so a
+ * row of them aligns regardless of how much each footer holds. */
+.hub-statcard {
+  min-height: 200px;
+}
+
+.hub-statcard .hub-figure {
+  margin: var(--cf-space-3) 0 0;
+}
+
+.hub-statcard-foot {
+  margin-top: auto;
+  padding-top: var(--cf-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
 }
 
 .hub-card-label {
@@ -929,6 +953,12 @@ a {
 .hub-figure .unit {
   font-size: 28px;
   color: var(--cf-on-dark-secondary);
+}
+
+/* Figure variant for short text values (dates, names) that won't fit the big
+ * numeric size. Top-aligns with numeric figures so cards stay on one plane. */
+.hub-figure-date {
+  font-size: 38px;
 }
 
 .hub-muted {
