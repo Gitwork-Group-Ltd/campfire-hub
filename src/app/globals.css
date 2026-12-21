@@ -984,6 +984,7 @@ a {
 }
 
 .hub-figure {
+  margin: 0;
   font-family: var(--cf-font-serif);
   font-size: 56px;
   line-height: 1;
@@ -1323,6 +1324,7 @@ a {
 }
 
 .hub-cell-sub {
+  margin: 0;
   color: var(--cf-on-dark-secondary);
 }
 
@@ -2551,6 +2553,7 @@ textarea.hub-input {
 
 /* A figure number that can stand on its own (outside a card). */
 .hub-figure-sm {
+  margin: 0;
   font-family: var(--cf-font-serif);
   line-height: 1;
   color: var(--cf-on-dark);
