@@ -31,9 +31,23 @@ src/lib/clients/
   features.ts   The catalogue of toggleable product features, and which routes
                 each one owns (featureForRoute).
   config.ts     ClientConfig: per-client features, nav label overrides, accent
-                theme, brand set, display name. Plus the resolver and helpers.
+                theme, brand set, display name. The resolver and helpers.
+  admin.ts      Read model for the Clients admin page.
   config.test.ts
+
+src/app/(hub)/clients/
+  page.tsx           The admin page (gated on accounts.manage).
+  clients-manager.tsx Interactive UI: create, toggle, assign.
+  actions.ts         Server actions, each re-checking accounts.manage.
+
+supabase/migrations/20261221000000_client_configs.sql
+  The client_configs table + account_members.is_lead + RLS + my_access.
 ```
+
+The live source of a client's config is the **database** (`client_configs`),
+read through `my_access()` and carried on `access.clientConfig`. The configs in
+`config.ts` (`WELLA`, `CAMPFIRE_INTERNAL`) are the fallback when an account has
+no row yet, and the staff internal view.
 
 Wired into the existing model in three places, nowhere else:
 
@@ -82,26 +96,38 @@ The resolver `clientConfigFor(access)` returns:
 - staff (or signed-out) → `CAMPFIRE_INTERNAL` (every feature, default labels)
 - a client → `CLIENTS[accountId]`, falling back to `WELLA`
 
-## How to…
+## For an admin, in the product
 
-**Onboard a client.** Add a `ClientConfig` and register it in `CLIENTS` by the
-client's account id. Give it the features they bought, any label overrides and
-(optionally) an accent. That is the whole change on the app side; their data
-isolation is already handled by RLS on their account.
+An admin (anyone with `accounts.manage`, i.e. the Admin or Owner role) gets a
+**Clients** item in the sidebar. From there:
 
-**Turn a feature on or off.** Add or remove the `FeatureKey` in the client's
-`features`. The nav item disappears and its routes return "forbidden". No
-permission changes, no page edits.
+- **Onboard a client.** "New client" → name, workspace label, the features they
+  get, an optional account manager and accent. This creates the account, its
+  config and the manager's membership in one go. Data isolation is already
+  handled by RLS on the new account.
+- **Turn a feature on or off.** Click a feature on a client's card. It saves
+  straight away; the nav item appears or disappears and its routes open or
+  return "forbidden".
+- **Assign an account manager.** Pick a staff member from the client's card. They
+  become the account's lead and gain access to it.
 
-**Rename a menu item.** Add an entry to the client's `navLabels`, e.g.
-`{ work: "My Tasks" }`. This changes the label only. The route id, the
-permission it needs and the page it renders are untouched, so "rename" can never
-become "re-wire".
+Nothing here can grant access a role does not have: the admin page only writes
+config and membership, and the effective rule is still permission AND feature.
 
-**Change accent colours.** Put CSS variable overrides in the client's `theme`
-(e.g. `--cf-orange`). `ClientTheme` in `chrome-server.tsx` emits them scoped to
-`.hub`, so only the signed-in product retints, never the sign-in screen. Use
-only `--cf-*` variables; stay within `DESIGN.md`.
+## For a developer, in code
+
+**Onboard a client in code (seed or fixtures).** Insert a `client_configs` row
+for the account. The `CLIENTS` map and `WELLA` in `config.ts` are only the
+fallback for an account with no row.
+
+**Rename a menu item.** Set an entry in the client's `nav_labels`, e.g.
+`{ "work": "My Tasks" }`. Label only: the route id, its permission and its page
+are untouched, so "rename" can never become "re-wire".
+
+**Change accent colours.** Set the client's `accent` (a hex). It is applied as
+the `--cf-orange` lead hook by `ClientTheme` in `chrome-server.tsx`, scoped to
+`.hub`, so only the signed-in product retints. Use only `--cf-*` variables;
+stay within `DESIGN.md`.
 
 ## The three demo personas
 
@@ -129,10 +155,11 @@ this is safe and why the demo world must never hold real data.
 - Not the full role tree. The three personas are a demonstration; the real role
   and permission set is in `src/lib/auth/permissions.ts` and the migrations, and
   will grow.
-- No admin UI to edit a client's config. It is code today, on purpose: one
-  reviewed place, versioned with the app. A settings surface comes later.
-- One demo client account. Add more demo accounts (and per-account demo data)
-  for a richer admin "all brands" view.
+- The Clients admin page covers create, feature toggles and account-manager
+  assignment. Editing labels and accents after creation, archiving a client, and
+  managing a client's own people are still to build.
+- Per-account demo data. Every client currently renders the same invented world
+  (`src/lib/demo/data.ts`); real per-account data comes with the data sources.
 
 ## The product backlog for Wella
 

@@ -1,6 +1,6 @@
-import type { Access } from "@/lib/auth/access";
+import type { Access, AccessClientConfig } from "@/lib/auth/access";
 import type { RouteId } from "@/lib/auth/routes";
-import { FEATURES, featureForRoute, type FeatureKey } from "./features";
+import { FEATURES, featureForRoute, isFeatureKey, type FeatureKey } from "./features";
 
 /**
  * Client configuration: the "almost white-label" layer.
@@ -83,15 +83,44 @@ export const WELLA: ClientConfig = {
 
 /** Client configs by account id. Unknown clients fall back to DEFAULT_CLIENT. */
 export const CLIENTS: Record<string, ClientConfig> = {
-  // Registered when the Wella demo account id is known; the fallback covers the
-  // demo regardless, so the client persona always resolves to Wella here.
+  // Reserved for config pinned in code. The live source is the database
+  // (client_configs), read through access.clientConfig; this and DEFAULT_CLIENT
+  // are only the fallback when a client account has no row yet.
 };
 
 const DEFAULT_CLIENT = WELLA;
 
-/** The config for whoever is asking. Staff get the internal view; clients get theirs. */
+/**
+ * Turn the viewer's stored config (from the database, via my_access) into a
+ * ClientConfig, keeping only features and labels the code still recognises. This
+ * is where "the admin toggled a feature" becomes an effective rule.
+ */
+export function clientConfigFromAccess(stored: AccessClientConfig): ClientConfig {
+  const features = stored.features.filter(isFeatureKey);
+  const navLabels: Partial<Record<FeatureKey, string>> = {};
+  for (const [key, label] of Object.entries(stored.navLabels)) {
+    if (isFeatureKey(key)) navLabels[key] = label;
+  }
+  return {
+    id: stored.accountId,
+    displayName: stored.displayName,
+    workspaceLabel: stored.workspaceLabel,
+    kind: stored.kind,
+    brandIds: [],
+    features,
+    navLabels,
+    theme: stored.accent ? { "--cf-orange": stored.accent } : undefined,
+  };
+}
+
+/**
+ * The config for whoever is asking. Staff get the internal view (every feature);
+ * their permissions still decide what they can open. A client gets their stored
+ * config from the database; the code configs are only a fallback.
+ */
 export function clientConfigFor(access: Access | null): ClientConfig {
   if (!access || access.kind === "staff") return CAMPFIRE_INTERNAL;
+  if (access.clientConfig) return clientConfigFromAccess(access.clientConfig);
   for (const accountId of access.accountIds) {
     if (CLIENTS[accountId]) return CLIENTS[accountId];
   }

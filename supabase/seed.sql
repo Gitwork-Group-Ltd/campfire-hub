@@ -56,14 +56,35 @@ update public.profiles
 insert into public.accounts (id, name, is_demo) values
   ('00000000-0000-4000-b000-000000000001', 'Test Client One', false),
   ('00000000-0000-4000-b000-000000000002', 'Test Client Two', false),
-  -- The demo client. "Wella One" is the client workspace shown in the demo.
-  ('00000000-0000-4000-b000-0000000000d1', 'Wella One',       true);
+  -- Two configured demo clients, so the admin's client management has something
+  -- to show. More can be created live from the Clients admin page.
+  ('00000000-0000-4000-b000-0000000000d1', 'Wella One',       true),
+  ('00000000-0000-4000-b000-0000000000d2', 'L''Oréal',        true);
 
-insert into public.account_members (account_id, user_id) values
-  ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000002'),
-  ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000003'),
-  ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000004'),
-  -- The staff and client personas are members of Wella One. The admin persona
-  -- has accounts.seeAll, so it needs no membership to see it.
-  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d2'),
-  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d3');
+insert into public.account_members (account_id, user_id, is_lead) values
+  ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000002', false),
+  ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000003', false),
+  ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000004', false),
+  -- The staff and client personas are members of Wella One; Sam (staff) is the
+  -- assigned account manager. The admin persona has accounts.seeAll, so it needs
+  -- no membership to see any account.
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d2', true),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d3', false),
+  -- L'Oréal has Amir (staff) assigned as its account manager.
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-a000-000000000002', true);
+
+-- The white-label config for each client. Wella One mirrors the plan (delivery,
+-- performance, invoices; "Work" shown as "My Tasks", "Organic social" as
+-- "Social"). L'Oréal is a leaner set, to show the feature toggles make a real
+-- difference between two clients on the same product.
+insert into public.client_configs (account_id, display_name, workspace_label, kind, features, nav_labels) values
+  (
+    '00000000-0000-4000-b000-0000000000d1', 'Wella One', 'Wella One', 'client',
+    array['home', 'work', 'organic-social', 'campaigns', 'scope', 'reports', 'approvers', 'invoices'],
+    '{"work": "My Tasks", "organic-social": "Social"}'::jsonb
+  ),
+  (
+    '00000000-0000-4000-b000-0000000000d2', 'L''Oréal', 'L''Oréal', 'client',
+    array['home', 'work', 'organic-social', 'campaigns', 'reports', 'approvers'],
+    '{"organic-social": "Social"}'::jsonb
+  );

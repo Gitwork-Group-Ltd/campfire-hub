@@ -20,6 +20,7 @@ function access(partial: Partial<Access>): Access {
     permissions: new Set<Permission>(),
     seeAllAccounts: false,
     accountIds: new Set<string>(),
+    clientConfig: null,
     ...partial,
   };
 }
@@ -29,8 +30,49 @@ describe("client config resolution", () => {
     expect(clientConfigFor(access({ kind: "staff" }))).toBe(CAMPFIRE_INTERNAL);
   });
 
-  it("gives a client their config (Wella in the demo)", () => {
+  it("gives a client the code fallback when they have no stored config", () => {
     expect(clientConfigFor(access({ kind: "client" }))).toBe(WELLA);
+  });
+
+  it("gives a client their stored config from the database", () => {
+    const config = clientConfigFor(
+      access({
+        kind: "client",
+        clientConfig: {
+          accountId: "acct-1",
+          displayName: "L'Oréal",
+          workspaceLabel: "L'Oréal",
+          kind: "client",
+          features: ["home", "campaigns", "not-a-real-feature"],
+          navLabels: { campaigns: "Programmes", bogus: "x" },
+          accent: "#123456",
+        },
+      }),
+    );
+    expect(config.displayName).toBe("L'Oréal");
+    // Unknown features and labels are dropped, not trusted.
+    expect(config.features).toEqual(["home", "campaigns"]);
+    expect(config.navLabels).toEqual({ campaigns: "Programmes" });
+    expect(config.theme).toEqual({ "--cf-orange": "#123456" });
+  });
+
+  it("enforces the stored config: a feature not enabled is blocked", () => {
+    const stored = access({
+      kind: "client",
+      permissions: new Set<Permission>(["delivery.view"]),
+      clientConfig: {
+        accountId: "acct-1",
+        displayName: "L'Oréal",
+        workspaceLabel: "L'Oréal",
+        kind: "client",
+        features: ["home", "work"],
+        navLabels: {},
+        accent: null,
+      },
+    });
+    const config = clientConfigFor(stored);
+    expect(isRouteEnabled(config, "/work")).toBe(true);
+    expect(isRouteEnabled(config, "/campaigns")).toBe(false);
   });
 });
 
