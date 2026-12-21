@@ -567,6 +567,11 @@ a {
 .hub-content {
   flex: 1 1 auto;
   min-width: 0;
+  /* A column so the footer can be pinned to the bottom of the viewport when a
+   * page's content is short: hub-main grows to fill, pushing the footer down. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* Mobile top bar + slide-out drawer. Hidden on desktop; shown below the
@@ -750,9 +755,13 @@ a {
 
 /* Content column */
 .hub-main {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--cf-space-10) var(--cf-space-10) var(--cf-space-16);
+  /* Grow to fill the column so a short page still pushes the footer to the
+   * bottom of the viewport (hub-content is a flex column). */
+  flex: 1 1 auto;
 }
 
 @media (min-width: 1700px) {

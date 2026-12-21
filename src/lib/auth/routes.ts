@@ -52,7 +52,7 @@ export const ROUTES = {
   "/tools": { rule: { access: "permission", permission: "tools.view" }, nav: { label: "Tools" } },
   "/clients": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Clients" } },
   "/integrations": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Integrations" } },
-  "/settings": { rule: { access: "permission", permission: "integrations.manage" }, nav: { label: "Settings" } },
+  "/settings": { rule: { access: "permission", permission: "integrations.manage" } },
   "/developers": { rule: { access: "permission", permission: "api.keys" } },
   // The living component catalogue. Internal: same gate as Settings.
   "/design-system": { rule: { access: "permission", permission: "integrations.manage" } },
