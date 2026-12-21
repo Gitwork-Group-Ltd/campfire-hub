@@ -1595,15 +1595,46 @@ a {
   gap: var(--cf-space-2);
 }
 
+.hub-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cf-space-3);
+}
+
 .hub-field-label {
   font-size: 13px;
   font-weight: 600;
   color: var(--cf-on-dark);
 }
 
+.hub-field-optional {
+  margin-left: var(--cf-space-2);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cf-on-dark-muted);
+}
+
+.hub-field-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cf-on-dark-muted);
+}
+
+.hub-field-count.is-over {
+  color: var(--cf-destructive);
+  font-weight: 600;
+}
+
 .hub-field-hint {
   font-size: 12px;
   color: var(--cf-on-dark-secondary);
+}
+
+.hub-field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-destructive);
 }
 
 .hub-input,
@@ -1617,6 +1648,18 @@ a {
   color: var(--cf-on-dark);
   font-family: inherit;
   font-size: 14px;
+  transition: border-color var(--cf-motion-fast) var(--cf-ease),
+    box-shadow var(--cf-motion-fast) var(--cf-ease);
+}
+
+.hub-field.is-invalid .hub-input,
+.hub-field.is-invalid .hub-select {
+  border-color: var(--cf-destructive);
+}
+
+.hub-field.is-invalid .hub-input:focus,
+.hub-field.is-invalid .hub-select:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-destructive) 20%, transparent);
 }
 
 textarea.hub-input {
@@ -1861,20 +1904,24 @@ textarea.hub-input {
   align-items: center;
   justify-content: center;
   padding: var(--cf-space-5);
-  background: color-mix(in srgb, #000000 60%, transparent);
+  background: color-mix(in srgb, #000000 55%, transparent);
+  animation: cf-fade-in var(--cf-motion) var(--cf-ease) both;
 }
 
 .hub-modal {
   width: 100%;
-  max-width: 460px;
+  max-width: 520px;
+  max-height: calc(100vh - var(--cf-space-10));
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--cf-space-5);
   padding: var(--cf-space-6);
   border-radius: var(--cf-radius-lg);
-  background: var(--cf-surface-dark-2);
+  background: var(--cf-surface-dark);
   border: 1px solid var(--cf-border-on-dark);
   box-shadow: var(--cf-shadow-float);
+  animation: cf-pop-in var(--cf-motion) var(--cf-ease-out) both;
 }
 
 .hub-modal-head {

@@ -5,6 +5,12 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Alert, Button, Field, Input, PageHeader, Select } from "@/components/hub/ui";
 import { Modal } from "@/components/hub/ui-client";
+import {
+  CLIENT_NAME_MAX,
+  type NewClientErrors,
+  validateNewClient,
+  WORKSPACE_LABEL_MAX,
+} from "@/lib/clients/validation";
 import type { AdminClient, AdminStaff } from "@/lib/clients/admin";
 import type { FeatureKey } from "@/lib/clients/features";
 import { assignManagerAction, createClientAction, setFeatureAction } from "./actions";
@@ -217,6 +223,8 @@ function NewClientForm({
   const [features, setFeatures] = useState<Set<FeatureKey>>(
     () => new Set<FeatureKey>(["home", "work", "organic-social", "campaigns", "reports", "approvers"]),
   );
+  const [touched, setTouched] = useState<Set<string>>(() => new Set());
+  const [submitted, setSubmitted] = useState(false);
 
   function toggle(key: FeatureKey) {
     setFeatures((prev) => {
@@ -227,31 +235,70 @@ function NewClientForm({
     });
   }
 
-  const canSubmit = name.trim().length > 0 && !pending;
+  function markTouched(field: string) {
+    setTouched((prev) => (prev.has(field) ? prev : new Set(prev).add(field)));
+  }
+
+  const errors = validateNewClient({ name, workspaceLabel, accent, features });
+  // Show an error once its field is touched, or once the form has been submitted.
+  const show = (field: keyof NewClientErrors) =>
+    (submitted || touched.has(field)) ? errors[field] : undefined;
 
   return (
     <form
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        if (!canSubmit) return;
+        setSubmitted(true);
+        if (Object.keys(errors).length > 0 || pending) return;
         onCreate({
           name: name.trim(),
           workspaceLabel: workspaceLabel.trim() || undefined,
           features: [...features],
           managerId: managerId || undefined,
-          accent: accent.trim() || undefined,
+          accent: accent.trim().toUpperCase() || undefined,
         });
       }}
       className="hub-form"
     >
-      <Field label="Client name">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="L'Oréal" autoFocus />
-      </Field>
-      <Field label="Workspace label" hint="What the client sees as their space. Defaults to the name.">
-        <Input value={workspaceLabel} onChange={(e) => setWorkspaceLabel(e.target.value)} placeholder="L'Oréal" />
+      <Field
+        label="Client name"
+        error={show("name")}
+        count={{ value: name.length, max: CLIENT_NAME_MAX }}
+      >
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onBlur={() => markTouched("name")}
+          placeholder="L'Oréal"
+          maxLength={CLIENT_NAME_MAX}
+          aria-invalid={show("name") ? true : undefined}
+          autoFocus
+        />
       </Field>
 
-      <Field label="Features" hint="Turn on what this client gets. You can change this any time.">
+      <Field
+        label="Workspace label"
+        optional
+        hint="What the client sees as their space. Defaults to the name."
+        error={show("workspaceLabel")}
+        count={{ value: workspaceLabel.length, max: WORKSPACE_LABEL_MAX }}
+      >
+        <Input
+          value={workspaceLabel}
+          onChange={(e) => setWorkspaceLabel(e.target.value)}
+          onBlur={() => markTouched("workspaceLabel")}
+          placeholder="L'Oréal"
+          maxLength={WORKSPACE_LABEL_MAX}
+          aria-invalid={show("workspaceLabel") ? true : undefined}
+        />
+      </Field>
+
+      <Field
+        label="Features"
+        hint={`${features.size} on. Turn on what this client gets — you can change this any time.`}
+        error={show("features")}
+      >
         <div className="hub-feature-grid">
           {catalogue.map((feature) => {
             const on = features.has(feature.key);
@@ -261,7 +308,10 @@ function NewClientForm({
                 type="button"
                 className="hub-feature-toggle"
                 aria-pressed={on}
-                onClick={() => toggle(feature.key)}
+                onClick={() => {
+                  markTouched("features");
+                  toggle(feature.key);
+                }}
               >
                 <span className="hub-feature-check">{on ? <Check size={14} /> : null}</span>
                 <span className="hub-feature-name">{feature.label}</span>
@@ -271,7 +321,7 @@ function NewClientForm({
         </div>
       </Field>
 
-      <Field label="Account manager" hint="Optional. The Campfire lead for this client.">
+      <Field label="Account manager" optional hint="The Campfire lead for this client.">
         <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
           <option value="">Assign later</option>
           {staff.map((s) => (
@@ -282,8 +332,20 @@ function NewClientForm({
         </Select>
       </Field>
 
-      <Field label="Accent colour" hint="Optional. A hex like #FFA11A. Leave blank to use Campfire amber.">
-        <Input value={accent} onChange={(e) => setAccent(e.target.value)} placeholder="#FFA11A" />
+      <Field
+        label="Accent colour"
+        optional
+        hint="A 6-digit hex like #FFA11A. Leave blank to use Campfire amber."
+        error={show("accent")}
+      >
+        <Input
+          value={accent}
+          onChange={(e) => setAccent(e.target.value)}
+          onBlur={() => markTouched("accent")}
+          placeholder="#FFA11A"
+          maxLength={7}
+          aria-invalid={show("accent") ? true : undefined}
+        />
       </Field>
 
       <div className="hub-form-actions">

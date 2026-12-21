@@ -311,13 +311,51 @@ export function Avatar({ initials }: { initials: string }) {
 
 // --- Forms -----------------------------------------------------------------
 
-/** A labelled form control. Wrap an Input, Textarea or Select; the label is linked by nesting. */
-export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+/**
+ * A labelled form control. Wrap an Input, Textarea or Select; the label links by
+ * nesting. Supports an "Optional" marker, a live character counter, and an
+ * inline error (announced via role="alert"). Pass `error` to show the error in
+ * place of the hint and set the field into its invalid state; set aria-invalid
+ * on the control itself to match.
+ */
+export function Field({
+  label,
+  hint,
+  error,
+  optional,
+  count,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  error?: string | null;
+  optional?: boolean;
+  /** Live character counter, e.g. { value: name.length, max: 50 }. */
+  count?: { value: number; max: number };
+  children: React.ReactNode;
+}) {
+  const over = count ? count.value > count.max : false;
   return (
-    <label className="hub-field">
-      <span className="hub-field-label">{label}</span>
+    <label className={`hub-field${error ? " is-invalid" : ""}`}>
+      <span className="hub-field-top">
+        <span className="hub-field-label">
+          {label}
+          {optional ? <span className="hub-field-optional">Optional</span> : null}
+        </span>
+        {count ? (
+          <span className={`hub-field-count${over ? " is-over" : ""}`}>
+            {count.value}/{count.max}
+          </span>
+        ) : null}
+      </span>
       {children}
-      {hint ? <span className="hub-field-hint">{hint}</span> : null}
+      {error ? (
+        <span className="hub-field-error" role="alert">
+          {error}
+        </span>
+      ) : hint ? (
+        <span className="hub-field-hint">{hint}</span>
+      ) : null}
     </label>
   );
 }

@@ -3,11 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/auth/guard";
 import { FEATURE_KEYS, isFeatureKey } from "@/lib/clients/features";
+import { validateNewClient } from "@/lib/clients/validation";
 import { createClient } from "@/lib/supabase/server";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
-
-const HEX = /^#[0-9a-f]{6}$/i;
 
 type NewClientInput = {
   name: string;
@@ -21,13 +20,20 @@ type NewClientInput = {
 export async function createClientAction(input: NewClientInput): Promise<ActionResult> {
   await requirePermission("accounts.manage");
 
-  const name = input.name?.trim();
-  if (!name) return { ok: false, error: "Give the client a name." };
-
-  const workspaceLabel = input.workspaceLabel?.trim() || name;
+  // Same rules as the form, enforced here because a POST can bypass the form.
   const features = (input.features ?? []).filter(isFeatureKey);
+  const errors = validateNewClient({
+    name: input.name ?? "",
+    workspaceLabel: input.workspaceLabel ?? "",
+    accent: input.accent ?? "",
+    features,
+  });
+  const firstError = errors.name ?? errors.workspaceLabel ?? errors.accent ?? errors.features;
+  if (firstError) return { ok: false, error: firstError };
+
+  const name = input.name.trim();
+  const workspaceLabel = input.workspaceLabel?.trim() || name;
   const accent = input.accent?.trim();
-  if (accent && !HEX.test(accent)) return { ok: false, error: "The accent must be a hex colour like #FFA11A." };
 
   const supabase = await createClient();
 
