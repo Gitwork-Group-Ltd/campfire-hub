@@ -88,7 +88,7 @@ export function ClientsManager({
         </div>
       )}
 
-      <Modal open={newOpen} onClose={() => setNewOpen(false)} title="New client">
+      <Modal open={newOpen} onClose={() => setNewOpen(false)} title="New client" size="lg">
         <NewClientForm
           staff={staff}
           catalogue={catalogue}
@@ -261,38 +261,69 @@ function NewClientForm({
       }}
       className="hub-form"
     >
-      <Field
-        label="Client name"
-        error={show("name")}
-        count={{ value: name.length, max: CLIENT_NAME_MAX }}
-      >
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onBlur={() => markTouched("name")}
-          placeholder="L'Oréal"
-          maxLength={CLIENT_NAME_MAX}
-          aria-invalid={show("name") ? true : undefined}
-          autoFocus
-        />
-      </Field>
+      <div className="hub-form-grid">
+        <Field
+          label="Client name"
+          error={show("name")}
+          count={{ value: name.length, max: CLIENT_NAME_MAX }}
+        >
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onBlur={() => markTouched("name")}
+            placeholder="L'Oréal"
+            maxLength={CLIENT_NAME_MAX}
+            aria-invalid={show("name") ? true : undefined}
+            autoFocus
+          />
+        </Field>
 
-      <Field
-        label="Workspace label"
-        optional
-        hint="What the client sees as their space. Defaults to the name."
-        error={show("workspaceLabel")}
-        count={{ value: workspaceLabel.length, max: WORKSPACE_LABEL_MAX }}
-      >
-        <Input
-          value={workspaceLabel}
-          onChange={(e) => setWorkspaceLabel(e.target.value)}
-          onBlur={() => markTouched("workspaceLabel")}
-          placeholder="L'Oréal"
-          maxLength={WORKSPACE_LABEL_MAX}
-          aria-invalid={show("workspaceLabel") ? true : undefined}
-        />
-      </Field>
+        <Field
+          label="Workspace label"
+          optional
+          hint="What the client sees as their space. Defaults to the name."
+          error={show("workspaceLabel")}
+          count={{ value: workspaceLabel.length, max: WORKSPACE_LABEL_MAX }}
+        >
+          <Input
+            value={workspaceLabel}
+            onChange={(e) => setWorkspaceLabel(e.target.value)}
+            onBlur={() => markTouched("workspaceLabel")}
+            placeholder="L'Oréal"
+            maxLength={WORKSPACE_LABEL_MAX}
+            aria-invalid={show("workspaceLabel") ? true : undefined}
+          />
+        </Field>
+      </div>
+
+      <div className="hub-form-grid">
+        <Field label="Account manager" optional hint="The Campfire lead for this client.">
+          <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
+            <option value="">Assign later</option>
+            {staff.map((s) => (
+              <option key={s.userId} value={s.userId}>
+                {s.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
+
+        <Field
+          label="Accent colour"
+          optional
+          hint="A 6-digit hex like #FFA11A. Blank uses Campfire amber."
+          error={show("accent")}
+        >
+          <Input
+            value={accent}
+            onChange={(e) => setAccent(e.target.value)}
+            onBlur={() => markTouched("accent")}
+            placeholder="#FFA11A"
+            maxLength={7}
+            aria-invalid={show("accent") ? true : undefined}
+          />
+        </Field>
+      </div>
 
       <Field
         label="Features"
@@ -319,33 +350,6 @@ function NewClientForm({
             );
           })}
         </div>
-      </Field>
-
-      <Field label="Account manager" optional hint="The Campfire lead for this client.">
-        <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
-          <option value="">Assign later</option>
-          {staff.map((s) => (
-            <option key={s.userId} value={s.userId}>
-              {s.name}
-            </option>
-          ))}
-        </Select>
-      </Field>
-
-      <Field
-        label="Accent colour"
-        optional
-        hint="A 6-digit hex like #FFA11A. Leave blank to use Campfire amber."
-        error={show("accent")}
-      >
-        <Input
-          value={accent}
-          onChange={(e) => setAccent(e.target.value)}
-          onBlur={() => markTouched("accent")}
-          placeholder="#FFA11A"
-          maxLength={7}
-          aria-invalid={show("accent") ? true : undefined}
-        />
       </Field>
 
       <div className="hub-form-actions">

@@ -1908,15 +1908,16 @@ textarea.hub-input {
   animation: cf-fade-in var(--cf-motion) var(--cf-ease) both;
 }
 
+/* A contained, fixed-height dialog: the header stays put, only the body scrolls,
+ * so a popup is never a huge full-page scroll. "lg" is the two-column width for
+ * forms. */
 .hub-modal {
   width: 100%;
-  max-width: 520px;
-  max-height: calc(100vh - var(--cf-space-10));
-  overflow-y: auto;
+  max-width: 480px;
+  max-height: min(84vh, 680px);
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-5);
-  padding: var(--cf-space-6);
+  overflow: hidden;
   border-radius: var(--cf-radius-lg);
   background: var(--cf-surface-dark);
   border: 1px solid var(--cf-border-on-dark);
@@ -1924,11 +1925,18 @@ textarea.hub-input {
   animation: cf-pop-in var(--cf-motion) var(--cf-ease-out) both;
 }
 
+.hub-modal-lg {
+  max-width: 760px;
+}
+
 .hub-modal-head {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--cf-space-4);
+  padding: var(--cf-space-5) var(--cf-space-6);
+  border-bottom: 1px solid var(--cf-border-on-dark);
 }
 
 .hub-modal-title {
@@ -1939,8 +1947,28 @@ textarea.hub-input {
 }
 
 .hub-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--cf-space-6);
   font-size: 14px;
   color: var(--cf-on-dark-secondary);
+}
+
+/* Two-column field layout for modal forms. Collapses to one column when narrow. */
+.hub-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cf-space-4);
+}
+
+.hub-form-grid .hub-form-col-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 620px) {
+  .hub-form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---- Toaster ---- */
@@ -2546,6 +2574,18 @@ textarea.hub-input {
   margin-top: var(--cf-space-2);
 }
 
+/* Inside a modal, the actions pin to the bottom of the scrolling body as a
+ * footer bar, so they are always in reach whatever the content height. */
+.hub-modal-body .hub-form-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--cf-space-6));
+  z-index: 1;
+  margin: var(--cf-space-5) calc(-1 * var(--cf-space-6)) calc(-1 * var(--cf-space-6));
+  padding: var(--cf-space-4) var(--cf-space-6);
+  background: var(--cf-surface-dark);
+  border-top: 1px solid var(--cf-border-on-dark);
+}
+
 /* ---------------------------------------------------------------------------
  * Motion utilities. One set of named entrances, driven by the --cf-motion-*
  * tokens, so overlays and surfaces animate the same way everywhere. Prefers-
@@ -2579,4 +2619,90 @@ textarea.hub-input {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---- Integrations admin ---- */
+.hub-integration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: var(--cf-space-4);
+}
+
+.hub-integration {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+  min-height: 160px;
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-surface-dark);
+  transition: border-color var(--cf-motion-fast) var(--cf-ease),
+    background var(--cf-motion-fast) var(--cf-ease);
+}
+
+.hub-integration.is-connected {
+  border-color: color-mix(in srgb, var(--cf-status-ok) 45%, var(--cf-border-on-dark));
+  background: color-mix(in srgb, var(--cf-status-ok) 7%, var(--cf-surface-dark));
+}
+
+.hub-integration-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-2);
+}
+
+.hub-integration-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+}
+
+.hub-integration-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-integration-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cf-on-dark-secondary);
+  flex: 1 1 auto;
+}
+
+.hub-integration-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-2);
+  margin-top: auto;
+}
+
+.hub-integration-sync {
+  margin: 0;
+  font-size: 11px;
+  color: var(--cf-on-dark-muted);
+}
+
+/* Disabled buttons (added to the Button primitive). */
+.hub-btn-solid:disabled,
+.hub-btn-ghost:disabled,
+.hub-btn-solid[aria-disabled="true"],
+.hub-btn-ghost[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
 }

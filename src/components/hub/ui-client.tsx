@@ -73,11 +73,14 @@ export function Modal({
   open,
   onClose,
   title,
+  size = "md",
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** "lg" is the two-column width for forms; "md" for short dialogs. */
+  size?: "md" | "lg";
   children: React.ReactNode;
 }) {
   // Close on Escape while open. Subscribing to a DOM event, not setting state in render.
@@ -93,7 +96,13 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="hub-modal-overlay" onClick={onClose}>
-      <div className="hub-modal" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={`hub-modal${size === "lg" ? " hub-modal-lg" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="hub-modal-head">
           <h2 className="hub-modal-title">{title}</h2>
           <button type="button" className="hub-menu-btn" aria-label="Close" onClick={onClose}>
