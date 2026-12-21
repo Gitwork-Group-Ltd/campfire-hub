@@ -1304,14 +1304,14 @@ a {
   transform: translateX(18px);
 }
 
-/* Demo banner */
-/* Demo persona switcher. Lives in the sidebar foot; stacks vertically so the
- * three roles read as a tidy group in the narrow rail. Each button signs in as
+/* Demo persona switcher. Lives in the sidebar foot as a single compact trigger
+ * that opens a dropdown of roles, so the rail stays tidy. Each item signs in as
  * a real demo user, so the whole view re-renders under that user's real role. */
 .demo-switcher {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-2);
+  gap: 6px;
 }
 
 .demo-switcher-label {
@@ -1322,57 +1322,113 @@ a {
   color: var(--cf-on-dark-muted);
 }
 
-.demo-switcher-options {
+.demo-switcher-trigger {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.demo-switcher-option {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.2;
+  align-items: center;
+  gap: var(--cf-space-2);
+  width: 100%;
   padding: var(--cf-space-2) var(--cf-space-3);
   border-radius: var(--cf-radius-sm);
   border: 1px solid var(--cf-border-on-dark);
   background: var(--cf-surface-dark);
-  color: var(--cf-on-dark-secondary);
+  color: var(--cf-on-dark);
   cursor: pointer;
   text-align: left;
   transition: background var(--cf-motion-fast) var(--cf-ease),
-    color var(--cf-motion-fast) var(--cf-ease),
     border-color var(--cf-motion-fast) var(--cf-ease);
 }
 
-.demo-switcher-option:hover:not([aria-pressed="true"]):not(:disabled) {
-  color: var(--cf-on-dark);
+.demo-switcher-trigger:hover:not(:disabled) {
   background: var(--cf-hover-overlay);
 }
 
-.demo-switcher-option[aria-pressed="true"] {
-  background: var(--cf-orange);
-  border-color: var(--cf-orange);
-  color: var(--cf-ink);
-}
-
-.demo-switcher-option[aria-busy="true"] {
+.demo-switcher-trigger[aria-busy="true"],
+.demo-switcher-trigger:disabled {
   opacity: 0.6;
-}
-
-.demo-switcher-option:disabled {
   cursor: default;
 }
 
-.demo-switcher-option-label {
-  font-size: 13px;
-  font-weight: 600;
+.demo-switcher-trigger > svg {
+  flex: 0 0 auto;
+  color: var(--cf-on-dark-muted);
 }
 
-.demo-switcher-option-sub {
+.demo-switcher-trigger-text,
+.demo-switcher-item-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.demo-switcher-trigger-label,
+.demo-switcher-item-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-switcher-trigger-sub,
+.demo-switcher-item-sub {
   font-size: 10px;
   letter-spacing: 0.02em;
-  opacity: 0.85;
+  color: var(--cf-on-dark-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Opens upward: the switcher sits at the foot of the rail. */
+.demo-switcher-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--cf-radius-md);
+  border: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark);
+  box-shadow: var(--cf-shadow-float);
+  animation: cf-pop-in var(--cf-motion-fast) var(--cf-ease-out) both;
+}
+
+.demo-switcher-item {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-2) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--cf-on-dark-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--cf-motion-fast) var(--cf-ease);
+}
+
+.demo-switcher-item:hover {
+  background: var(--cf-hover-overlay);
+}
+
+.demo-switcher-item[aria-checked="true"] .demo-switcher-item-label {
+  color: var(--cf-orange);
+}
+
+.demo-switcher-item > svg {
+  flex: 0 0 auto;
+  color: var(--cf-orange);
+}
+
+.demo-switcher-item[aria-busy="true"] {
+  opacity: 0.6;
 }
 
 /* Solid + small buttons */
