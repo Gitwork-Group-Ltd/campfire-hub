@@ -13,14 +13,17 @@ insert into auth.users (
   ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-000000000002', 'authenticated', 'authenticated', 'am@example.com',           now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-000000000003', 'authenticated', 'authenticated', 'client-one@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-000000000004', 'authenticated', 'authenticated', 'client-two@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
-  ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-0000000000d0', 'authenticated', 'authenticated', 'demo@example.com',          now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
+  -- The three demo personas behind the hidden demo entry and its switcher.
+  ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-0000000000d1', 'authenticated', 'authenticated', 'demo-admin@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
+  ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-0000000000d2', 'authenticated', 'authenticated', 'demo-staff@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
+  ('00000000-0000-0000-0000-000000000000', '00000000-0000-4000-a000-0000000000d3', 'authenticated', 'authenticated', 'demo-wella@example.com',   now(), '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
 
--- The demo user gets a password so the hidden demo login (server-side) can sign in.
--- This is a demo-only credential for an account of made-up data; it is never shown
--- to the browser. Keep DEMO_LOGIN_PASSWORD in env matching this value.
+-- Each demo persona gets the same password so the hidden demo login and its
+-- switcher (both server-side) can sign in. Demo-only credential for a made-up
+-- world; never shown to the browser. Keep DEMO_LOGIN_PASSWORD in env matching it.
 update auth.users
-  set encrypted_password = extensions.crypt('demo-hub-local-2026', extensions.gen_salt('bf'))
-  where email = 'demo@example.com';
+  set encrypted_password = extensions.crypt('campfire-demo-7Rk2Qp9x', extensions.gen_salt('bf'))
+  where email in ('demo-admin@example.com', 'demo-staff@example.com', 'demo-wella@example.com');
 
 insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
 select gen_random_uuid(), id, id::text, 'email',
@@ -34,26 +37,33 @@ insert into public.profiles (id, email, full_name, role_id) values
   ('00000000-0000-4000-a000-000000000002', 'am@example.com',         'Amir Manager',       'account_manager'),
   ('00000000-0000-4000-a000-000000000003', 'client-one@example.com', 'Cleo Client-One',    'client_admin'),
   ('00000000-0000-4000-a000-000000000004', 'client-two@example.com', 'Theo Client-Two',    'client_user'),
-  -- The hidden demo entry (clicking the logo) signs in as this user. A staff
-  -- account manager so the demo shows the full staff hub, but assigned to the
-  -- demo brand only (no see-all), so it still sees nothing beyond the demo.
-  ('00000000-0000-4000-a000-0000000000d0', 'demo@example.com',       'Demo Viewer',        'account_manager');
+  -- The three demo personas. Each is a real user with a real role, so each view
+  -- the switcher produces comes from the real permission + RLS model.
+  --   admin  Campfire admin: every product permission and see-all.
+  --   staff  Campfire account manager: delivery + approvals, one client, no admin.
+  --   client Wella One: the client's own view, their account only.
+  ('00000000-0000-4000-a000-0000000000d1', 'demo-admin@example.com', 'Robin Ashworth',     'admin'),
+  ('00000000-0000-4000-a000-0000000000d2', 'demo-staff@example.com', 'Sam Ellison',        'account_manager'),
+  ('00000000-0000-4000-a000-0000000000d3', 'demo-wella@example.com', 'Nadia Rahman',       'client_admin');
 
--- The demo represents a full Campfire view for pitching, so grant it the admin
--- product permissions on top of its role (the plan's "role, then exceptions").
--- It still has no accounts.seeAll, so its account scope stays the demo brand
--- only and client isolation is unchanged.
+-- The client persona also sees invoices (the Wella plan gives clients a billing
+-- view). invoices.view is not staff-only, so a client may hold it. This is a
+-- grant on top of the role, the plan's "role, then exceptions".
 update public.profiles
-  set permission_grants = array['integrations.manage', 'api.keys', 'demo.manage', 'tools.manage', 'invoices.view']
-  where email = 'demo@example.com';
+  set permission_grants = array['invoices.view']
+  where email = 'demo-wella@example.com';
 
 insert into public.accounts (id, name, is_demo) values
   ('00000000-0000-4000-b000-000000000001', 'Test Client One', false),
   ('00000000-0000-4000-b000-000000000002', 'Test Client Two', false),
-  ('00000000-0000-4000-b000-000000000099', 'Demo Brand',      true);
+  -- The demo client. "Wella One" is the client workspace shown in the demo.
+  ('00000000-0000-4000-b000-0000000000d1', 'Wella One',       true);
 
 insert into public.account_members (account_id, user_id) values
   ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000002'),
   ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000003'),
   ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000004'),
-  ('00000000-0000-4000-b000-000000000099', '00000000-0000-4000-a000-0000000000d0');
+  -- The staff and client personas are members of Wella One. The admin persona
+  -- has accounts.seeAll, so it needs no membership to see it.
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d2'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d3');

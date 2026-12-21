@@ -76,7 +76,8 @@ Two ways:
 1. **Email code.** Enter one of the seeded emails below, then open the local
    mail viewer at http://127.0.0.1:54324 to read the 6-digit code.
 2. **Demo entry.** With `DEMO_LOGIN_ENABLED=true`, click the "Campfire Hub"
-   wordmark on the sign-in page. It signs you straight in as the demo user.
+   wordmark on the sign-in page. It signs you in as a demo persona, and a
+   switcher in the demo banner flips between the three (admin, staff, client).
 
 ### Seeded people (local only)
 
@@ -86,7 +87,9 @@ Two ways:
 | `am@example.com` | Account manager | Test Client One only |
 | `client-one@example.com` | Client admin | Test Client One only |
 | `client-two@example.com` | Client user | Test Client Two only |
-| `demo@example.com` | Client user | Demo Brand only |
+| `demo-admin@example.com` | Admin (demo) | Everything |
+| `demo-staff@example.com` | Account manager (demo) | Wella One only |
+| `demo-wella@example.com` | Client admin (demo) | Wella One only |
 
 Sign in as `client-one` and you will see one account. That is the isolation rule
 working: there is no way to reach another client's data.

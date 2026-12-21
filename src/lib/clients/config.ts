@@ -1,0 +1,119 @@
+import type { Access } from "@/lib/auth/access";
+import type { RouteId } from "@/lib/auth/routes";
+import { FEATURES, featureForRoute, type FeatureKey } from "./features";
+
+/**
+ * Client configuration: the "almost white-label" layer.
+ *
+ * Campfire runs one hub and onboards many clients onto it. Each client gets the
+ * SAME product, wired the same way, but Campfire can, per client:
+ *   - turn product features on or off        (features)
+ *   - rename a sidebar item                   (navLabels)  — words only
+ *   - set the workspace name and brand set    (displayName, brandIds)
+ *   - tint the accent colour                  (theme)
+ * It is "not quite" white-label: the behaviour of every feature is fixed, and
+ * the security model (permissions + row-level security) is identical for all.
+ *
+ * This config can only ever NARROW or RELABEL. Access is granted only by
+ * permissions and RLS. The effective rule, enforced in one place (authorize),
+ * is: permission-allowed AND feature-enabled-for-this-client.
+ *
+ * NOTE: a real deployment resolves a client's config from the account the
+ * person belongs to (a `client_configs` table, loaded in my_access). Here it is
+ * in code so the demo and the devs have one readable source to build from.
+ */
+
+/** Accent overrides. Keys are the CSS custom properties the hub reads. */
+export type ThemeOverrides = Partial<Record<"--cf-orange" | "--cf-orange-text" | "--cf-orange-300", string>>;
+
+export type ClientConfig = {
+  /** Stable key, e.g. "wella". Not shown to people. */
+  id: string;
+  /** How the workspace is named in the UI, e.g. "Wella One". */
+  displayName: string;
+  /** The sidebar scope line. Usually the same as displayName. */
+  workspaceLabel: string;
+  kind: "internal" | "client";
+  /** Brand ids (into the demo BRANDS; real: the client's accounts/brands). */
+  brandIds: string[];
+  /** Product features this client gets. Intersected with permissions. */
+  features: FeatureKey[];
+  /** Per-feature label overrides. Changes the words, never the behaviour. */
+  navLabels: Partial<Record<FeatureKey, string>>;
+  /** Optional accent overrides. Omit to inherit the Campfire palette. */
+  theme?: ThemeOverrides;
+};
+
+/**
+ * Campfire's own view: every feature, default labels. Used for staff, who work
+ * across clients. Their permissions still decide what they can actually open.
+ */
+export const CAMPFIRE_INTERNAL: ClientConfig = {
+  id: "campfire",
+  displayName: "Campfire",
+  workspaceLabel: "Campfire",
+  kind: "internal",
+  brandIds: [],
+  features: Object.keys(FEATURES) as FeatureKey[],
+  navLabels: {},
+};
+
+/**
+ * Wella One: the first configured client (the demo).
+ *
+ * Feature set reflects the Wella action plan: a client sees delivery and
+ * performance, not Campfire's internal admin (team, people, tools, settings are
+ * left off here and are staff-only by permission anyway). "Work" is renamed
+ * "My Tasks" and "Organic social" to "Social", per the CS feedback.
+ * Theme is left to inherit Campfire's amber; a real client's accent is a
+ * Campfire decision, set here.
+ */
+export const WELLA: ClientConfig = {
+  id: "wella",
+  displayName: "Wella One",
+  workspaceLabel: "Wella One",
+  kind: "client",
+  brandIds: ["lumen", "harbour", "vera", "fieldday", "norr", "ode"],
+  features: ["home", "work", "organic-social", "campaigns", "scope", "reports", "approvers", "invoices"],
+  navLabels: {
+    work: "My Tasks",
+    "organic-social": "Social",
+  },
+};
+
+/** Client configs by account id. Unknown clients fall back to DEFAULT_CLIENT. */
+export const CLIENTS: Record<string, ClientConfig> = {
+  // Registered when the Wella demo account id is known; the fallback covers the
+  // demo regardless, so the client persona always resolves to Wella here.
+};
+
+const DEFAULT_CLIENT = WELLA;
+
+/** The config for whoever is asking. Staff get the internal view; clients get theirs. */
+export function clientConfigFor(access: Access | null): ClientConfig {
+  if (!access || access.kind === "staff") return CAMPFIRE_INTERNAL;
+  for (const accountId of access.accountIds) {
+    if (CLIENTS[accountId]) return CLIENTS[accountId];
+  }
+  return DEFAULT_CLIENT;
+}
+
+export function isFeatureEnabled(config: ClientConfig, key: FeatureKey): boolean {
+  return config.features.includes(key);
+}
+
+/** The sidebar label for a feature: the client's override, else the default. */
+export function labelForFeature(config: ClientConfig, key: FeatureKey): string {
+  return config.navLabels[key] ?? FEATURES[key].label;
+}
+
+/**
+ * Whether a route is enabled for this client. Infrastructure routes (sign-in,
+ * accounts, api) belong to no feature and are always enabled (still subject to
+ * permissions). A route whose feature is turned off is blocked, not just hidden.
+ */
+export function isRouteEnabled(config: ClientConfig, routeId: RouteId): boolean {
+  const feature = featureForRoute(routeId);
+  if (feature === null) return true;
+  return isFeatureEnabled(config, feature);
+}

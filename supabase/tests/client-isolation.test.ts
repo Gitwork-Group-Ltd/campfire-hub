@@ -61,9 +61,9 @@ describe("a client user cannot see another client's data", () => {
     ).rejects.toThrow(/row-level security/i);
   });
 
-  it("the demo user sees only the demo account", async () => {
-    const { rows } = await asUser(USERS.demo, "select id, is_demo from public.accounts");
-    expect(rows).toEqual([{ id: ACCOUNTS.demo, is_demo: true }]);
+  it("the Wella client persona sees only its own account", async () => {
+    const { rows } = await asUser(USERS.demoWella, "select id, is_demo from public.accounts");
+    expect(rows).toEqual([{ id: ACCOUNTS.wella, is_demo: true }]);
   });
 });
 
@@ -76,6 +76,16 @@ describe("staff scope", () => {
   it("the owner sees every account, demo included", async () => {
     const { rows } = await asUser(USERS.owner, "select count(*)::int as n from public.accounts");
     expect(rows[0].n).toBe(3);
+  });
+
+  it("the admin demo persona (see-all) sees every account", async () => {
+    const { rows } = await asUser(USERS.demoAdmin, "select count(*)::int as n from public.accounts");
+    expect(rows[0].n).toBe(3);
+  });
+
+  it("the staff demo persona sees only Wella One", async () => {
+    const { rows } = await asUser(USERS.demoStaff, "select id from public.accounts order by id");
+    expect(rows.map((r) => r.id)).toEqual([ACCOUNTS.wella]);
   });
 });
 

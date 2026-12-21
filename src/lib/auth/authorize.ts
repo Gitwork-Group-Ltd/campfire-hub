@@ -1,3 +1,4 @@
+import { clientConfigFor, isRouteEnabled } from "@/lib/clients/config";
 import { canAccessAccount, type AuthState } from "./access";
 import { ruleFor, ROUTES, type RouteId } from "./routes";
 
@@ -29,6 +30,13 @@ export function authorize(
   if (!access) return { ok: false, reason: "forbidden" };
 
   if (rule.access === "permission" && !access.permissions.has(rule.permission)) {
+    return { ok: false, reason: "forbidden" };
+  }
+
+  // White-label: a product feature turned off for this client's config blocks
+  // its routes, not just hides the link. Config can only narrow, never grant,
+  // so this runs after the permission check, never instead of it.
+  if (!isRouteEnabled(clientConfigFor(access), routeId)) {
     return { ok: false, reason: "forbidden" };
   }
 
