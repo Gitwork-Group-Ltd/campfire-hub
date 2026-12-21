@@ -45,7 +45,7 @@ export function DemoSwitcher({
 
   return (
     <div className="demo-switcher" role="group" aria-label="Demo view">
-      <span className="demo-switcher-label">Viewing as</span>
+      <span className="demo-switcher-label">Demo · view as</span>
       <div className="demo-switcher-options">
         {personas.map((p) => {
           const active = p.key === activeKey;

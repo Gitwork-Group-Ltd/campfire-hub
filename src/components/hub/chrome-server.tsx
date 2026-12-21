@@ -2,13 +2,17 @@ import { getAuthState } from "@/lib/auth/guard";
 import { DEMO_PERSONAS, isDemoLoginEnabled, personaByEmail } from "@/lib/auth/demo";
 import { navFor } from "@/lib/auth/nav";
 import { clientConfigFor } from "@/lib/clients/config";
-import { DemoSwitcher } from "./demo-switcher";
 import { HubChrome } from "./hub-chrome";
 
 /**
  * Reads auth once (React-cached, so no extra DB round trip) and feeds the
  * client chrome. It sits behind the layout's Suspense boundary; the layout
  * itself must never read auth.
+ *
+ * The brand/client shown at the top of the sidebar is white-labelled: Campfire
+ * staff see Campfire, a client sees their own brand. The demo persona switcher
+ * (demo sessions only) rides in the sidebar foot next to the account block, so
+ * the whole role model can be shown without a separate top banner.
  */
 export async function ChromeServer() {
   const state = await getAuthState();
@@ -17,17 +21,35 @@ export async function ChromeServer() {
 
   const config = clientConfigFor(access);
   const items = navFor({ signedIn: true, access }, config);
+  const isStaff = access.kind === "staff";
   const scope = access.seeAllAccounts ? "All brands" : config.workspaceLabel;
+
+  const brand = isStaff
+    ? { name: "Campfire", nameMuted: "Hub", sub: scope, mark: "🔥" }
+    : { name: config.displayName, nameMuted: null, sub: "Client hub", mark: "🔥" };
+
+  const activePersona = isDemoLoginEnabled() ? personaByEmail(access.email) : null;
+  const demo = activePersona
+    ? {
+        personas: DEMO_PERSONAS.map((p) => ({
+          key: p.key,
+          label: p.label,
+          sublabel: p.sublabel,
+        })),
+        activeKey: activePersona.key,
+      }
+    : null;
 
   return (
     <>
       <ClientTheme />
       <HubChrome
         items={items.map((i) => ({ href: i.href, label: i.label }))}
-        scope={scope}
+        brand={brand}
+        demo={demo}
         user={{
           name: access.fullName ?? "Demo Viewer",
-          sub: access.kind === "staff" ? "Campfire team" : config.displayName,
+          sub: isStaff ? "Campfire team" : config.displayName,
           initials: toInitials(access.fullName ?? access.email),
         }}
       />
@@ -51,45 +73,6 @@ export async function ClientTheme() {
     .join(";");
   // Scoped to .hub, so it only retints the signed-in product, never sign-in.
   return <style>{`.hub{${vars}}`}</style>;
-}
-
-/**
- * The demo banner, in the content column (not the chrome). In demo mode it also
- * carries the persona switcher, so the whole role model can be shown from one
- * session. The switcher only appears when demo entry is enabled AND the signed-in
- * user is a known demo persona, so it never shows to a real client.
- */
-export async function DemoBanner() {
-  const state = await getAuthState();
-  const access = state.access;
-  if (!access) return null;
-
-  const activePersona = isDemoLoginEnabled() ? personaByEmail(access.email) : null;
-
-  // Not a demo session: keep the plain banner for any scoped (non-see-all) view,
-  // and show nothing for a full-access real user.
-  if (!activePersona) {
-    if (access.seeAllAccounts) return null;
-    return (
-      <div className="hub-demo-banner">
-        <strong>Demo</strong>
-        <span>Made-up data for showing Hub. No real client is named here.</span>
-      </div>
-    );
-  }
-
-  return (
-    <div className="hub-demo-banner hub-demo-banner-switch">
-      <div className="hub-demo-banner-text">
-        <strong>Demo</strong>
-        <span>Made-up data for showing Hub. Switch view to see each role.</span>
-      </div>
-      <DemoSwitcher
-        personas={DEMO_PERSONAS.map((p) => ({ key: p.key, label: p.label, sublabel: p.sublabel }))}
-        activeKey={activePersona.key}
-      />
-    </div>
-  );
 }
 
 function toInitials(nameOrEmail: string): string {

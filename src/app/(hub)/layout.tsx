@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ChromeServer, DemoBanner } from "@/components/hub/chrome-server";
+import { ChromeServer } from "@/components/hub/chrome-server";
 import { Footer } from "@/components/hub/ui";
 import { ToastProvider } from "@/components/hub/ui-client";
 
@@ -17,9 +17,6 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
           <ChromeServer />
         </Suspense>
         <div className="hub-content">
-          <Suspense fallback={null}>
-            <DemoBanner />
-          </Suspense>
           <main className="hub-main">{children}</main>
           <Footer />
         </div>

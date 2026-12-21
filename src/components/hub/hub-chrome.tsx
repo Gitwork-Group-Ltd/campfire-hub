@@ -2,6 +2,7 @@
 
 import {
   BadgeCheck,
+  Building2,
   BarChart3,
   Circle,
   ClipboardList,
@@ -11,6 +12,7 @@ import {
   type LucideIcon,
   Megaphone,
   Menu,
+  Plug,
   Receipt,
   Settings,
   Share2,
@@ -21,6 +23,8 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import type { DemoPersonaKey } from "@/lib/auth/demo";
+import { DemoSwitcher } from "./demo-switcher";
 
 /**
  * The persistent hub chrome: a left sidebar on desktop, a top bar with a slide
@@ -28,25 +32,50 @@ import { useState } from "react";
  * the page changes, the sidebar stays put and navigation is a soft client
  * transition. Active state is read from the URL with usePathname, so it updates
  * on navigation without the shell re-rendering.
+ *
+ * Layout: the active brand/client sits at the TOP (white-labelled per client);
+ * the account block and the demo persona switcher sit together at the BOTTOM.
  */
 
 export type NavItem = { href: string; label: string };
 export type ChromeUser = { name: string; sub: string; initials: string };
+export type ChromeBrand = { name: string; nameMuted?: string | null; sub: string; mark: string };
+export type DemoControls = {
+  personas: { key: DemoPersonaKey; label: string; sublabel: string }[];
+  activeKey: DemoPersonaKey | null;
+};
 
 export function HubChrome({
   items,
   user,
-  scope,
+  brand,
+  demo,
 }: {
   items: NavItem[];
   user: ChromeUser;
-  scope: string;
+  brand: ChromeBrand;
+  demo?: DemoControls | null;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
+  const brandBlock = (
+    <div className="hub-brand">
+      <span className="hub-brandmark" aria-hidden="true">
+        {brand.mark}
+      </span>
+      <span className="hub-brand-text">
+        <span className="hub-brand-name">
+          {brand.name}
+          {brand.nameMuted ? <span className="is-muted"> {brand.nameMuted}</span> : null}
+        </span>
+        <span className="hub-brand-sub">{brand.sub}</span>
+      </span>
+    </div>
+  );
 
   const nav = (
     <nav className="hub-nav" aria-label="Main">
@@ -69,26 +98,29 @@ export function HubChrome({
     </nav>
   );
 
-  const brand = (
-    <div className="hub-brand">
-      <span className="hub-flame" aria-hidden="true">
-        🔥
-      </span>
-      <span className="hub-wordmark">
-        Campfire <span className="is-muted">Hub</span>
-      </span>
+  const account = (
+    <div className="hub-account">
+      <div className="hub-user">
+        <span className="hub-avatar" aria-hidden="true">
+          {user.initials}
+        </span>
+        <span className="hub-user-meta">
+          <span className="hub-user-name">{user.name}</span>
+          <span className="hub-user-sub">{user.sub}</span>
+        </span>
+      </div>
+      <Link href="/settings" className="hub-icon-btn" aria-label="Account settings">
+        <Settings size={18} strokeWidth={1.8} />
+      </Link>
     </div>
   );
 
-  const userBlock = (
-    <div className="hub-user">
-      <span className="hub-avatar" aria-hidden="true">
-        {user.initials}
-      </span>
-      <span className="hub-user-meta">
-        <span className="hub-user-name">{user.name}</span>
-        <span className="hub-user-sub">{user.sub}</span>
-      </span>
+  const foot = (
+    <div className="hub-side-foot">
+      {demo && demo.activeKey ? (
+        <DemoSwitcher personas={demo.personas} activeKey={demo.activeKey} />
+      ) : null}
+      {account}
     </div>
   );
 
@@ -96,21 +128,14 @@ export function HubChrome({
     <>
       {/* Desktop sidebar */}
       <aside className="hub-sidebar">
-        {brand}
-        <div className="hub-scope-row">
-          <span className="hub-scope-label">Workspace</span>
-          <span className="hub-scope-value">{scope}</span>
-        </div>
+        {brandBlock}
         {nav}
-        <div className="hub-side-foot">
-          <span className="hub-tag">CONFIDENTIAL</span>
-          {userBlock}
-        </div>
+        {foot}
       </aside>
 
       {/* Mobile top bar */}
       <header className="hub-topbar">
-        {brand}
+        {brandBlock}
         <button
           type="button"
           className="hub-menu-btn"
@@ -127,7 +152,7 @@ export function HubChrome({
         <div className="hub-drawer-overlay" onClick={() => setOpen(false)}>
           <div className="hub-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="hub-drawer-head">
-              {brand}
+              {brandBlock}
               <button
                 type="button"
                 className="hub-menu-btn"
@@ -137,15 +162,8 @@ export function HubChrome({
                 <X size={22} />
               </button>
             </div>
-            <div className="hub-scope-row">
-              <span className="hub-scope-label">Workspace</span>
-              <span className="hub-scope-value">{scope}</span>
-            </div>
             {nav}
-            <div className="hub-side-foot">
-              <span className="hub-tag">CONFIDENTIAL</span>
-              {userBlock}
-            </div>
+            {foot}
           </div>
         </div>
       ) : null}
@@ -167,5 +185,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/approvers": BadgeCheck,
   "/invoices": Receipt,
   "/tools": LayoutGrid,
+  "/clients": Building2,
+  "/integrations": Plug,
   "/settings": Settings,
 };
