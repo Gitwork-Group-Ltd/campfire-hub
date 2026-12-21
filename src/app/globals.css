@@ -4,21 +4,30 @@
  * Use var(--cf-…) everywhere. No raw hex values anywhere else in the app.
  */
 :root {
-  /* Brand */
-  --cf-orange: #FF7700;
-  --cf-orange-ember: #EF680E;
-  --cf-orange-300: #FFA21A;
-  --cf-orange-text: #C2410C;
+  /* Brand (from the Campfire credentials deck). Amber is the signature; Flame
+   * is the emphasis. The warm darks are Espresso, Cocoa and Taupe. */
+  --cf-amber: #FFA11A;
+  --cf-flame: #F14A01;
+  --cf-espresso: #1B0D02;
+  --cf-cocoa: #3D2E22;
+  --cf-taupe: #7A6B5E;
+  --cf-black: #000000;
+  /* Working accent aliases. --cf-orange is the lead accent hook (now Amber) and
+   * the one a client's theme may retint; the rest hang off the warm palette. */
+  --cf-orange: #FFA11A;
+  --cf-orange-ember: #E8900F;
+  --cf-orange-300: #FFBD57;
+  --cf-orange-text: #B23A00;
   --cf-ink: #1B0D02;
-  --cf-ink-secondary: #6B6560;
-  --cf-ink-muted: #888079;
+  --cf-ink-secondary: #3D2E22;
+  --cf-ink-muted: #7A6B5E;
   /* Neutrals */
   --cf-paper: #F6F3F0;
   --cf-light-200: #FAF7F4;
   --cf-light-300: #F5F0EC;
   --cf-light-400: #EBE4DE;
   --cf-white: #FFFFFF;
-  --cf-surface-dark: #2F2B2D;
+  --cf-surface-dark: #3D2E22;
   --cf-border: color-mix(in srgb, #1B0D02 20%, transparent);
   /* Products */
   --cf-spark: #FF7700;
@@ -27,7 +36,8 @@
   --cf-vibecheck: #2361CE;
   /* Type */
   --cf-font-sans: "DM Sans", Arial, sans-serif;
-  --cf-font-serif: "Awesome Serif", "Instrument Serif", "Times New Roman", serif;
+  --cf-font-serif: "Libre Caslon Text", "Times New Roman", serif;
+  --cf-font-script: "Caveat", "Comic Sans MS", cursive;
   /* Shape */
   --cf-radius-sm: 8px;
   --cf-radius-md: 20px;
@@ -54,10 +64,13 @@
  * of their own (Alerts, Buttons). Raised with design: see ONBOARDING.md.
  */
 :root {
-  /* DM Sans is self-hosted by next/font (see layout.tsx), which gives it its own family name. */
+  /* Self-hosted by next/font (see layout.tsx), each with its own family name. */
   --cf-font-sans: var(--font-dm-sans), Arial, sans-serif;
-  /* Display serif: Instrument Serif stands in for Awesome Serif until the brand font is added. */
-  --cf-font-serif: var(--font-instrument-serif), "Instrument Serif", "Times New Roman", serif;
+  /* Featured serif: Libre Caslon Display stands in for the deck's Libre Caslon
+   * Condensed Bold Italic. Reserved for standout figures and short stage names. */
+  --cf-font-serif: var(--font-libre-caslon), "Times New Roman", serif;
+  /* Handwritten aside, used sparingly (DESIGN.md). */
+  --cf-font-script: var(--font-caveat), "Comic Sans MS", cursive;
 
   /* Dark-surface helpers for the signed-in hub (Ink background). Derived from
    * palette tokens only. Raised with design: see ONBOARDING.md. */

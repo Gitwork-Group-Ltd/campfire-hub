@@ -15,9 +15,9 @@ Put this file at the root of the repo (or in the assistant's project instruction
 
 ## The golden rules
 
-1. **Colour:** use only the 16 colours in the palette below. NEVER introduce a new hex, a tint, or a framework palette colour (no default Tailwind `blue-500`, no `#000`/`#fff` unless they are listed).
-2. **Lead colour:** Campfire Orange (`#FF7700`) is the brand's lead colour. Use it for: The Campfire colour: logo mark, primary accent, active states, key highlights. Accent only: under 10% of a product screen. Never put white text on it (2.66:1); use Ink.
-3. **Type:** use only `Awesome Serif`, `DM Sans`. Awesome Serif for display and headings, DM Sans for body. Fallback stack: `Arial, sans-serif`. NEVER add another typeface.
+1. **Colour:** use only the colours in the palette below. NEVER introduce a new hex, a tint, or a framework palette colour (no default Tailwind `blue-500`, no `#000`/`#fff` unless they are listed).
+2. **Signature colour:** Amber (`#FFA11A`) is the brand's signature. Use it for feature panels, standout figures and key highlights, on dark text. Flame (`#F14A01`) is for strong emphasis and timeline blocks only. Accent only: keep each under ~10% of a product screen. NEVER put white text on Amber; use Ink/Espresso.
+3. **Type:** use only `DM Sans`, `Libre Caslon Text`, `Caveat`. DM Sans leads (Bold for big display headings, Regular for body). Libre Caslon is reserved for standout figures and short stage names. Caveat is a sparing handwritten aside. Fallback: `Arial, sans-serif`. NEVER add another typeface.
 4. **Type sizes:** only the sizes in the type scale (`65px`, `72px`, `56px`, `28px`, `18px`, `16px`, `14px`, `12px`), each with its own weight and line height. NEVER set an in-between size.
 5. **Spacing:** every margin, padding and gap comes from the 4px spacing scale (`4px`, `8px`, `12px`, `16px`, `20px`, `24px`, `32px`, `40px`, `48px`, `64px`). NEVER use an off-scale value like 13px or 22px.
 6. **Corners:** only the radii listed (lg `40px`, md `20px`, sm `8px`, pill `9999px`). Keep one radius per component type across a screen.
@@ -31,44 +31,51 @@ Put this file at the root of the repo (or in the assistant's project instruction
 
 ### Primary
 
+Signature palette from the Campfire credentials deck.
+
 | Name | Hex | Role | Use it for |
 | --- | --- | --- | --- |
-| Campfire Orange | `#FF7700` | brand | The Campfire colour: logo mark, primary accent, active states, key highlights. Accent only: under 10% of a product screen. Never put white text on it (2.66:1); use Ink. |
-| Orange Ember | `#EF680E` | brand-hover | Hover and pressed state for Campfire Orange. |
-| Ink | `#1B0D02` | text | Warm near-black for all primary text, dark surfaces and the primary button. Use instead of #000. |
-| Orange Text | `#C2410C` | accent-text | Proposed accessible orange for orange-coloured text and links on light backgrounds (5.2:1). Orange itself fails as text. |
+| Amber | `#FFA11A` | signature | The Campfire highlight: feature panels, standout figures, active states, key highlights. Accent only, ~10% of a screen. Never white text on it; use Ink/Espresso. |
+| Amber Hover | `#E8900F` | signature-hover | Hover and pressed state for Amber fills. |
+| Flame | `#F14A01` | emphasis | Strong emphasis and timeline blocks. Large text / UI only on white (3.66:1), never body text. |
+| Espresso (Ink) | `#1B0D02` | text | Warm near-black for all primary text, dark surfaces and the primary button. Use instead of #000. |
+| Accent Text | `#B23A00` | accent-text | Accessible burnt-amber for accent text and links on light backgrounds (6:1). Amber and Flame fail as body text. |
 
 ### Secondary
 
 | Name | Hex | Role | Use it for |
 | --- | --- | --- | --- |
-| Orange 300 | `#FFA21A` | accent | Secondary warm accent (also in the Cultural Intelligence Suite logo). Never for text. |
-| Beacon Red | `#FD4634` | product | Beacon (formerly Compass) product colour and the Spark logo mark. Text on white only at large sizes (3.44:1). |
-| Creator Lab Purple | `#8B2CE2` | product | Creator Lab product colour (logo value; the website uses #9747FF, pending decision). |
+| Amber Tint | `#FFBD57` | accent | Lighter amber for subtle fills and glows. Never for text. |
+| Cocoa | `#3D2E22` | surface / text-secondary | Raised dark surface, and secondary text on light (11:1). |
+| Taupe | `#7A6B5E` | text-muted | Secondary detail, captions and placeholders on white (5.2:1). |
+| Beacon Red | `#FD4634` | product | Beacon (formerly Compass) product colour and the Spark logo mark. |
+| Creator Lab Purple | `#8B2CE2` | product | Creator Lab product colour. |
 | VibeCheck Blue | `#2361CE` | product | VibeCheck product colour. |
-| Surface Dark | `#2F2B2D` | surface | Secondary dark surface. |
+| Spark Orange | `#FF7700` | product | Spark product colour. A product hue only, not the brand lead. |
 
 ### Neutrals
 
 | Name | Hex | Role | Use it for |
 | --- | --- | --- | --- |
-| Paper | `#F6F3F0` | background | Default page background. |
+| Paper | `#F6F3F0` | background | Default warm page background. |
 | Light 200 | `#FAF7F4` | surface | Raised panels on Paper. |
 | Light 300 | `#F5F0EC` | surface | Subtle fills, table stripes. |
 | Light 400 | `#EBE4DE` | divider | Dividers on Paper, disabled fills. |
 | White | `#FFFFFF` | surface | Cards, inputs, menus. |
-| Ink Secondary | `#6B6560` | text-secondary | Proposed. Secondary text, labels, captions (5.7:1 on white). |
-| Ink Muted | `#888079` | text-muted | Placeholders and disabled text only, never information (3.9:1 fails for body text). |
+| Black | `#000000` | text | Maximum-contrast headings on light, where Espresso is not dark enough. |
 
 ## Typography
 
-- **Display / headings:** Awesome Serif
-- **Body:** DM Sans
+- **Display / headings:** DM Sans Bold (700)
+- **Body / labels:** DM Sans (400 / 500)
+- **Featured figures and stage names:** Libre Caslon Text (reserved)
+- **Aside:** Caveat (sparing)
 - **Fallback stack:** `Arial, sans-serif`
 
 | Role | Font | Weight | Size | Line height | Letter spacing | Case | Use it for |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Marketing display | "Awesome Serif" | 600 | 65px | 1 | — | — | Marketing accent headlines only (fluid 42–65px). Italic SemiBold Tall for accent words. Never in product UI. |
+| Featured figure | "Libre Caslon Text" | 400 italic | 32–48px | 1 | — | — | Standout figures and short stage names only. Never body or labels. |
+| Marketing display | "DM Sans" | 700 | 65px | 1 | -0.04em | — | Big display headings (fluid 42–65px). |
 | Marketing H1 | "DM Sans", Arial, sans-serif | 600 | 72px | 1.1 | -0.06em | — | Website hero headings (fluid 44–72px). |
 | Marketing H2 | "DM Sans", Arial, sans-serif | 600 | 56px | 1.1 | -0.06em | — | Website section headings (fluid 36–56px). |
 | Page title | "DM Sans", Arial, sans-serif | 600 | 28px | 1.29 | -0.02em | — | Product UI: one per page (24px on mobile). |
@@ -123,7 +130,7 @@ The smallest gap is 4px. Tap targets MUST be at least 44×44px whatever the spac
 | Variant | Class | Background | Text | Border | Hover | Surfaces | Use it for |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primary | — | `#1B0D02` | `#FFFFFF` | — | `#2F2B2D` | light | Pill. One primary action per view. |
-| Brand call to action | — | `#FF7700` | `#1B0D02` | — | `#EF680E` | light, dark | Pill. Rare: the single most important brand moment. Text is always Ink, never white. |
+| Brand call to action | — | `#FFA11A` | `#1B0D02` | — | `#E8900F` | light, dark | Pill. Rare: the single most important brand moment. Text is always Ink, never white. |
 | Secondary | — | `transparent` | `#1B0D02` | `1px solid rgb(27 13 2 / 0.2)` | `#F5F0EC` | light | Pill. Cancel and secondary actions. |
 | Secondary on dark | — | `transparent` | `#FFFFFF` | `1px solid #FFFFFF` | `rgb(255 255 255 / 0.1)` | dark | Pill. Secondary actions on Ink or Surface Dark. |
 | Destructive | — | `transparent` | `#B91C1C` | `1px solid #B91C1C` | `#FEF2F2` | light | Pill. Always confirmed through a Modal. |
@@ -188,17 +195,19 @@ Use only the official SVGs in docs/brand/logos. Never recolour, stretch, outline
 
 **Do**
 
-- Lead with campfire orange, the primary colour.
-- Use Awesome Serif for headings and numbers.
+- Lead with Amber as the signature; reserve Flame for strong emphasis.
+- Use DM Sans Bold for headings; Libre Caslon only for standout figures.
 - Keep the standard corner radius across a screen.
 - Give the logo clear space and strong contrast.
 - Keep to the spacing scale so screens stay uncrowded.
+- Keep decorative glow, handwriting and oversized figures away from operational tables.
 
 **Don't**
 
 - Do not recolour, stretch or add effects to the logo.
 - Do not introduce colours from outside the palette.
-- Do not mix in typefaces other than Awesome Serif and DM Sans.
+- Do not mix in typefaces other than DM Sans, Libre Caslon Text and Caveat.
+- Do not put white text on Amber, or small Flame/Amber text on white.
 - Do not drop text below AA contrast.
 - Do not crowd screens by breaking the spacing scale.
 
@@ -208,21 +217,29 @@ Paste this once into the global stylesheet, then use `var(--…)` everywhere. Th
 
 ```css
 :root {
-  /* Brand */
-  --cf-orange: #FF7700;
-  --cf-orange-ember: #EF680E;
-  --cf-orange-300: #FFA21A;
-  --cf-orange-text: #C2410C;
+  /* Brand signature */
+  --cf-amber: #FFA11A;
+  --cf-flame: #F14A01;
+  --cf-espresso: #1B0D02;
+  --cf-cocoa: #3D2E22;
+  --cf-taupe: #7A6B5E;
+  --cf-black: #000000;
+  /* Working accent aliases. --cf-orange is the lead accent hook (now Amber) and
+   * the single variable a client's theme may retint. */
+  --cf-orange: #FFA11A;
+  --cf-orange-ember: #E8900F;
+  --cf-orange-300: #FFBD57;
+  --cf-orange-text: #B23A00;
   --cf-ink: #1B0D02;
-  --cf-ink-secondary: #6B6560;
-  --cf-ink-muted: #888079;
+  --cf-ink-secondary: #3D2E22;
+  --cf-ink-muted: #7A6B5E;
   /* Neutrals */
   --cf-paper: #F6F3F0;
   --cf-light-200: #FAF7F4;
   --cf-light-300: #F5F0EC;
   --cf-light-400: #EBE4DE;
   --cf-white: #FFFFFF;
-  --cf-surface-dark: #2F2B2D;
+  --cf-surface-dark: #3D2E22;
   --cf-border: color-mix(in srgb, #1B0D02 20%, transparent);
   /* Products */
   --cf-spark: #FF7700;
@@ -231,7 +248,8 @@ Paste this once into the global stylesheet, then use `var(--…)` everywhere. Th
   --cf-vibecheck: #2361CE;
   /* Type */
   --cf-font-sans: "DM Sans", Arial, sans-serif;
-  --cf-font-serif: "Awesome Serif", "Instrument Serif", "Times New Roman", serif;
+  --cf-font-serif: "Libre Caslon Text", "Times New Roman", serif;
+  --cf-font-script: "Caveat", cursive;
   /* Shape */
   --cf-radius-sm: 8px;
   --cf-radius-md: 20px;
@@ -269,7 +287,7 @@ These groups were read from the source with less than full confidence. Use them 
 ## Before you ship
 
 - [ ] Every colour is a palette token (search the diff for raw hex values).
-- [ ] Only Awesome Serif, DM Sans appear, at type-scale sizes.
+- [ ] Only DM Sans, Libre Caslon Text and Caveat appear, at type-scale sizes.
 - [ ] Every space is on the spacing scale.
 - [ ] Corners use the listed radii, one per component type.
 - [ ] Buttons are listed variants, one primary per view, with focus and disabled states.

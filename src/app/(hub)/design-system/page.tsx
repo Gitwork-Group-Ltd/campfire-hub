@@ -61,9 +61,13 @@ export default function Page() {
 const TONES: Tone[] = ["ok", "warn", "bad", "accent", "neutral"];
 
 const COLOURS: { name: string; token: string }[] = [
-  { name: "Orange", token: "--cf-orange" },
-  { name: "Orange ember", token: "--cf-orange-ember" },
-  { name: "Orange 300", token: "--cf-orange-300" },
+  { name: "Amber (signature)", token: "--cf-amber" },
+  { name: "Amber hover", token: "--cf-orange-ember" },
+  { name: "Amber tint", token: "--cf-orange-300" },
+  { name: "Flame (emphasis)", token: "--cf-flame" },
+  { name: "Espresso", token: "--cf-espresso" },
+  { name: "Cocoa", token: "--cf-cocoa" },
+  { name: "Taupe", token: "--cf-taupe" },
   { name: "Ink", token: "--cf-ink" },
   { name: "Surface", token: "--cf-surface-dark" },
   { name: "Surface 2", token: "--cf-surface-dark-2" },
