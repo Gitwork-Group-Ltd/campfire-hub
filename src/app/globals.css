@@ -882,6 +882,32 @@ a {
   font-size: 14px;
 }
 
+/* Caps a run of body copy at a comfortable reading width. */
+.hub-prose {
+  max-width: 70ch;
+}
+
+/* A line of readable body copy at full ink colour (inside a card update, etc.). */
+.hub-body {
+  margin: 0 0 var(--cf-space-2);
+  color: var(--cf-on-dark);
+}
+
+/* The back link above a drilled-in page title. */
+.hub-backlink {
+  margin: 0 0 var(--cf-space-4);
+}
+
+/* A larger strong heading (a client/account name at the head of a panel). */
+.hub-head-lg {
+  font-size: 18px;
+}
+
+/* A subline set a step below a heading above it. */
+.hub-subhead {
+  margin-top: var(--cf-space-2);
+}
+
 /* The one card primitive. A flex column so content stacks predictably and a
  * StatCard can pin its footer to the bottom, keeping values and footers on the
  * same plane across a row. White surface + soft shadow reads crisp on paper;
@@ -1008,6 +1034,45 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--cf-space-8);
+}
+
+/* Stack gap scale. The default (space-8) separates the big blocks of a page;
+ * the tighter steps group a heading with its content, or rows within a card.
+ * Use the Stack component's `gap` prop, never an inline gap. */
+.hub-section-gap.is-snug {
+  gap: var(--cf-space-5);
+}
+.hub-section-gap.is-tight {
+  gap: var(--cf-space-4);
+}
+.hub-section-gap.is-xtight {
+  gap: var(--cf-space-3);
+}
+
+/* The one section heading: the 20px title that leads a block within a page.
+ * (The 28px page title is .hub-page-title; the serif display title is the
+ * HeroHeader.) Use the SectionHeader component, not a hand-rolled h2. */
+.hub-section-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cf-on-dark);
+}
+
+/* Section header: title (+ optional subline) on the left, optional action on the
+ * right, laid out like the page head so every section aligns the same way. */
+.hub-sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cf-space-5);
+  flex-wrap: wrap;
+}
+
+.hub-sectionhead-sub {
+  margin: var(--cf-space-2) 0 0;
+  max-width: 70ch;
 }
 
 /* Brand filter pills */
@@ -1238,6 +1303,7 @@ a {
 }
 
 .hub-cell-strong {
+  margin: 0;
   font-weight: 600;
   color: var(--cf-on-dark);
 }
@@ -1264,6 +1330,17 @@ a {
   font-size: 13px;
   width: 36px;
   text-align: right;
+}
+
+/* A meter cell sitting in a row's right cluster: fixed, comfortable width so a
+ * column of them lines up. .is-auto lets a wider value ("1.5 / 3 d") not clip. */
+.hub-meter-cell.is-row {
+  width: 220px;
+  max-width: 100%;
+}
+.hub-meter-cell span.val.is-auto {
+  width: auto;
+  white-space: nowrap;
 }
 
 /* Feature toggle rows */
@@ -1486,6 +1563,27 @@ a {
 .hub-account-card:hover {
   border-color: var(--cf-orange);
   transform: translateY(-2px);
+}
+
+/* LinkCard: a flex column so its parts space on one gap and the CTA pins to the
+ * bottom, keeping a row of link cards on the same plane. */
+.hub-linkcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+.hub-linkcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cf-space-3);
+}
+.hub-linkcard-title {
+  font-size: 18px;
+}
+.hub-linkcard-cta {
+  margin-top: auto;
+  padding-top: var(--cf-space-2);
 }
 
 /* Code */
@@ -2056,6 +2154,19 @@ textarea.hub-input {
   gap: var(--cf-space-6);
 }
 
+/* A fixed two-up figure split (e.g. reach + engagement on a report card). */
+.hub-figrow.is-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* A figure line that carries an inline chip alongside the value. */
+.hub-figure.is-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+  flex-wrap: wrap;
+}
+
 /* A padded row split left/right, divided by a top border when stacked in a card. */
 .hub-split-row {
   display: flex;
@@ -2065,12 +2176,58 @@ textarea.hub-input {
   padding: var(--cf-space-4) var(--cf-space-6);
 }
 
+/* The title+subline meta stack used in rows and card heads. The subline sits a
+ * hair below the title; min-width 0 lets long titles truncate, not overflow. */
+.hub-rowmeta {
+  min-width: 0;
+}
+.hub-rowmeta .hub-subline {
+  margin-top: 2px;
+}
+
+/* The right-hand cluster of a split row: the value/status/action group. One
+ * standard gap and alignment so every list row's right edge reads the same. */
+.hub-split-row-end {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+  flex-shrink: 0;
+}
+
+/* Left meta of a split row that leads with an index number. */
+.hub-split-row-main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cf-space-4);
+  min-width: 0;
+}
+
 @media (max-width: 560px) {
   .hub-split-row {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--cf-space-3);
   }
+}
+
+/* A button/badge cluster that must stay on one line (e.g. approve + reject). */
+.hub-row.is-nowrap {
+  flex-wrap: nowrap;
+}
+
+/* Tabular numerals for columns that should align digit-for-digit (keys, paths,
+ * tool names). A utility, so no call site needs an inline font-variant. */
+.hub-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A money figure sitting in a row's right cluster (invoices). */
+.hub-amount {
+  font-family: var(--cf-font-serif);
+  font-size: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cf-on-dark);
 }
 
 .tone-text-neutral { color: var(--cf-on-dark-secondary); }
@@ -2089,6 +2246,12 @@ textarea.hub-input {
   justify-content: space-between;
   gap: var(--cf-space-4);
   margin-bottom: var(--cf-space-4);
+}
+
+/* Flush variant: drop the bottom margin when the card is a gapped Stack and
+ * handles the spacing itself, so the header sits on the stack's rhythm. */
+.hub-card-head.is-flush {
+  margin-bottom: 0;
 }
 
 /* A card that leads with a big number. */

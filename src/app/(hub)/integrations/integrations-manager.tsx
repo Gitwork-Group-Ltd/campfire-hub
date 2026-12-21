@@ -102,13 +102,11 @@ function IntegrationsRow({
     <div className="hub-card hub-client-row">
       <div className="hub-client-head">
         <div>
-          <div className="hub-pagehead" style={{ gap: "var(--cf-space-3)" }}>
-            <h2 className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
-              {client.displayName}
-            </h2>
+          <div className="hub-pagehead">
+            <h2 className="hub-cell-strong hub-head-lg">{client.displayName}</h2>
             {client.isDemo ? <span className="hub-chip">Demo</span> : null}
           </div>
-          <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
+          <p className="hub-subline hub-subhead">
             {client.connectedCount} connected · {INTEGRATION_KEYS.length} available
           </p>
         </div>

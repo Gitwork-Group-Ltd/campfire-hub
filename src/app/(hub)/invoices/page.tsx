@@ -3,6 +3,8 @@ import { PageSkeleton,
   BrandBar,
   Figure,
   HeroHeader,
+  Rows,
+  RowItem,
   StatusBadge,
   Button,
 } from "@/components/hub/ui";
@@ -44,22 +46,21 @@ async function Section() {
         <Figure label="Avg days to pay" value="11" note="Last 90 days" />
       </div>
 
-      <div className="hub-rows">
+      <Rows>
         {INVOICES.map((i) => (
-          <div key={i.number} className="hub-split-row">
-            <div>
-              <p className="hub-cell-strong" style={{ margin: 0 }}>{i.number}</p>
-              <p className="hub-subline" style={{ margin: "2px 0 0" }}>
-                {brandName(i.brand)} · {i.period} · {i.due}
-              </p>
-            </div>
-            <div className="hub-row" style={{ gap: "var(--cf-space-4)", alignItems: "center" }}>
-              <span className="hub-figure-sm" style={{ fontSize: "20px" }}>{i.amount}</span>
-              <StatusBadge label={i.status.label} tone={i.status.tone} />
-            </div>
-          </div>
+          <RowItem
+            key={i.number}
+            title={i.number}
+            sub={`${brandName(i.brand)} · ${i.period} · ${i.due}`}
+            end={
+              <>
+                <span className="hub-amount">{i.amount}</span>
+                <StatusBadge label={i.status.label} tone={i.status.tone} />
+              </>
+            }
+          />
         ))}
-      </div>
+      </Rows>
     </div>
   );
 }

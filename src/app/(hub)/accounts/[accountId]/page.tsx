@@ -1,7 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { DataTable, PageHeader, PageSkeleton, StatTile, StatTiles, StatusBadge, rowCells } from "@/components/hub/ui";
+import {
+  Button,
+  Card,
+  CardHead,
+  CardLabel,
+  DataTable,
+  PageHeader,
+  PageSkeleton,
+  Rows,
+  RowItem,
+  SectionHeader,
+  Stack,
+  StatTile,
+  StatTiles,
+  StatusBadge,
+  rowCells,
+} from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { createClient } from "@/lib/supabase/server";
 import { APPROVALS, DELIVERABLES, TOOLS } from "@/lib/demo/data";
@@ -36,7 +52,7 @@ async function Account({ params }: { params: Promise<Params> }) {
   return (
       <div className="hub-section-gap">
         <div>
-          <p style={{ margin: "0 0 var(--cf-space-4)" }}>
+          <p className="hub-backlink">
             <Link href="/accounts" className="hub-link">
               ← All accounts
             </Link>
@@ -57,48 +73,37 @@ async function Account({ params }: { params: Promise<Params> }) {
         </StatTiles>
 
         {/* Approvals */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Needs your approval
-          </h2>
-          <div className="hub-card" style={{ padding: 0 }}>
-            {approvals.map((a, i) => (
-              <div
+        <Stack gap="tight">
+          <SectionHeader title="Needs your approval" />
+          <Rows>
+            {approvals.map((a) => (
+              <RowItem
                 key={a.item}
-                className="hub-approval-row"
-                style={{ borderTop: i === 0 ? "none" : "1px solid var(--cf-border-on-dark)" }}
-              >
-                <div style={{ minWidth: 0 }}>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>
-                    {a.item}
-                  </p>
-                  <p className="hub-subline" style={{ margin: "2px 0 0" }}>
-                    {a.type} · submitted {a.submitted}
-                  </p>
-                </div>
-                <div className="hub-row" style={{ flexWrap: "nowrap" }}>
-                  <StatusBadge label={a.status.label} tone={a.status.tone} />
-                  <span className="hub-btn-ghost hub-btn-sm">Request changes</span>
-                  <span className="hub-btn-solid hub-btn-sm">Approve</span>
-                </div>
-              </div>
+                title={a.item}
+                sub={`${a.type} · submitted ${a.submitted}`}
+                end={
+                  <>
+                    <StatusBadge label={a.status.label} tone={a.status.tone} />
+                    <Button variant="ghost" size="sm">Request changes</Button>
+                    <Button variant="solid" size="sm">Approve</Button>
+                  </>
+                }
+              />
             ))}
-          </div>
-        </section>
+          </Rows>
+        </Stack>
 
         {/* Delivery */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Delivery
-          </h2>
-          <div className="hub-card">
-            <p className="hub-card-label">This week&apos;s update</p>
-            <p style={{ margin: "0 0 var(--cf-space-2)", color: "var(--cf-on-dark)" }}>
+        <Stack gap="tight">
+          <SectionHeader title="Delivery" />
+          <Card>
+            <CardLabel>This week&apos;s update</CardLabel>
+            <p className="hub-body">
               Winter Glow is pacing well, the hero film is in final edit for Thursday, and two creator posts are
               with you to approve. Next week we move into the New Year teaser.
             </p>
             <p className="hub-subline">Posted by Priya Nair · Mon 15 Dec</p>
-          </div>
+          </Card>
           <DataTable
             columns={["What", "Stage", "Due", "Status"]}
             rows={delivery.map((d) => rowCells(
@@ -108,45 +113,34 @@ async function Account({ params }: { params: Promise<Params> }) {
               <StatusBadge label={d.status.label} tone={d.status.tone} />,
             ))}
           />
-        </section>
+        </Stack>
 
         {/* Performance */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <div className="hub-pagehead">
-            <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-              Performance
-            </h2>
-            <span className="hub-subline">From CreatorLab · last updated 12 min ago</span>
-          </div>
+        <Stack gap="tight">
+          <SectionHeader title="Performance" action={<span className="hub-subline">From CreatorLab · last updated 12 min ago</span>} />
           <StatTiles>
             <StatTile label="Reach (Nov)" value="1.6M" note="+21% vs October" tone="ok" />
             <StatTile label="Engagements" value="118k" note="+18% vs October" tone="ok" />
             <StatTile label="Engagement rate" value="4.6" unit="%" note="Above benchmark" tone="ok" />
             <StatTile label="Creator posts" value="24" note="6 creators" />
           </StatTiles>
-        </section>
+        </Stack>
 
         {/* Tools */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Tools
-          </h2>
+        <Stack gap="tight">
+          <SectionHeader title="Tools" />
           <div className="hub-tiles">
             {clientTools.map((t) => (
-              <div key={t.name} className="hub-card">
-                <div className="hub-pagehead" style={{ gap: "var(--cf-space-3)" }}>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>
-                    {t.name}
-                  </p>
-                  <StatusBadge label={t.status.label} tone={t.status.tone} />
-                </div>
-                <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
-                  {t.category} · {t.signIn}
-                </p>
-              </div>
+              <Card key={t.name}>
+                <CardHead
+                  title={t.name}
+                  end={<StatusBadge label={t.status.label} tone={t.status.tone} />}
+                />
+                <p className="hub-subline">{t.category} · {t.signIn}</p>
+              </Card>
             ))}
           </div>
-        </section>
+        </Stack>
       </div>
   );
 }

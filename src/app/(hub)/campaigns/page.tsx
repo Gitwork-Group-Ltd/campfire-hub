@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PageSkeleton, BrandBar, EmptyState, FilterChips, HeroHeader, Meter, StatusBadge, brandMeterTone } from "@/components/hub/ui";
+import { PageSkeleton, BrandBar, Card, CardHead, EmptyState, FilterChips, HeroHeader, Meter, Stack, StatusBadge, brandMeterTone } from "@/components/hub/ui";
 import { Segmented } from "@/components/hub/ui-client";
 import { requirePage } from "@/lib/auth/guard";
 import { BRANDS, CAMPAIGNS, brandName } from "@/lib/demo/data";
@@ -30,7 +30,7 @@ async function Section() {
             id: "campaigns",
             label: "Campaigns",
             content: (
-              <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
+              <Stack gap="tight">
                 <FilterChips
                   items={[
                     { label: "Everyone", count: CAMPAIGNS.length, active: true },
@@ -41,23 +41,25 @@ async function Section() {
                 />
                 <div className="hub-cardgrid">
                   {CAMPAIGNS.map((c) => (
-                    <div key={c.name} className="hub-card hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-                      <div className="hub-card-head" style={{ margin: 0 }}>
-                        <div>
-                          <p className="hub-cell-strong" style={{ margin: 0, fontSize: "16px" }}>{c.name}</p>
-                          <p className="hub-subline" style={{ margin: "2px 0 0" }}>{brandName(c.brand)} · {c.window}</p>
+                    <Card key={c.name}>
+                      <Stack gap="tight">
+                        <CardHead
+                          title={c.name}
+                          sub={`${brandName(c.brand)} · ${c.window}`}
+                          size="lg"
+                          flush
+                          end={<StatusBadge label={c.status.label} tone={c.status.tone} />}
+                        />
+                        <div className="hub-meter-cell">
+                          <Meter pct={c.pacing} tone={brandMeterTone(c.pacing)} />
+                          <span className="val">{c.pacing}%</span>
                         </div>
-                        <StatusBadge label={c.status.label} tone={c.status.tone} />
-                      </div>
-                      <div className="hub-meter-cell" style={{ minWidth: 0 }}>
-                        <Meter pct={c.pacing} tone={brandMeterTone(c.pacing)} />
-                        <span className="val">{c.pacing}%</span>
-                      </div>
-                      <p className="hub-cell-sub">{c.deliverables} deliverables live</p>
-                    </div>
+                        <p className="hub-cell-sub">{c.deliverables} deliverables live</p>
+                      </Stack>
+                    </Card>
                   ))}
                 </div>
-              </section>
+              </Stack>
             ),
           },
           {

@@ -4,6 +4,8 @@ import { PageSkeleton,
   Button,
   FilterChips,
   HeroHeader,
+  Rows,
+  RowItem,
   StatTile,
   StatTiles,
   StatusBadge,
@@ -53,25 +55,22 @@ async function Section() {
         ]}
       />
 
-      <div className="hub-rows">
+      <Rows>
         {DELIVERABLES.map((d, i) => (
-          <div key={d.id} className="hub-split-row">
-            <div className="hub-row" style={{ gap: "var(--cf-space-4)", alignItems: "flex-start" }}>
-              <span className="hub-index">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <p className="hub-cell-strong" style={{ margin: 0 }}>{d.title}</p>
-                <p className="hub-subline" style={{ margin: "2px 0 0" }}>
-                  {brandName(d.brand)} · {d.channel} · {d.stage} · {d.owner}
-                </p>
-              </div>
-            </div>
-            <div className="hub-row" style={{ gap: "var(--cf-space-4)", alignItems: "center" }}>
-              <span className="hub-cell-sub">{d.due}</span>
-              <StatusBadge label={d.status.label} tone={d.status.tone} />
-            </div>
-          </div>
+          <RowItem
+            key={d.id}
+            index={String(i + 1).padStart(2, "0")}
+            title={d.title}
+            sub={`${brandName(d.brand)} · ${d.channel} · ${d.stage} · ${d.owner}`}
+            end={
+              <>
+                <span className="hub-cell-sub">{d.due}</span>
+                <StatusBadge label={d.status.label} tone={d.status.tone} />
+              </>
+            }
+          />
         ))}
-      </div>
+      </Rows>
 
       <p className="hub-cell-sub">Source: Campfire Hub, as of Thu 17 Dec 10:22. Finished work stays for 90 days.</p>
     </div>

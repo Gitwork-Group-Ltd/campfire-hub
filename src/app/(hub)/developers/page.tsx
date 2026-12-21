@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PageSkeleton, DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
+import { PageSkeleton, CodeBlock, DataTable, HeroHeader, SectionHeader, Stack, StatusBadge, rowCells } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 
 export default function Page() {
@@ -40,67 +40,54 @@ async function Section() {
           permission check and account scope as the app.
         </p>
 
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Authentication
-          </h2>
-          <p className="hub-subline" style={{ maxWidth: "70ch" }}>
+        <Stack gap="tight">
+          <SectionHeader title="Authentication" />
+          <p className="hub-subline hub-prose">
             Every request carries an API key created in Settings. A key belongs to a person or service and
             inherits their permissions, so it can never do more than its owner.
           </p>
-          <pre className="hub-code">
+          <CodeBlock>
 {`curl https://hub.campfire.co.uk/v1/accounts \\
   -H "Authorization: Bearer cfh_live_…"`}
-          </pre>
-        </section>
+          </CodeBlock>
+        </Stack>
 
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            REST endpoints
-          </h2>
+        <Stack gap="tight">
+          <SectionHeader title="REST endpoints" />
           <DataTable
             columns={["Method", "Path", "Returns"]}
             rows={ENDPOINTS.map(([method, path, note]) => rowCells(
               <span className={`hub-method hub-method-${method.toLowerCase()}`}>{method}</span>,
-              <span className="hub-cell-strong" style={{ fontVariantNumeric: "tabular-nums" }}>{path}</span>,
+              <span className="hub-cell-strong hub-tabular">{path}</span>,
               <span className="hub-cell-sub">{note}</span>,
             ))}
           />
-        </section>
+        </Stack>
 
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <div className="hub-pagehead">
-            <div>
-              <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-                MCP server
-              </h2>
-              <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)", maxWidth: "70ch" }}>
-                Claude and other AI tools connect over OAuth and act as the signed-in person. Read tools first,
-                write tools once the read side is trusted. Permission is checked on every call, not only at connect.
-              </p>
-            </div>
-            <StatusBadge label="Read-only live" tone="warn" />
-          </div>
+        <Stack gap="tight">
+          <SectionHeader
+            title="MCP server"
+            subtitle="Claude and other AI tools connect over OAuth and act as the signed-in person. Read tools first, write tools once the read side is trusted. Permission is checked on every call, not only at connect."
+            action={<StatusBadge label="Read-only live" tone="warn" />}
+          />
           <DataTable
             columns={["Tool", "Kind", "What it does"]}
             rows={MCP_TOOLS.map(([name, kind, note]) => rowCells(
-              <span className="hub-cell-strong" style={{ fontVariantNumeric: "tabular-nums" }}>{name}</span>,
+              <span className="hub-cell-strong hub-tabular">{name}</span>,
               <StatusBadge label={kind} tone={kind === "Read" ? "ok" : "warn"} />,
               <span className="hub-cell-sub">{note}</span>,
             ))}
           />
-        </section>
+        </Stack>
 
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Webhooks
-          </h2>
-          <p className="hub-subline" style={{ maxWidth: "70ch" }}>
+        <Stack gap="tight">
+          <SectionHeader title="Webhooks" />
+          <p className="hub-subline hub-prose">
             Hub signs each delivery so the receiver can check it came from Hub. Subscribe to events such as{" "}
             <code className="hub-inline-code">approval.decided</code> and{" "}
             <code className="hub-inline-code">delivery.updated</code> instead of polling.
           </p>
-        </section>
+        </Stack>
       </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PageSkeleton, HeroHeader, InfoBanner, StatusBadge } from "@/components/hub/ui";
+import { PageSkeleton, Card, HeroHeader, InfoBanner, Rows, RowItem, SectionHeader, Stack, StatusBadge } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { BRANDS, PEOPLE, brandName } from "@/lib/demo/data";
 
@@ -29,25 +29,32 @@ async function Section() {
       </InfoBanner>
 
       {byBrand.map((g) => (
-        <section key={g.brand} className="hub-card hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            {brandName(g.brand)} <span className="hub-muted">({g.people.length})</span>
-          </h2>
-          <div className="hub-rows">
-            {g.people.map((p) => (
-              <div key={p.name} className="hub-split-row">
-                <div>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>{p.name}</p>
-                  <p className="hub-subline" style={{ margin: "2px 0 0" }}>{p.role}</p>
-                </div>
-                <div className="hub-row" style={{ gap: "var(--cf-space-4)", alignItems: "center" }}>
-                  <StatusBadge label={p.access.label} tone={p.access.tone} />
-                  <span className="hub-cell-sub">Last in {p.last}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Card key={g.brand}>
+          <Stack gap="tight">
+            <SectionHeader
+              title={
+                <>
+                  {brandName(g.brand)} <span className="hub-muted">({g.people.length})</span>
+                </>
+              }
+            />
+            <Rows>
+              {g.people.map((p) => (
+                <RowItem
+                  key={p.name}
+                  title={p.name}
+                  sub={p.role}
+                  end={
+                    <>
+                      <StatusBadge label={p.access.label} tone={p.access.tone} />
+                      <span className="hub-cell-sub">Last in {p.last}</span>
+                    </>
+                  }
+                />
+              ))}
+            </Rows>
+          </Stack>
+        </Card>
       ))}
     </div>
   );

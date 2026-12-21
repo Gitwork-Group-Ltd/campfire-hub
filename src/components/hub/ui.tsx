@@ -22,9 +22,50 @@ import type { Tone } from "@/lib/demo/data";
  * Identity: Avatar
  */
 
-/** Vertical rhythm between the blocks of a section page. */
-export function Stack({ children }: { children: React.ReactNode }) {
-  return <div className="hub-section-gap">{children}</div>;
+/**
+ * Vertical rhythm between stacked blocks. `gap` picks the step on the spacing
+ * scale: "loose" (default) separates the big blocks of a page; "snug"/"tight"/
+ * "xtight" group a heading with its content or rows within a card. Always use
+ * this instead of an inline gap, so spacing stays on the one scale.
+ */
+export function Stack({
+  gap = "loose",
+  children,
+}: {
+  gap?: "loose" | "snug" | "tight" | "xtight";
+  children: React.ReactNode;
+}) {
+  const mod = gap === "loose" ? "" : ` is-${gap}`;
+  return <div className={`hub-section-gap${mod}`}>{children}</div>;
+}
+
+/**
+ * The heading that leads a block within a page: the 20px section title, an
+ * optional subline, and an optional right-aligned action. Use this instead of a
+ * hand-rolled <h2>, so every section aligns and sizes the same.
+ */
+export function SectionHeader({
+  title,
+  subtitle,
+  action,
+}: {
+  title: React.ReactNode;
+  subtitle?: string;
+  action?: React.ReactNode;
+}) {
+  const heading = (
+    <div>
+      <h2 className="hub-section-title">{title}</h2>
+      {subtitle ? <p className="hub-subline hub-sectionhead-sub">{subtitle}</p> : null}
+    </div>
+  );
+  if (!action) return heading;
+  return (
+    <div className="hub-sectionhead">
+      {heading}
+      <div className="hub-row">{action}</div>
+    </div>
+  );
 }
 
 export function PageHeader({
@@ -266,6 +307,113 @@ export function Card({ children }: { children: React.ReactNode }) {
 /** The small, upper-case label at the top of a card. */
 export function CardLabel({ children }: { children: React.ReactNode }) {
   return <p className="hub-card-label">{children}</p>;
+}
+
+/**
+ * A card header: a title (with optional subline) on the left, an optional node
+ * (a status, a badge) on the right. Use inside a Card; `flush` drops the bottom
+ * margin when the Card is a gapped Stack that handles the spacing itself.
+ */
+export function CardHead({
+  title,
+  sub,
+  end,
+  size = "md",
+  flush = false,
+}: {
+  title: React.ReactNode;
+  sub?: React.ReactNode;
+  end?: React.ReactNode;
+  /** "lg" bumps the title to 16px for a card that leads with its name. */
+  size?: "md" | "lg";
+  flush?: boolean;
+}) {
+  return (
+    <div className={`hub-card-head${flush ? " is-flush" : ""}`}>
+      <div className="hub-rowmeta">
+        <p className="hub-cell-strong" style={size === "lg" ? { fontSize: "16px" } : undefined}>
+          {title}
+        </p>
+        {sub ? <p className="hub-subline">{sub}</p> : null}
+      </div>
+      {end ?? null}
+    </div>
+  );
+}
+
+/**
+ * A list of rows stacked in one bordered panel, divided by hairlines — the one
+ * way to show a flat list (invoices, people, approvals). Fill it with RowItem.
+ */
+export function Rows({ children }: { children: React.ReactNode }) {
+  return <div className="hub-rows">{children}</div>;
+}
+
+/**
+ * One row in a Rows list: an optional leading index, a title and subline on the
+ * left, and a right-hand cluster (`end`) for the value, status and actions. One
+ * padding, one alignment, so every list across the hub reads on the same plane.
+ */
+export function RowItem({
+  index,
+  title,
+  sub,
+  end,
+}: {
+  index?: React.ReactNode;
+  title: React.ReactNode;
+  sub?: React.ReactNode;
+  end?: React.ReactNode;
+}) {
+  const main = (
+    <div className="hub-rowmeta">
+      <p className="hub-cell-strong">{title}</p>
+      {sub ? <p className="hub-subline">{sub}</p> : null}
+    </div>
+  );
+  return (
+    <div className="hub-split-row">
+      {index !== undefined ? (
+        <div className="hub-split-row-main">
+          <span className="hub-index">{index}</span>
+          {main}
+        </div>
+      ) : (
+        main
+      )}
+      {end ? <div className="hub-split-row-end">{end}</div> : null}
+    </div>
+  );
+}
+
+/**
+ * A card that is a link: a title (with optional badge), a line of description,
+ * and a call-to-action pinned to the bottom so a row of them aligns. Use for the
+ * "open this section" tiles (accounts, developer docs), not a hand-rolled card.
+ */
+export function LinkCard({
+  href,
+  title,
+  badge,
+  cta,
+  children,
+}: {
+  href: string;
+  title: React.ReactNode;
+  badge?: React.ReactNode;
+  cta: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link href={href} className="hub-card hub-account-card hub-linkcard">
+      <div className="hub-linkcard-head">
+        <p className="hub-cell-strong hub-linkcard-title">{title}</p>
+        {badge ?? null}
+      </div>
+      <p className="hub-subline">{children}</p>
+      <span className="hub-link hub-linkcard-cta">{cta}</span>
+    </Link>
+  );
 }
 
 /** Shown when a list or table has nothing in it yet. */

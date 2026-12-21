@@ -1,10 +1,15 @@
 import { Suspense } from "react";
 import { PageSkeleton,
   BrandBar,
+  Card,
   Figure,
   HeroHeader,
   Meter,
+  Rows,
+  RowItem,
+  SectionHeader,
   StackedBar,
+  Stack,
   StatusBadge,
   Timeline,
   type TimelineStep,
@@ -57,11 +62,10 @@ async function Section() {
       <Timeline steps={MONTHS} />
 
       {/* Lead card: the month at a glance */}
-      <div className="hub-card hub-section-gap">
-        <div className="hub-card-head" style={{ margin: 0 }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Your team · December 2026
-          </h2>
+      <Card>
+        <Stack>
+        <div className="hub-card-head is-flush">
+          <h2 className="hub-section-title">Your team · December 2026</h2>
           <StatusBadge label="Live: this month so far" tone="accent" />
         </div>
 
@@ -80,59 +84,58 @@ async function Section() {
           markerPct={63}
           caption="Confirmed to Thu 10 Dec for 7 of 13 people. Source: Scoro, confirmed timesheets against days sold in the quotes, as of Thu 17 Dec 05:02."
         />
-      </div>
+        </Stack>
+      </Card>
 
       {/* Time by role */}
-      <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-        <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-          Time by person
-        </h2>
-        <div className="hub-rows">
+      <Stack gap="tight">
+        <SectionHeader title="Time by person" />
+        <Rows>
           {TEAM.map((m) => {
             const p = Math.round((m.delivered / m.sold) * 100);
             const tone = p >= 70 ? "ok" : p >= 40 ? "warn" : "bad";
             return (
-              <div key={m.name} className="hub-split-row">
-                <div>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>{m.name}</p>
-                  <p className="hub-subline" style={{ margin: "2px 0 0" }}>{m.role}</p>
-                </div>
-                <div className="hub-meter-cell" style={{ minWidth: "220px", maxWidth: "260px", flex: 1 }}>
-                  <Meter pct={p} tone={tone} />
-                  <span className="val" style={{ width: "auto", whiteSpace: "nowrap" }}>
-                    {m.delivered.toFixed(1)} / {m.sold} d
-                  </span>
-                </div>
-              </div>
+              <RowItem
+                key={m.name}
+                title={m.name}
+                sub={m.role}
+                end={
+                  <div className="hub-meter-cell is-row">
+                    <Meter pct={p} tone={tone} />
+                    <span className="val is-auto">
+                      {m.delivered.toFixed(1)} / {m.sold} d
+                    </span>
+                  </div>
+                }
+              />
             );
           })}
-        </div>
-      </section>
+        </Rows>
+      </Stack>
 
       {/* By brand */}
-      <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-        <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-          By brand
-        </h2>
-        <div className="hub-rows">
+      <Stack gap="tight">
+        <SectionHeader title="By brand" />
+        <Rows>
           {SCOPE.map((r) => {
             const p = Math.round((r.delivered / r.sold) * 100);
             const tone = p >= 70 ? "ok" : p >= 40 ? "warn" : "bad";
             return (
-              <div key={r.brand} className="hub-split-row">
-                <div>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>{brandName(r.brand)}</p>
-                  <p className="hub-subline" style={{ margin: "2px 0 0" }}>{r.delivered.toFixed(1)} of {r.sold} days delivered</p>
-                </div>
-                <div className="hub-meter-cell" style={{ minWidth: "220px", maxWidth: "260px", flex: 1 }}>
-                  <Meter pct={p} tone={tone} />
-                  <span className="val">{p}%</span>
-                </div>
-              </div>
+              <RowItem
+                key={r.brand}
+                title={brandName(r.brand)}
+                sub={`${r.delivered.toFixed(1)} of ${r.sold} days delivered`}
+                end={
+                  <div className="hub-meter-cell is-row">
+                    <Meter pct={p} tone={tone} />
+                    <span className="val">{p}%</span>
+                  </div>
+                }
+              />
             );
           })}
-        </div>
-      </section>
+        </Rows>
+      </Stack>
     </div>
   );
 }

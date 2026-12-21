@@ -1,6 +1,18 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { PageSkeleton, DataTable, HeroHeader, StatusBadge, rowCells } from "@/components/hub/ui";
+import {
+  PageSkeleton,
+  Button,
+  DataTable,
+  HeroHeader,
+  LinkCard,
+  Rows,
+  RowItem,
+  SectionHeader,
+  Stack,
+  StatusBadge,
+  Switch,
+  rowCells,
+} from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 import { API_KEYS, FEATURES, INTEGRATIONS } from "@/lib/demo/data";
 
@@ -25,18 +37,12 @@ async function Section() {
         </p>
 
         {/* Integrations */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <div className="hub-pagehead">
-            <div>
-              <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-                Integrations
-              </h2>
-              <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
-                Services Hub connects to. Account connections are approved by the client, so no one at Campfire handles their password.
-              </p>
-            </div>
-            <span className="hub-btn-ghost">Connect a service</span>
-          </div>
+        <Stack gap="tight">
+          <SectionHeader
+            title="Integrations"
+            subtitle="Services Hub connects to. Account connections are approved by the client, so no one at Campfire handles their password."
+            action={<Button variant="ghost">Connect a service</Button>}
+          />
           <DataTable
             columns={["Service", "Type", "Scope", "State", "Detail"]}
             rows={INTEGRATIONS.map((i) => rowCells(
@@ -47,96 +53,57 @@ async function Section() {
               <span className="hub-cell-sub">{i.detail}</span>,
             ))}
           />
-        </section>
+        </Stack>
 
         {/* API keys */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <div className="hub-pagehead">
-            <div>
-              <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-                API keys
-              </h2>
-              <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
-                Keys for Campfire&apos;s own tooling. The full key shows once; only a hash is stored. A key can never do more than its owner.
-              </p>
-            </div>
-            <span className="hub-btn-ghost">Create key</span>
-          </div>
+        <Stack gap="tight">
+          <SectionHeader
+            title="API keys"
+            subtitle="Keys for Campfire's own tooling. The full key shows once; only a hash is stored. A key can never do more than its owner."
+            action={<Button variant="ghost">Create key</Button>}
+          />
           <DataTable
             columns={["Label", "Key", "Owner", "Last used", "Status"]}
             rows={API_KEYS.map((k) => rowCells(
               <span className="hub-cell-strong">{k.label}</span>,
-              <span className="hub-cell-sub" style={{ fontVariantNumeric: "tabular-nums" }}>{k.prefix}</span>,
+              <span className="hub-cell-sub hub-tabular">{k.prefix}</span>,
               <span className="hub-cell-sub">{k.owner}</span>,
               <span className="hub-cell-sub">{k.lastUsed}</span>,
               <StatusBadge label={k.status.label} tone={k.status.tone} />,
             ))}
           />
-        </section>
+        </Stack>
 
         {/* Feature toggles */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <div>
-            <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-              Feature toggles
-            </h2>
-            <p className="hub-subline" style={{ marginTop: "var(--cf-space-2)" }}>
-              Switch a product on or off per account. A switched-off feature leaves the sidebar and its API routes refuse requests, it is not just hidden.
-            </p>
-          </div>
-          <div className="hub-card" style={{ padding: 0 }}>
-            {FEATURES.map((f, i) => (
-              <div
+        <Stack gap="tight">
+          <SectionHeader
+            title="Feature toggles"
+            subtitle="Switch a product on or off per account. A switched-off feature leaves the sidebar and its API routes refuse requests, it is not just hidden."
+          />
+          <Rows>
+            {FEATURES.map((f) => (
+              <RowItem
                 key={f.id}
-                className="hub-toggle-row"
-                style={{ borderTop: i === 0 ? "none" : "1px solid var(--cf-border-on-dark)" }}
-              >
-                <div>
-                  <p className="hub-cell-strong" style={{ margin: 0 }}>
-                    {f.name}
-                  </p>
-                  <p className="hub-subline" style={{ margin: "2px 0 0" }}>
-                    {f.detail}
-                  </p>
-                </div>
-                <span className={`hub-switch${f.on ? " is-on" : ""}`} aria-hidden="true">
-                  <span className="hub-switch-knob" />
-                </span>
-              </div>
+                title={f.name}
+                sub={f.detail}
+                end={<Switch checked={f.on} label={f.name} />}
+              />
             ))}
-          </div>
-        </section>
+          </Rows>
+        </Stack>
 
         {/* Developer docs */}
-        <section className="hub-section-gap" style={{ gap: "var(--cf-space-4)" }}>
-          <h2 className="hub-page-title" style={{ margin: 0, fontSize: "20px" }}>
-            Developers
-          </h2>
+        <Stack gap="tight">
+          <SectionHeader title="Developers" />
           <div className="hub-tiles">
-            <Link href="/developers" className="hub-card hub-account-card">
-              <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
-                API &amp; MCP
-              </p>
-              <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-                REST endpoints, API-key auth, webhooks and the MCP server for Claude and other AI tools.
-              </p>
-              <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
-                Open developer docs →
-              </p>
-            </Link>
-            <Link href="/design-system" className="hub-card hub-account-card">
-              <p className="hub-cell-strong" style={{ margin: 0, fontSize: "18px" }}>
-                Design system
-              </p>
-              <p className="hub-subline" style={{ marginTop: "var(--cf-space-3)" }}>
-                The living catalogue: tokens, icons and every shared component, so the build stays consistent and nothing is re-rolled.
-              </p>
-              <p className="hub-link" style={{ marginTop: "var(--cf-space-4)" }}>
-                Open the catalogue →
-              </p>
-            </Link>
+            <LinkCard href="/developers" title="API & MCP" cta="Open developer docs →">
+              REST endpoints, API-key auth, webhooks and the MCP server for Claude and other AI tools.
+            </LinkCard>
+            <LinkCard href="/design-system" title="Design system" cta="Open the catalogue →">
+              The living catalogue: tokens, icons and every shared component, so the build stays consistent and nothing is re-rolled.
+            </LinkCard>
           </div>
-        </section>
+        </Stack>
       </div>
   );
 }
