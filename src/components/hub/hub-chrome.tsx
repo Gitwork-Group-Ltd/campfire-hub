@@ -9,6 +9,7 @@ import {
   Contact,
   Home,
   LayoutGrid,
+  LogOut,
   type LucideIcon,
   Megaphone,
   Menu,
@@ -50,11 +51,15 @@ export function HubChrome({
   user,
   brand,
   demo,
+  demoMode = false,
 }: {
   items: NavItem[];
   user: ChromeUser;
   brand: ChromeBrand;
   demo?: DemoControls | null;
+  /** Demo login is on for this session: show the "Exit demo" control so a
+   * presenter can always sign out, even from a session with no persona. */
+  demoMode?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -120,7 +125,20 @@ export function HubChrome({
       {demo && demo.activeKey ? (
         <DemoSwitcher personas={demo.personas} activeKey={demo.activeKey} />
       ) : null}
-      {account}
+      {/* The identity bar: its top rule is meant to line up with the content
+       * footer's rule, so it sits below the (variable-height) switcher and holds
+       * only the account block and the demo exit. */}
+      <div className="hub-side-footbar">
+        {account}
+        {demoMode ? (
+          <form action="/auth/sign-out" method="post">
+            <button type="submit" className="hub-demo-exit">
+              <LogOut size={16} strokeWidth={1.8} aria-hidden="true" />
+              <span>Exit demo</span>
+            </button>
+          </form>
+        ) : null}
+      </div>
     </div>
   );
 

@@ -526,6 +526,11 @@ a {
   --cf-status-accent: var(--cf-orange);
   --cf-status-neutral: var(--cf-on-dark-muted);
 
+  /* Height of the demo footer, chosen so its top rule lines up with the sidebar
+   * foot rule (account + Exit demo row, 108px, plus the 24px sidebar foot pad).
+   * Update if the sidebar foot gains or loses a row. */
+  --cf-demo-foot-h: 132px;
+
   min-height: 100vh;
   background: var(--cf-app-bg);
   color: var(--cf-on-dark);
@@ -695,6 +700,14 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--cf-space-4);
+}
+
+/* The account + exit cluster. Its top rule is the one that lines up with the
+ * content footer's rule, so the (optional) persona switcher sits above it. */
+.hub-side-footbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
   padding-top: var(--cf-space-4);
   border-top: 1px solid var(--cf-border-on-dark);
 }
@@ -724,6 +737,32 @@ a {
 }
 
 .hub-icon-btn:hover {
+  background: var(--cf-hover-overlay);
+  color: var(--cf-on-dark);
+}
+
+/* Exit demo: full-width ghost button in the sidebar foot. Only rendered in
+ * demo mode; posts to the sign-out route so it works without JavaScript. */
+.hub-demo-exit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-2) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid var(--cf-border-on-dark);
+  background: transparent;
+  color: var(--cf-on-dark-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--cf-motion-fast) var(--cf-ease),
+    color var(--cf-motion-fast) var(--cf-ease);
+}
+
+.hub-demo-exit:hover {
   background: var(--cf-hover-overlay);
   color: var(--cf-on-dark);
 }
@@ -2503,6 +2542,14 @@ textarea.hub-input {
   border-top: 1px solid var(--cf-border-on-dark);
   font-size: 12px;
   color: var(--cf-on-dark-muted);
+}
+
+/* In demo mode the sidebar foot carries an extra "Exit demo" row, so its top
+ * rule sits higher. Grow the footer to the same height so the two rules line
+ * up as one continuous line across the sidebar and the content. */
+.hub-footer.is-demo {
+  align-items: flex-start;
+  min-height: var(--cf-demo-foot-h);
 }
 
 @media (max-width: 860px) {

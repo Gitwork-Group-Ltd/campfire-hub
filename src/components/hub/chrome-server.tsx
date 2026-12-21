@@ -28,7 +28,8 @@ export async function ChromeServer() {
     ? { name: "Campfire", nameMuted: "Hub", sub: scope, mark: "🔥" }
     : { name: config.displayName, nameMuted: null, sub: "Client hub", mark: "🔥" };
 
-  const activePersona = isDemoLoginEnabled() ? personaByEmail(access.email) : null;
+  const demoMode = isDemoLoginEnabled();
+  const activePersona = demoMode ? personaByEmail(access.email) : null;
   const demo = activePersona
     ? {
         personas: DEMO_PERSONAS.map((p) => ({
@@ -47,6 +48,7 @@ export async function ChromeServer() {
         items={items.map((i) => ({ href: i.href, label: i.label }))}
         brand={brand}
         demo={demo}
+        demoMode={demoMode}
         user={{
           name: access.fullName ?? "Demo Viewer",
           sub: isStaff ? "Campfire team" : config.displayName,

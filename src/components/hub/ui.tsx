@@ -736,9 +736,9 @@ export function PersonCard({
 }
 
 /** The page footer. One line, three parts. Rendered once in the hub layout. */
-export function Footer() {
+export function Footer({ demoMode = false }: { demoMode?: boolean }) {
   return (
-    <footer className="hub-footer">
+    <footer className={`hub-footer${demoMode ? " is-demo" : ""}`}>
       <span>Campfire Hub · Demo</span>
       <span>Confidential</span>
       <span>Data stored in London, UK · Every figure shows its source and when it was last updated.</span>

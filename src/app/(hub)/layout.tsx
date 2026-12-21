@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ChromeServer } from "@/components/hub/chrome-server";
 import { Footer } from "@/components/hub/ui";
 import { ToastProvider } from "@/components/hub/ui-client";
+import { isDemoLoginEnabled } from "@/lib/auth/demo";
 
 /**
  * The persistent hub frame. This layout is NOT re-rendered when the page
@@ -18,7 +19,7 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
         </Suspense>
         <div className="hub-content">
           <main className="hub-main">{children}</main>
-          <Footer />
+          <Footer demoMode={isDemoLoginEnabled()} />
         </div>
       </div>
     </ToastProvider>
