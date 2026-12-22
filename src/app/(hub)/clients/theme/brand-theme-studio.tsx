@@ -264,13 +264,19 @@ export function BrandThemeStudio() {
                   <span className="hub-subline">{pair.note}</span>
                 </span>
                 <span className="bt-cc-ratio hub-tabular">{ratio.toFixed(2)}:1</span>
-                <span className={`bt-verdict is-${passAA ? "pass" : "fail"}`}>
-                  {passAA ? <Check size={13} strokeWidth={2.5} /> : <X size={13} strokeWidth={2.5} />}
-                  AA
+                <span
+                  className={`bt-verdict is-${passAA ? "pass" : "fail"}`}
+                  aria-label={`AA ${passAA ? "pass" : "fail"}`}
+                >
+                  {passAA ? <Check size={13} strokeWidth={2.5} aria-hidden="true" /> : <X size={13} strokeWidth={2.5} aria-hidden="true" />}
+                  <span aria-hidden="true">AA</span>
                 </span>
-                <span className={`bt-verdict is-${passAAA ? "pass" : "muted"}`}>
-                  {passAAA ? <Check size={13} strokeWidth={2.5} /> : <Minus size={13} strokeWidth={2.5} />}
-                  AAA
+                <span
+                  className={`bt-verdict is-${passAAA ? "pass" : "muted"}`}
+                  aria-label={`AAA ${passAAA ? "pass" : "fail"}`}
+                >
+                  {passAAA ? <Check size={13} strokeWidth={2.5} aria-hidden="true" /> : <Minus size={13} strokeWidth={2.5} aria-hidden="true" />}
+                  <span aria-hidden="true">AAA</span>
                 </span>
               </li>
             );

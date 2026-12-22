@@ -116,6 +116,62 @@ features switched on/off per account, with a default for new accounts. A
 switched-off feature should leave that account's sidebar **and** have its API
 routes refuse requests, not just be hidden.
 
+## Swapping the backend (off Supabase)
+
+Supabase is Hub's own store today, but the plan may move Hub's data into
+CreatorLab or Spark and reuse what's already there ("no new database"). The code
+is arranged so that swap touches a small, named set of files, not the pages.
+
+**Everything that touches the database is in these places:**
+
+- `src/lib/supabase/{server,browser,env}.ts` — the only places a client is
+  created. Point these at the new backend.
+- `src/lib/auth/load-auth-state.ts` — identity. Calls `getClaims()` (who is
+  signed in) and the `my_access()` RPC (what they may do).
+- `src/lib/auth/access.ts` `parseAccess()` — the shape `my_access()` must return.
+- `src/lib/clients/admin.ts`, `src/lib/integrations/admin.ts` — the read models
+  for the admin pages. The `.from(...)` queries live here, not in the pages.
+- `src/app/**/actions.ts` and the `route.ts` handlers — the writes and API reads.
+- `supabase/migrations/**`, `supabase/tests/**`, `supabase/seed.sql` — schema,
+  row-level security and the isolation test.
+
+Pages call typed read models (`loadClientsAdmin(client)`) and server actions;
+they don't build queries. To move a feature you rewrite its read model and its
+action, and the page is unchanged.
+
+**The one contract to preserve.** All identity funnels through one function,
+`my_access()`, which returns this JSON (parsed by `parseAccess`):
+
+```json
+{
+  "user_id": "…", "email": "…", "full_name": "…",
+  "role": "admin", "kind": "staff",
+  "permissions": ["accounts.manage"],
+  "account_ids": ["…"], "see_all_accounts": true,
+  "client_config": null
+}
+```
+
+For a client, `kind` is `"client"` and `client_config` carries their
+white-label (`display_name`, `workspace_label`, `features`, `nav_labels`,
+`accent`). Reproduce that one function on the new backend and the whole app —
+proxy, guards, sidebar, white-labelling — keeps working unchanged.
+
+**What the new backend must still guarantee**, however it's built:
+
+1. **Account scope.** A client's reads can only ever return their own accounts.
+   Postgres RLS does this today; without RLS you must filter every read by the
+   person's `account_ids` on the server, and never trust the app to do it.
+2. **Staff-only permissions never reach clients** — a client granted
+   `accounts.manage` by mistake still can't use it.
+3. **`archived_at` ends access at once**, and nothing is hard-deleted.
+4. The CreatorLab/.NET calls apply the same scope: Hub asks only for the accounts
+   the person may see.
+
+Keep the idea behind `supabase/tests/client-isolation.test.ts` whatever the
+store: a test that signs in as one client and proves it cannot read another's
+rows.
+
 ## Deployment
 
 The live demo runs on **Netlify** (`netlify.toml`, `@netlify/plugin-nextjs`) only
@@ -130,7 +186,9 @@ demo is wanted).
 From the plan, still unanswered:
 
 1. Does Supabase stay as Hub's own database, with .NET only for CreatorLab? Or
-   does everything go through .NET?
+   does everything go through .NET? (The Dec 21 backlog leans towards building
+   Hub's data inside CreatorLab/Spark with no new database — see "Swapping the
+   backend".)
 2. Which CreatorLab endpoints exist, how does Hub authenticate, and does
    CreatorLab know which client owns which campaign?
 3. Campfire's real staff roles, and does every staff member see every account?
