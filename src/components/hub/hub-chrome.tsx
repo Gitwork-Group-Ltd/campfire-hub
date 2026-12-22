@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { DemoPersonaKey } from "@/lib/auth/demo";
 import { DemoSwitcher } from "./demo-switcher";
 
@@ -42,7 +42,7 @@ import { DemoSwitcher } from "./demo-switcher";
 
 export type NavItem = { href: string; label: string; soon?: boolean };
 export type ChromeUser = { name: string; sub: string; initials: string };
-export type ChromeBrand = { name: string; nameMuted?: string | null; sub: string; mark: string };
+export type ChromeBrand = { name: string; nameMuted?: string | null; sub: string; mark: ReactNode };
 export type DemoControls = {
   personas: { key: DemoPersonaKey; label: string; sublabel: string }[];
   activeKey: DemoPersonaKey | null;

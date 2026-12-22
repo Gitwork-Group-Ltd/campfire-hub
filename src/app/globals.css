@@ -399,9 +399,10 @@ a {
   text-align: center;
 }
 
-.signin-flame {
-  font-size: 40px;
-  line-height: 1;
+.signin-mark {
+  width: auto;
+  height: 48px;
+  color: var(--cf-orange);
 }
 
 /* The DemoLogo renders .wordmark; lift it onto the dark background. */
@@ -622,6 +623,13 @@ a {
   border: 1px solid var(--cf-border-on-dark);
   font-size: 18px;
   line-height: 1;
+}
+
+.hub-brandmark svg {
+  display: block;
+  width: auto;
+  height: 19px;
+  color: var(--cf-orange);
 }
 
 .hub-brand-text {

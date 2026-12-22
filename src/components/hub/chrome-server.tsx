@@ -2,6 +2,7 @@ import { getAuthState } from "@/lib/auth/guard";
 import { DEMO_PERSONAS, isDemoLoginEnabled, personaByEmail } from "@/lib/auth/demo";
 import { navFor } from "@/lib/auth/nav";
 import { clientConfigFor } from "@/lib/clients/config";
+import { CampfireMark } from "./campfire-mark";
 import { HubChrome } from "./hub-chrome";
 
 /**
@@ -24,9 +25,10 @@ export async function ChromeServer() {
   const isStaff = access.kind === "staff";
   const scope = access.seeAllAccounts ? "All brands" : config.workspaceLabel;
 
+  const mark = <CampfireMark aria-hidden="true" />;
   const brand = isStaff
-    ? { name: "Campfire", nameMuted: "Hub", sub: scope, mark: "🔥" }
-    : { name: config.displayName, nameMuted: null, sub: "Client hub", mark: "🔥" };
+    ? { name: "Campfire", nameMuted: "Hub", sub: scope, mark }
+    : { name: config.displayName, nameMuted: null, sub: "Client hub", mark };
 
   const demoMode = isDemoLoginEnabled();
   const activePersona = demoMode ? personaByEmail(access.email) : null;

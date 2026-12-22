@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { CampfireMark } from "@/components/hub/campfire-mark";
 import { isDemoLoginEnabled } from "@/lib/auth/demo";
 import { DemoLogo } from "./demo-logo";
 import { SignInForm } from "./sign-in-form";
@@ -11,7 +12,7 @@ export default function SignInPage() {
 
       <div className="signin-inner">
         <div className="signin-head">
-          <span className="signin-flame" aria-hidden="true">🔥</span>
+          <CampfireMark className="signin-mark" aria-hidden="true" />
           <DemoLogo enabled={demoEnabled} />
           <p className="signin-tag">
             Approvals, delivery and performance. One place, per client.
