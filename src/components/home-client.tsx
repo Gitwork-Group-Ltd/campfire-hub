@@ -1,8 +1,8 @@
 import type { Access } from "@/lib/auth/access";
+import { navFor } from "@/lib/auth/nav";
 import { FeatureTile, FeatureTileGrid, SectionHeader, Stack, StatCard } from "@/components/hub/ui";
-import { clientConfigFor, labelForFeature } from "@/lib/clients/config";
 import { FEATURE_ICONS } from "@/lib/clients/feature-icons";
-import { FEATURES } from "@/lib/clients/features";
+import { featureForRoute } from "@/lib/clients/features";
 
 /**
  * The client Home. A client sees only their own brand's world: what is waiting
@@ -10,20 +10,21 @@ import { FEATURES } from "@/lib/clients/features";
  * never sees staff capacity, other brands, or anything outside their account:
  * that is enforced by the guard and by row-level security, not by this layout.
  *
- * The "jump back in" grid is built from the client's own enabled features, with
- * their own labels, so it stays visual and in step with what the sidebar offers.
+ * The "jump back in" grid is built from the same list as the sidebar, so it can
+ * never offer a page the viewer would be refused, and it carries the client's
+ * own labels (e.g. Wella's "My Tasks" for Work).
  */
 export function HomeClient({ access }: { access: Access }) {
   const firstName = (access.fullName ?? "").split(" ")[0] || "there";
-  const config = clientConfigFor(access);
 
-  // Every enabled product that has a page, minus Home itself. Labels are the
-  // client's own (e.g. Wella's "My Tasks" for Work).
-  const tiles = config.features.flatMap((key) => {
-    if (key === "home") return [];
-    const href = FEATURES[key].routes[0];
-    if (!href) return [];
-    return [{ key, href, label: labelForFeature(config, key), icon: FEATURE_ICONS[key] }];
+  // The products this viewer can actually open, minus Home and anything not yet
+  // live. navFor already applies both the permission and the feature check, so
+  // the grid stays in lockstep with the sidebar.
+  const tiles = navFor({ signedIn: true, access }).flatMap((item) => {
+    if (item.href === "/" || item.soon) return [];
+    const feature = featureForRoute(item.href);
+    if (!feature) return [];
+    return [{ href: item.href, label: item.label, icon: FEATURE_ICONS[feature] }];
   });
 
   return (
@@ -68,7 +69,7 @@ export function HomeClient({ access }: { access: Access }) {
           <SectionHeader title="Your workspace" subtitle="Jump back into what Campfire runs for you." />
           <FeatureTileGrid>
             {tiles.map((tile) => (
-              <FeatureTile key={tile.key} href={tile.href} label={tile.label} icon={tile.icon} />
+              <FeatureTile key={tile.href} href={tile.href} label={tile.label} icon={tile.icon} />
             ))}
           </FeatureTileGrid>
         </Stack>
