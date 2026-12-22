@@ -37,6 +37,7 @@ columns are fixed; do not set your own grid gaps.
 | `StatCard` | A headline figure: **label → figure → footer pinned to the bottom**. A row of them lines up on one plane. Pass `variant="date"` for short text values; `foot` for the meter/chip/link. Do not build a figure card by hand. |
 | `StatTiles` + `StatTile` | A compact row of small labelled stats with a tone. |
 | `LinkCard` | An "open this" tile: `title` (+ `badge`), a line of copy, and a `cta` pinned to the bottom so a row of them aligns. For accounts, developer docs, etc. |
+| `FeatureTile` + `FeatureTileGrid` | An icon-led "jump back in" tile: an accent-tinted `icon`, a `label`, linking to `href`. Use a `FeatureTileGrid` for the set. Keeps a landing grid visual and light; icons come from `feature-icons.ts`. |
 | `Figure` | A large standalone figure block. |
 
 ## Data

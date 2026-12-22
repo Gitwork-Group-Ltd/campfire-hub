@@ -1705,6 +1705,63 @@ a {
   padding-top: var(--cf-space-2);
 }
 
+/* Feature tiles: an icon-led "jump back in" grid. Retints to the client accent
+ * through the surface tokens, so it reads on-brand on every hub. */
+.hub-feature-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--cf-space-3);
+}
+.hub-feature-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-white);
+  text-decoration: none;
+  color: var(--cf-ink);
+  transition:
+    border-color var(--cf-motion) var(--cf-ease),
+    transform var(--cf-motion) var(--cf-ease),
+    box-shadow var(--cf-motion) var(--cf-ease);
+}
+.hub-feature-tile:hover {
+  border-color: var(--cf-orange);
+  transform: translateY(-2px);
+  box-shadow: var(--cf-shadow-float);
+}
+.hub-feature-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  background: color-mix(in srgb, var(--cf-orange) 14%, var(--cf-white));
+  color: var(--cf-orange-text);
+}
+.hub-feature-tile-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.hub-feature-tile-go {
+  margin-left: auto;
+  color: var(--cf-ink-muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--cf-motion) var(--cf-ease),
+    transform var(--cf-motion) var(--cf-ease);
+}
+.hub-feature-tile:hover .hub-feature-tile-go {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--cf-orange-text);
+}
+
 /* Code */
 .hub-code {
   margin: 0;

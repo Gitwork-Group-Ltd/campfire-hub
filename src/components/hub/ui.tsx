@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, Info, type LucideIcon, XCircle } from "lucide-react";
 import Link from "next/link";
 import type { Tone } from "@/lib/demo/data";
 
@@ -432,6 +432,27 @@ export function LinkCard({
       <span className="hub-link hub-linkcard-cta">{cta}</span>
     </Link>
   );
+}
+
+/**
+ * A compact, icon-led tile that links to a product. Used for a "jump back in"
+ * grid: the icon and label carry it, so the page stays visual and light. Wrap a
+ * set in `FeatureTileGrid`.
+ */
+export function FeatureTile({ href, label, icon: Icon }: { href: string; label: string; icon: LucideIcon }) {
+  return (
+    <Link href={href} className="hub-feature-tile">
+      <span className="hub-feature-tile-icon" aria-hidden="true">
+        <Icon size={22} strokeWidth={1.75} />
+      </span>
+      <span className="hub-feature-tile-name">{label}</span>
+      <ArrowRight className="hub-feature-tile-go" size={16} strokeWidth={2} aria-hidden="true" />
+    </Link>
+  );
+}
+
+export function FeatureTileGrid({ children }: { children: React.ReactNode }) {
+  return <div className="hub-feature-tiles">{children}</div>;
 }
 
 /** Shown when a list or table has nothing in it yet. */

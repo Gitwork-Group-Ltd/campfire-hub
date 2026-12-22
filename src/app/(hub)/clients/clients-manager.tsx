@@ -1,51 +1,13 @@
 "use client";
 
-import {
-  BadgeCheck,
-  BarChart3,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardList,
-  Contact,
-  Home,
-  LayoutGrid,
-  Megaphone,
-  Palette,
-  Pencil,
-  Plus,
-  Receipt,
-  Settings,
-  Share2,
-  Target,
-  Users,
-  UsersRound,
-  UserCog,
-  X,
-  type LucideIcon,
-} from "lucide-react";
-
-const FEATURE_ICONS: Record<string, LucideIcon> = {
-  home: Home,
-  work: ClipboardList,
-  "organic-social": Share2,
-  campaigns: Megaphone,
-  creators: Users,
-  scope: Target,
-  reports: BarChart3,
-  team: UsersRound,
-  people: Contact,
-  approvers: BadgeCheck,
-  invoices: Receipt,
-  tools: LayoutGrid,
-  settings: Settings,
-};
+import { Check, ChevronLeft, ChevronRight, LayoutGrid, Palette, Pencil, Plus, UserCog, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type CSSProperties, useState, useTransition } from "react";
 import { Alert, Button, Field, Input, PageHeader, Select } from "@/components/hub/ui";
 import { Modal } from "@/components/hub/ui-client";
 import { accentTheme, contrastRatio } from "@/lib/clients/accent";
 import type { AdminClient, AdminStaff } from "@/lib/clients/admin";
+import { FEATURE_ICONS } from "@/lib/clients/feature-icons";
 import { FEATURES, type FeatureKey } from "@/lib/clients/features";
 import { CLIENT_NAME_MAX, NAV_LABEL_MAX, type NewClientErrors, validateNewClient } from "@/lib/clients/validation";
 import { createClientAction, updateClientAction } from "./actions";

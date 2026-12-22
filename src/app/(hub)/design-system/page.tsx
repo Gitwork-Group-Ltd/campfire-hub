@@ -35,6 +35,8 @@ import {
   CodeBlock,
   DataTable,
   EmptyState,
+  FeatureTile,
+  FeatureTileGrid,
   Field,
   InlineCode,
   Input,
@@ -248,6 +250,12 @@ async function Section() {
               The optional badge sits top-right of the title.
             </LinkCard>
           </div>
+          <SectionHeader title="Feature tiles" subtitle="An icon-led jump-back-in grid. Retints to the client accent." />
+          <FeatureTileGrid>
+            <FeatureTile href="/design-system" label="Campaigns" icon={Megaphone} />
+            <FeatureTile href="/design-system" label="Reports" icon={BarChart3} />
+            <FeatureTile href="/design-system" label="Approvers" icon={BadgeCheck} />
+          </FeatureTileGrid>
         </Stack>
       </Block>
 
