@@ -29,6 +29,16 @@ npx vitest run
 step "Build"
 npm run build
 
+step "Database bundle in sync"
+# The importable bundle in db/ is generated from supabase/. Regenerate and fail
+# if it drifts, so schema.sql can never fall behind the migrations.
+bash scripts/build-db-bundle.sh >/dev/null
+if ! git diff --quiet -- db/schema.sql db/seed.sql; then
+  echo "db/ is out of date. Run scripts/build-db-bundle.sh and commit the result." >&2
+  git --no-pager diff --stat -- db/schema.sql db/seed.sql >&2
+  exit 1
+fi
+
 step "Database tests"
 DB_URL="${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
 if DB="$DB_URL" node -e "const {Client}=require('pg');const c=new Client({connectionString:process.env.DB});c.connect().then(()=>c.end()).then(()=>process.exit(0)).catch(()=>process.exit(1))"; then
