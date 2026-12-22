@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { EmptyState, StatusBadge } from "./ui";
-import { BrandFilter, type ChipOption } from "./ui-client";
+import { BrandFilter } from "./ui-client";
 import { brandName, type Post } from "@/lib/demo/data";
+import { facetPosts, monthCells } from "@/lib/demo/calendar";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -33,62 +34,13 @@ export function SocialCalendar({
   const [channel, setChannel] = useState("all");
 
   // Faceted filters: each chip's count reflects the other filter's selection, so
-  // the numbers always match what picking it would show.
-  const byBrand = useMemo(
-    () => (brand === "all" ? posts : posts.filter((p) => p.brand === brand)),
-    [brand, posts],
+  // the numbers always match what picking it would show. Logic and tests live in
+  // @/lib/demo/calendar.
+  const { shown, brands, channels } = useMemo(
+    () => facetPosts(posts, brand, channel),
+    [posts, brand, channel],
   );
-  const byChannel = useMemo(
-    () => (channel === "all" ? posts : posts.filter((p) => p.platform === channel)),
-    [channel, posts],
-  );
-
-  // One chip per brand with a post this month, plus "All".
-  const brands: ChipOption[] = useMemo(() => {
-    const ids = [...new Set(posts.map((p) => p.brand))];
-    return [
-      { value: "all", label: "All brands", count: byChannel.length },
-      ...ids.map((id) => ({
-        value: id,
-        label: brandName(id),
-        count: byChannel.filter((p) => p.brand === id).length,
-      })),
-    ];
-  }, [posts, byChannel]);
-
-  // One chip per channel actually used this month, plus "All".
-  const channels: ChipOption[] = useMemo(() => {
-    const names = [...new Set(posts.map((p) => p.platform))];
-    return [
-      { value: "all", label: "All channels", count: byBrand.length },
-      ...names.map((name) => ({
-        value: name,
-        label: name,
-        count: byBrand.filter((p) => p.platform === name).length,
-      })),
-    ];
-  }, [posts, byBrand]);
-
-  const shown = useMemo(
-    () =>
-      posts.filter(
-        (p) => (brand === "all" || p.brand === brand) && (channel === "all" || p.platform === channel),
-      ),
-    [brand, channel, posts],
-  );
-
-  // Build the month grid. getDay() is 0=Sun..6=Sat; shift to a Mon-first week.
-  const cells = useMemo(() => {
-    const first = new Date(year, month, 1);
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const leadBlanks = (first.getDay() + 6) % 7;
-    const out: (number | null)[] = [
-      ...Array(leadBlanks).fill(null),
-      ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
-    ];
-    while (out.length % 7 !== 0) out.push(null);
-    return out;
-  }, [year, month]);
+  const cells = useMemo(() => monthCells(year, month), [year, month]);
 
   const postsOn = (day: number) => shown.filter((p) => p.day === day);
 
