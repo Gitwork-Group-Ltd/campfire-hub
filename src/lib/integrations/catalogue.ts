@@ -10,6 +10,7 @@
 
 export type IntegrationKey =
   | "creatorlab"
+  | "knowledge-engine"
   | "scoro"
   | "slack"
   | "gdrive"
@@ -18,7 +19,14 @@ export type IntegrationKey =
   | "youtube"
   | "stripe";
 
-export type IntegrationCategory = "Performance" | "Delivery" | "Social" | "Files" | "Comms" | "Finance";
+export type IntegrationCategory =
+  | "Performance"
+  | "Knowledge"
+  | "Delivery"
+  | "Social"
+  | "Files"
+  | "Comms"
+  | "Finance";
 
 export type Integration = {
   key: IntegrationKey;
@@ -33,6 +41,12 @@ export const INTEGRATIONS: Record<IntegrationKey, Integration> = {
     name: "CreatorLab",
     description: "Campfire's performance data for reports and dashboards.",
     category: "Performance",
+  },
+  "knowledge-engine": {
+    key: "knowledge-engine",
+    name: "Knowledge Engine",
+    description: "Campfire's second-brain data engine (self-hosted, with a local model) for search and retrieval.",
+    category: "Knowledge",
   },
   scoro: {
     key: "scoro",
@@ -83,6 +97,7 @@ export const INTEGRATION_KEYS = Object.keys(INTEGRATIONS) as IntegrationKey[];
 
 export const INTEGRATION_CATEGORIES: IntegrationCategory[] = [
   "Performance",
+  "Knowledge",
   "Delivery",
   "Social",
   "Files",
