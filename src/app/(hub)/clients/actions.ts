@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/auth/guard";
 import { FEATURE_KEYS, isFeatureKey } from "@/lib/clients/features";
-import { validateNewClient } from "@/lib/clients/validation";
+import { sanitiseNavLabels, validateNewClient } from "@/lib/clients/validation";
 import { createClient } from "@/lib/supabase/server";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
@@ -12,6 +12,8 @@ type NewClientInput = {
   name: string;
   workspaceLabel?: string;
   features: string[];
+  /** Per-feature label overrides: { "<featureKey>": "<label>" }. Words only. */
+  navLabels?: Record<string, string>;
   managerId?: string | null;
   accent?: string;
 };
@@ -34,6 +36,7 @@ export async function createClientAction(input: NewClientInput): Promise<ActionR
   const name = input.name.trim();
   const workspaceLabel = input.workspaceLabel?.trim() || name;
   const accent = input.accent?.trim();
+  const navLabels = sanitiseNavLabels(input.navLabels, features);
 
   const supabase = await createClient();
 
@@ -50,7 +53,7 @@ export async function createClientAction(input: NewClientInput): Promise<ActionR
     workspace_label: workspaceLabel,
     kind: "client",
     features,
-    nav_labels: {},
+    nav_labels: navLabels,
     accent: accent || null,
   });
   if (configError) return { ok: false, error: "The client was created but its settings did not save. Open it and try again." };
@@ -68,6 +71,8 @@ type UpdateClientInput = {
   name: string;
   workspaceLabel?: string;
   features: string[];
+  /** Per-feature label overrides: { "<featureKey>": "<label>" }. Words only. */
+  navLabels?: Record<string, string>;
   /** A staff id to assign, "" to clear the current lead, or undefined to leave it. */
   managerId?: string | null;
   accent?: string;
@@ -92,6 +97,7 @@ export async function updateClientAction(accountId: string, input: UpdateClientI
   const accent = input.accent?.trim();
   // Keep the stored order stable and known.
   const ordered = FEATURE_KEYS.filter((f) => features.includes(f));
+  const navLabels = sanitiseNavLabels(input.navLabels, ordered);
 
   const supabase = await createClient();
 
@@ -101,6 +107,7 @@ export async function updateClientAction(accountId: string, input: UpdateClientI
       display_name: name,
       workspace_label: workspaceLabel,
       features: ordered,
+      nav_labels: navLabels,
       accent: accent || null,
       updated_at: new Date().toISOString(),
     })

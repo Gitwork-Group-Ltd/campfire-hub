@@ -51,3 +51,31 @@ export function validateNewClient(v: NewClientValues): NewClientErrors {
 
   return errors;
 }
+
+/**
+ * Clean per-client feature label overrides before storing. Keeps only labels for
+ * enabled, recognised features; trims, collapses whitespace, strips control
+ * characters and caps length. An empty label means "use the default", so it is
+ * dropped. Returns a plain record safe to persist as nav_labels. Shared by the
+ * form and the server action, because a POST can arrive without the form.
+ */
+export function sanitiseNavLabels(
+  raw: Record<string, string> | undefined | null,
+  enabled: Iterable<string>,
+): Record<string, string> {
+  const allowed = new Set(enabled);
+  const out: Record<string, string> = {};
+  if (!raw) return out;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!allowed.has(key) || typeof value !== "string") continue;
+    const clean = value
+      // Remove non-whitespace control characters outright; tabs and newlines
+      // stay as whitespace and collapse to a single separating space next.
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, NAV_LABEL_MAX);
+    if (clean) out[key] = clean;
+  }
+  return out;
+}

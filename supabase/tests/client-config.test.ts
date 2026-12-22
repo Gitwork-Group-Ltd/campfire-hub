@@ -72,3 +72,29 @@ describe("only accounts.manage can change a client config", () => {
     expect(res.rowCount).toBe(1);
   });
 });
+
+describe("per-client feature labels", () => {
+  it("an admin's relabel reaches the client through my_access", async () => {
+    const relabel = await asUser(
+      USERS.demoAdmin,
+      "update public.client_configs set nav_labels = $2 where account_id = $1",
+      [ACCOUNTS.wella, JSON.stringify({ campaigns: "Activations" })],
+    );
+    expect(relabel.rowCount).toBe(1);
+
+    const { rows } = await asUser(
+      USERS.demoWella,
+      "select public.my_access() -> 'client_config' -> 'nav_labels' ->> 'campaigns' as label",
+    );
+    expect(rows[0].label).toBe("Activations");
+  });
+
+  it("a client cannot relabel their own config", async () => {
+    const res = await asUser(
+      USERS.demoWella,
+      "update public.client_configs set nav_labels = $2 where account_id = $1",
+      [ACCOUNTS.wella, JSON.stringify({ campaigns: "Hacked" })],
+    );
+    expect(res.rowCount).toBe(0);
+  });
+});

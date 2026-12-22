@@ -47,13 +47,19 @@ import { Modal } from "@/components/hub/ui-client";
 import { accentTheme, contrastRatio } from "@/lib/clients/accent";
 import type { AdminClient, AdminStaff } from "@/lib/clients/admin";
 import { FEATURES, type FeatureKey } from "@/lib/clients/features";
-import { CLIENT_NAME_MAX, type NewClientErrors, validateNewClient } from "@/lib/clients/validation";
+import { CLIENT_NAME_MAX, NAV_LABEL_MAX, type NewClientErrors, validateNewClient } from "@/lib/clients/validation";
 import { createClientAction, updateClientAction } from "./actions";
 
 type CatalogueItem = { key: FeatureKey; label: string };
 type Notice = { tone: "success" | "error"; text: string } | null;
 type WizardTarget = { mode: "create" } | { mode: "edit"; client: AdminClient };
-type ClientInput = { name: string; features: string[]; managerId?: string | null; accent?: string };
+type ClientInput = {
+  name: string;
+  features: string[];
+  navLabels?: Record<string, string>;
+  managerId?: string | null;
+  accent?: string;
+};
 
 const CAMPFIRE_AMBER = "#FFA11A";
 const PAPER = "#F6F3F0";
@@ -81,7 +87,15 @@ function seenLabels(features: FeatureKey[], navLabels: Record<string, string> = 
 // ones that are off, so a product animates in when turned on and out when turned
 // off, both ways, with no mount/unmount gymnastics. The first on product is the
 // active (highlighted) nav item.
-function PreviewNav({ catalogue, enabled }: { catalogue: CatalogueItem[]; enabled: Set<FeatureKey> }) {
+function PreviewNav({
+  catalogue,
+  enabled,
+  labels = {},
+}: {
+  catalogue: CatalogueItem[];
+  enabled: Set<FeatureKey>;
+  labels?: Record<string, string>;
+}) {
   const firstOn = catalogue.find((c) => enabled.has(c.key))?.key;
   return (
     <div className="cw-pv-nav">
@@ -92,7 +106,7 @@ function PreviewNav({ catalogue, enabled }: { catalogue: CatalogueItem[]; enable
             key={c.key}
             className={`${on ? "is-on" : ""}${c.key === firstOn ? " is-active" : ""}`}
           >
-            {c.label}
+            {labels[c.key]?.trim() || c.label}
           </span>
         );
       })}
@@ -270,6 +284,7 @@ function ClientWizard({
   const [features, setFeatures] = useState<Set<FeatureKey>>(
     () => new Set<FeatureKey>(existing ? existing.features : DEFAULT_FEATURES),
   );
+  const [labels, setLabels] = useState<Record<string, string>>(() => ({ ...(existing?.navLabels ?? {}) }));
   const [managerId, setManagerId] = useState(existing?.lead?.userId ?? "");
   const [touched, setTouched] = useState<Set<string>>(() => new Set());
   const [submitted, setSubmitted] = useState(false);
@@ -282,10 +297,25 @@ function ClientWizard({
     markTouched("features");
     setFeatures((prev) => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (next.has(key)) {
+        next.delete(key);
+        // A label override is meaningless once the feature is off: drop it so it
+        // is not carried back when the feature is turned on again.
+        setLabels((prevLabels) => {
+          if (!(key in prevLabels)) return prevLabels;
+          const rest = { ...prevLabels };
+          delete rest[key];
+          return rest;
+        });
+      } else {
+        next.add(key);
+      }
       return next;
     });
+  }
+
+  function renameFeature(key: FeatureKey, value: string) {
+    setLabels((prev) => ({ ...prev, [key]: value.slice(0, NAV_LABEL_MAX) }));
   }
 
   // Which field gates leaving each step. Reveal its error instead of advancing.
@@ -318,13 +348,14 @@ function ClientWizard({
     onSave({
       name: name.trim(),
       features: [...features],
+      navLabels: labels,
       managerId: managerId || (existing ? "" : undefined),
       accent: accent.trim().toUpperCase() || undefined,
     });
   }
 
   const ordered = (catalogue.map((c) => c.key) as FeatureKey[]).filter((k) => features.has(k));
-  const seen = seenLabels(ordered);
+  const seen = seenLabels(ordered, labels);
   const managerName = staff.find((s) => s.userId === managerId)?.name;
 
   // Theme preview: real derivation, so the accessibility floor and on-accent
@@ -349,7 +380,7 @@ function ClientWizard({
           <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
           <span className="cw-pv-brandname">{name || "Brand"}</span>
         </div>
-        <PreviewNav catalogue={catalogue} enabled={features} />
+        <PreviewNav catalogue={catalogue} enabled={features} labels={labels} />
       </div>
       <div className="cw-pv-main">
         <div className="cw-pv-row">
@@ -512,7 +543,7 @@ function ClientWizard({
                       <span className="cw-feat-icon" aria-hidden="true">
                         <Icon size={20} strokeWidth={1.75} />
                       </span>
-                      <span className="cw-feat-name">{feature.label}</span>
+                      <span className="cw-feat-name">{labels[feature.key]?.trim() || feature.label}</span>
                       <span className="cw-feat-mark" aria-hidden="true">
                         <Check size={13} strokeWidth={3} />
                       </span>
@@ -520,6 +551,30 @@ function ClientWizard({
                   );
                 })}
               </div>
+              {ordered.length > 0 ? (
+                <details className="cw-rename">
+                  <summary className="cw-rename-summary">
+                    <Pencil size={13} /> Rename for this client
+                    <span className="cw-rename-hint">optional</span>
+                  </summary>
+                  <div className="cw-rename-list">
+                    {ordered.map((key) => (
+                      <label key={key} className="cw-rename-row">
+                        <span className="cw-rename-default">{FEATURES[key].label}</span>
+                        <input
+                          type="text"
+                          className="hub-input cw-rename-input"
+                          value={labels[key] ?? ""}
+                          placeholder={FEATURES[key].label}
+                          maxLength={NAV_LABEL_MAX}
+                          onChange={(e) => renameFeature(key, e.target.value)}
+                          aria-label={`Rename ${FEATURES[key].label} for this client`}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </details>
+              ) : null}
             </div>
             <div className="cw-screen-aside">{hubPreview}</div>
           </section>

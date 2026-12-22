@@ -3885,25 +3885,81 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 /* Features step shares the split layout: tiles on the left, live preview on
- * the right. The tile grid scrolls within the column; the heading stays put. */
+ * the right. The whole left column scrolls so the optional rename panel flows
+ * under the tiles. */
 .cw-split-feats .cw-screen-lead {
   justify-content: flex-start;
   gap: var(--cf-space-5);
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .cw-split-feats .cw-feats {
   align-self: stretch;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--cf-space-3);
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   padding-right: var(--cf-space-1);
 }
 
 .cw-split-feats .cw-feat {
   min-height: 104px;
+}
+
+/* Optional per-client relabelling, tucked behind a disclosure so onboarding
+ * stays clean but staff can rename a feature (e.g. L'Oréal's "Beacon"). */
+.cw-rename {
+  border-top: 1px solid var(--cf-border);
+  padding-top: var(--cf-space-4);
+}
+
+.cw-rename-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cf-ink-secondary);
+  user-select: none;
+}
+
+.cw-rename-summary::-webkit-details-marker {
+  display: none;
+}
+
+.cw-rename-summary:hover {
+  color: var(--cf-ink);
+}
+
+.cw-rename-hint {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cf-ink-muted);
+}
+
+.cw-rename-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  margin-top: var(--cf-space-4);
+}
+
+.cw-rename-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  align-items: center;
+  gap: var(--cf-space-4);
+}
+
+.cw-rename-default {
+  font-size: 13px;
+  color: var(--cf-ink-muted);
+}
+
+.cw-rename-input {
+  min-height: 40px;
 }
 
 .cw-sees {
