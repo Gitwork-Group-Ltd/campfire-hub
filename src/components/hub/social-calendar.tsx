@@ -1,11 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { StatusBadge } from "./ui";
+import { EmptyState, StatusBadge } from "./ui";
 import { BrandFilter, type ChipOption } from "./ui-client";
 import { brandName, type Post } from "@/lib/demo/data";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -95,6 +96,11 @@ export function SocialCalendar({
     .filter(Boolean)
     .join(" · ");
 
+  // Phones get a chronological agenda instead of a seven-column grid, which does
+  // not scan on a small screen. Same filtered posts, in date order.
+  const agenda = [...shown].sort((a, b) => a.day - b.day || a.time.localeCompare(b.time));
+  const countLabel = `${shown.length} ${shown.length === 1 ? "post" : "posts"}${scope ? ` · ${scope}` : ""}`;
+
   return (
     <>
       <BrandFilter options={brands} active={brand} onChange={setBrand} label="Filter the calendar by brand" />
@@ -105,10 +111,7 @@ export function SocialCalendar({
           <h2 className="hub-cal-month">
             {MONTH_NAMES[month]} {year}
           </h2>
-          <span className="hub-cell-sub">
-            {shown.length} {shown.length === 1 ? "post" : "posts"}
-            {scope ? ` · ${scope}` : ""}
-          </span>
+          <span className="hub-cell-sub">{countLabel}</span>
         </div>
 
         <div className="hub-cal-grid">
@@ -160,6 +163,36 @@ export function SocialCalendar({
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="hub-cal-agenda">
+        <div className="hub-cal-agenda-head">
+          <span className="hub-cal-agenda-title">
+            {MONTH_NAMES[month]} {year}
+          </span>
+          <span className="hub-cell-sub">{countLabel}</span>
+        </div>
+        {agenda.length === 0 ? (
+          <EmptyState title="No posts" note="Nothing matches this filter yet." />
+        ) : (
+          agenda.map((p, i) => (
+            <div key={i} className="hub-agenda-item">
+              <div className="hub-agenda-when">
+                <span className="hub-agenda-day">
+                  {SHORT_DAYS[new Date(year, month, p.day).getDay()]} {p.day}
+                </span>
+                <span className="hub-agenda-time">{p.time}</span>
+              </div>
+              <div className="hub-agenda-main">
+                <span className="hub-agenda-cap">{p.caption}</span>
+                <span className="hub-cal-post-meta">
+                  {brandName(p.brand)} · {p.platform}
+                </span>
+              </div>
+              <StatusBadge label={p.status.label} tone={p.status.tone} />
+            </div>
+          ))
+        )}
       </div>
     </>
   );

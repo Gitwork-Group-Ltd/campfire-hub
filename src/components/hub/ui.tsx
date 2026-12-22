@@ -179,26 +179,48 @@ export function DataTable({
   rows: React.ReactNode[][];
 }) {
   return (
-    <div className="hub-table-wrap">
-      <table className="hub-table">
-        <thead>
-          <tr>
-            {columns.map((c) => (
-              <th key={c}>{c}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) => (
-                <td key={j}>{cell}</td>
+    <>
+      <div className="hub-table-wrap">
+        <table className="hub-table">
+          <thead>
+            <tr>
+              {columns.map((c) => (
+                <th key={c}>{c}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) => (
+                  <td key={j}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* The same rows as cards, for phones: a wide table can't scan sideways on a
+          small screen, so each row stacks with its first cell as the heading and the
+          rest as labelled fields. CSS swaps between this and the table. */}
+      <div className="hub-table-cards">
+        {rows.map((row, i) => (
+          <div key={i} className="hub-tcard">
+            <div className="hub-tcard-title">{row[0]}</div>
+            {row.slice(1).map((cell, j) => {
+              const label = columns[j + 1];
+              return (
+                <div key={j} className={`hub-tcard-line${label ? "" : " is-bare"}`}>
+                  {label ? <span className="hub-tcard-label">{label}</span> : null}
+                  <span className="hub-tcard-value">{cell}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 

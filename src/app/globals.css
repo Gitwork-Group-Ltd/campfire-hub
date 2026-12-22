@@ -1420,6 +1420,61 @@ a {
   background: var(--cf-hover-overlay);
 }
 
+/* Phone layout for any DataTable: each row becomes a card so nothing is lost off
+   the side of the screen. Hidden until the table gets too wide to scan. */
+.hub-table-cards {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hub-table-wrap {
+    display: none;
+  }
+  .hub-table-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-3);
+  }
+  .hub-tcard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-2);
+    padding: var(--cf-space-4);
+    border: 1px solid var(--cf-border-on-dark);
+    border-radius: var(--cf-radius-md);
+    background: var(--cf-surface-dark);
+  }
+  .hub-tcard-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cf-on-dark);
+  }
+  .hub-tcard-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--cf-space-4);
+  }
+  .hub-tcard-line.is-bare {
+    justify-content: flex-start;
+  }
+  .hub-tcard-label {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cf-on-dark-muted);
+  }
+  .hub-tcard-value {
+    min-width: 0;
+    font-size: 14px;
+    color: var(--cf-on-dark-secondary);
+    text-align: right;
+  }
+}
+
 .hub-cell-strong {
   margin: 0;
   font-weight: 600;
@@ -3017,13 +3072,86 @@ button.hub-fchip:hover:not(.is-active) {
   align-items: center;
 }
 
-/* On narrow screens the month grid scrolls sideways rather than crushing. */
+/* On tablet widths the month grid scrolls sideways rather than crushing. */
 @media (max-width: 860px) {
   .hub-cal {
     overflow-x: auto;
   }
   .hub-cal-grid {
     min-width: 720px;
+  }
+}
+
+/* The agenda is the phone view of the calendar: a scannable list, no sideways
+   scroll. Hidden until the grid would be too wide for the screen. */
+.hub-cal-agenda {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hub-cal {
+    display: none;
+  }
+  .hub-cal-agenda {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--cf-border-on-dark);
+    border-radius: var(--cf-radius-lg);
+    background: var(--cf-surface-dark);
+    overflow: hidden;
+  }
+  .hub-cal-agenda-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--cf-space-4) var(--cf-space-5);
+    border-bottom: 1px solid var(--cf-border-on-dark);
+    background: var(--cf-surface-dark-2);
+  }
+  .hub-cal-agenda-title {
+    font-family: var(--cf-font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cf-on-dark);
+  }
+  .hub-agenda-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cf-space-3);
+    padding: var(--cf-space-3) var(--cf-space-4);
+    border-bottom: 1px solid var(--cf-border-on-dark);
+  }
+  .hub-agenda-item:last-child {
+    border-bottom: none;
+  }
+  .hub-agenda-when {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    min-width: 52px;
+  }
+  .hub-agenda-day {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cf-on-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  .hub-agenda-time {
+    font-size: 12px;
+    color: var(--cf-on-dark-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hub-agenda-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hub-agenda-cap {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--cf-on-dark);
   }
 }
 
