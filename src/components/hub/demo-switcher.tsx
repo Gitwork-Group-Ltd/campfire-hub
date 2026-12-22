@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsUpDown, Check } from "lucide-react";
+import { ChevronsUpDown, Check, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { enterDemo } from "@/app/sign-in/actions";
@@ -33,6 +33,10 @@ export function DemoSwitcher({
   const rootRef = useRef<HTMLDivElement>(null);
 
   const active = personas.find((p) => p.key === activeKey) ?? personas[0];
+  // While a switch is in flight the real sign-in + re-render takes a beat, so
+  // show the role being switched TO straight away, with a spinner, rather than
+  // leaving the trigger looking idle.
+  const shown = (pending && switching && personas.find((p) => p.key === switching)) || active;
 
   // Close on outside click or Escape, the way a menu is expected to behave.
   useEffect(() => {
@@ -83,10 +87,16 @@ export function DemoSwitcher({
         onClick={() => setOpen((v) => !v)}
       >
         <span className="demo-switcher-trigger-text">
-          <span className="demo-switcher-trigger-label">{active?.label}</span>
-          <span className="demo-switcher-trigger-sub">{active?.sublabel}</span>
+          <span className="demo-switcher-trigger-label">{shown?.label}</span>
+          <span className="demo-switcher-trigger-sub">
+            {pending ? "Switching…" : shown?.sublabel}
+          </span>
         </span>
-        <ChevronsUpDown size={15} strokeWidth={1.8} aria-hidden="true" />
+        {pending ? (
+          <Loader2 className="cf-spin" size={15} strokeWidth={1.8} aria-hidden="true" />
+        ) : (
+          <ChevronsUpDown size={15} strokeWidth={1.8} aria-hidden="true" />
+        )}
       </button>
 
       {open ? (

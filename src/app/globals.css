@@ -2923,6 +2923,10 @@ textarea.hub-input {
 .cf-animate-pop { animation: cf-pop-in var(--cf-motion) var(--cf-ease-out) both; }
 .cf-animate-rise { animation: cf-rise-in var(--cf-motion) var(--cf-ease-out) both; }
 
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+/* Inline loading spinner (e.g. the demo switcher while a role change lands). */
+.cf-spin { animation: cf-spin 0.7s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
