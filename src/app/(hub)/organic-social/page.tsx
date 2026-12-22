@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { PageSkeleton, BrandBar, Button, HeroHeader, StatusBadge } from "@/components/hub/ui";
+import { PageSkeleton, Button, HeroHeader, StatusBadge } from "@/components/hub/ui";
 import { SocialCalendar } from "@/components/hub/social-calendar";
 import { requirePage } from "@/lib/auth/guard";
-import { BRANDS, CALENDAR_MONTH, CALENDAR_YEAR, POSTS } from "@/lib/demo/data";
+import { CALENDAR_MONTH, CALENDAR_YEAR, POSTS } from "@/lib/demo/data";
 
 export default function Page() {
   return (
@@ -25,11 +25,9 @@ async function Section() {
 
       <p className="hub-note">
         The content calendar across every brand: what&apos;s scheduled, what&apos;s
-        drafted, and what&apos;s waiting on a client. Filter it by channel to see one
-        feed at a time.
+        drafted, and what&apos;s waiting on a client. Filter it by brand or channel to
+        see one feed at a time.
       </p>
-
-      <BrandBar brands={BRANDS.map((b) => b.name)} />
 
       <SocialCalendar posts={POSTS} year={CALENDAR_YEAR} month={CALENDAR_MONTH} today={17} />
 

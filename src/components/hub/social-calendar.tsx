@@ -28,24 +28,52 @@ export function SocialCalendar({
   month: number;
   today: number;
 }) {
+  const [brand, setBrand] = useState("all");
   const [channel, setChannel] = useState("all");
+
+  // Faceted filters: each chip's count reflects the other filter's selection, so
+  // the numbers always match what picking it would show.
+  const byBrand = useMemo(
+    () => (brand === "all" ? posts : posts.filter((p) => p.brand === brand)),
+    [brand, posts],
+  );
+  const byChannel = useMemo(
+    () => (channel === "all" ? posts : posts.filter((p) => p.platform === channel)),
+    [channel, posts],
+  );
+
+  // One chip per brand with a post this month, plus "All".
+  const brands: ChipOption[] = useMemo(() => {
+    const ids = [...new Set(posts.map((p) => p.brand))];
+    return [
+      { value: "all", label: "All brands", count: byChannel.length },
+      ...ids.map((id) => ({
+        value: id,
+        label: brandName(id),
+        count: byChannel.filter((p) => p.brand === id).length,
+      })),
+    ];
+  }, [posts, byChannel]);
 
   // One chip per channel actually used this month, plus "All".
   const channels: ChipOption[] = useMemo(() => {
     const names = [...new Set(posts.map((p) => p.platform))];
     return [
-      { value: "all", label: "All channels", count: posts.length },
+      { value: "all", label: "All channels", count: byBrand.length },
       ...names.map((name) => ({
         value: name,
         label: name,
-        count: posts.filter((p) => p.platform === name).length,
+        count: byBrand.filter((p) => p.platform === name).length,
       })),
     ];
-  }, [posts]);
+  }, [posts, byBrand]);
 
   const shown = useMemo(
-    () => (channel === "all" ? posts : posts.filter((p) => p.platform === channel)),
-    [channel, posts],
+    () =>
+      posts.filter(
+        (p) => (brand === "all" || p.brand === brand) && (channel === "all" || p.platform === channel),
+      ),
+    [brand, channel, posts],
   );
 
   // Build the month grid. getDay() is 0=Sun..6=Sat; shift to a Mon-first week.
@@ -63,8 +91,13 @@ export function SocialCalendar({
 
   const postsOn = (day: number) => shown.filter((p) => p.day === day);
 
+  const scope = [brand === "all" ? null : brandName(brand), channel === "all" ? null : channel]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <>
+      <BrandFilter options={brands} active={brand} onChange={setBrand} label="Filter the calendar by brand" />
       <BrandFilter options={channels} active={channel} onChange={setChannel} label="Filter the calendar by channel" />
 
       <div className="hub-cal">
@@ -74,7 +107,7 @@ export function SocialCalendar({
           </h2>
           <span className="hub-cell-sub">
             {shown.length} {shown.length === 1 ? "post" : "posts"}
-            {channel === "all" ? "" : ` · ${channel}`}
+            {scope ? ` · ${scope}` : ""}
           </span>
         </div>
 
