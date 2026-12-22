@@ -530,6 +530,10 @@ a {
   --cf-on-dark-secondary: var(--cf-ink-secondary);
   --cf-on-dark-muted: var(--cf-ink-muted);
   --cf-border-on-dark: color-mix(in srgb, var(--cf-ink) 12%, transparent);
+  /* Text sitting ON an accent fill (active nav, solid buttons, active chips).
+   * Ink by default, because Campfire's amber is light. A client with a dark
+   * accent (ClientTheme) overrides this to white so its fills stay legible. */
+  --cf-on-accent: var(--cf-ink);
   --cf-hover-overlay: color-mix(in srgb, var(--cf-ink) 5%, transparent);
   --cf-card-shadow: 0 1px 2px rgb(27 13 2 / 0.05), 0 12px 28px -18px rgb(27 13 2 / 0.22);
 
@@ -704,7 +708,7 @@ a {
 
 .hub-nav a[aria-current="page"] {
   background: var(--cf-orange);
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-nav-icon {
@@ -1213,7 +1217,7 @@ a {
 .hub-pill.is-active {
   background: var(--cf-orange);
   border-color: transparent;
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-dot {
@@ -1272,7 +1276,7 @@ a {
 .hub-chip.is-active {
   background: var(--cf-orange);
   border-color: transparent;
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-page-title {
@@ -1632,7 +1636,7 @@ a {
   padding: 0 var(--cf-space-5);
   border-radius: var(--cf-radius-pill);
   background: var(--cf-orange);
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
   font-size: 14px;
   font-weight: 600;
   border: none;
@@ -2513,7 +2517,7 @@ textarea.hub-input {
 .hub-fchip.is-active {
   background: var(--cf-orange);
   border-color: transparent;
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-fchip-count {
@@ -2579,7 +2583,7 @@ textarea.hub-input {
 
 .hub-seg-btn.is-active {
   background: var(--cf-orange);
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 /* Footer. */
@@ -2749,7 +2753,7 @@ textarea.hub-input {
   height: 22px;
   border-radius: var(--cf-radius-pill);
   background: var(--cf-orange);
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-cal-posts {

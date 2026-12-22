@@ -139,12 +139,18 @@ note in `HANDOVER.md`.
 - **Live database**: Supabase project `campfire-hub-demo`
   (`jozmrjieivbdtttdjfnv`), region `eu-west-2` (London). Its schema matches the
   repo migrations and the demo data is seeded.
-- **Hosting**: currently Netlify. The CLI deploy token is dead and must be
-  **rotated** before the next manual deploy. A move to **Vercel in London** is
-  planned.
-- **Data-transfer flag**: while on Netlify, functions run in the US (Ohio) and
-  the database is in London, so there's an EU/UK to US transfer in processing.
-  The Vercel-London move removes it. See `docs/compliance.md`.
+- **Hosting**: **Vercel** — <https://campfire-hub.vercel.app> (team "Dan's
+  projects", project `campfire-hub`, Hobby plan). Netlify is retired (out of
+  credits); `netlify.toml` can go. Env vars (`NEXT_PUBLIC_SUPABASE_*`,
+  `DEMO_LOGIN_*`) are set in Vercel for Production and Preview.
+- **Production deploys**: the Vercel Production Branch is not yet set to the
+  working branch, so a push builds a **preview**, not production — the live URL
+  only moves when a build is redeployed to production (dashboard → Promote). Fix
+  once in Vercel → Settings → Git → Production Branch (or merge to `main`), then
+  pushes go live automatically.
+- **Data-transfer flag**: on Hobby, functions run in the US while the database is
+  in London, so there's an EU/UK to US hop. `vercel.json` pins `lhr1`; it takes
+  effect on **Pro**. Upgrading removes the hop. See `docs/compliance.md`.
 - **Default branch**: development is on `claude/kind-ramanujan-4de8qd`, which is
   the repo's default branch. Branch and PR against that, not `main`.
 - Migrations are applied to the live project in order; keep the repo migrations
@@ -157,7 +163,8 @@ note in `HANDOVER.md`.
 - [ ] Get the local stack running and `npm run verify` green.
 - [ ] Sign in with the demo login; switch personas to see RLS in action.
 - [ ] Get Alex's answers to the open questions in `HANDOVER.md`.
-- [ ] Rotate the Netlify token; confirm the hosting/region decision.
+- [ ] Set the Vercel Production Branch (or merge to `main`) so pushes go live;
+      upgrade to Pro for the London region.
 - [ ] Pick up the work in the order above.
 
 Keep the one-registry, one-check shape. Add the test with the code, not after.

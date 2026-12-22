@@ -1,5 +1,6 @@
 import type { Access, AccessClientConfig } from "@/lib/auth/access";
 import type { RouteId } from "@/lib/auth/routes";
+import { accentTheme, type AccentTokens } from "./accent";
 import { FEATURES, featureForRoute, isFeatureKey, type FeatureKey } from "./features";
 
 /**
@@ -23,8 +24,12 @@ import { FEATURES, featureForRoute, isFeatureKey, type FeatureKey } from "./feat
  * in code so the demo and the devs have one readable source to build from.
  */
 
-/** Accent overrides. Keys are the CSS custom properties the hub reads. */
-export type ThemeOverrides = Partial<Record<"--cf-orange" | "--cf-orange-text" | "--cf-orange-300", string>>;
+/**
+ * Accent overrides: the CSS custom properties the hub reads. Built from a single
+ * stored hex by `accentTheme`, so a client picks one colour and the fill, the
+ * text-on-fill, the accent-as-text and the hover tint all follow.
+ */
+export type ThemeOverrides = Partial<AccentTokens>;
 
 export type ClientConfig = {
   /** Stable key, e.g. "wella". Not shown to people. */
@@ -65,8 +70,8 @@ export const CAMPFIRE_INTERNAL: ClientConfig = {
  * performance, not Campfire's internal admin (team, people, tools, settings are
  * left off here and are staff-only by permission anyway). "Work" is renamed
  * "My Tasks" and "Organic social" to "Social", per the CS feedback.
- * Theme is left to inherit Campfire's amber; a real client's accent is a
- * Campfire decision, set here.
+ * Accent is Wella's brand red (#BB0C2F); `accentTheme` derives the readable
+ * text-on-fill and hover tints from it.
  */
 export const WELLA: ClientConfig = {
   id: "wella",
@@ -79,6 +84,7 @@ export const WELLA: ClientConfig = {
     work: "My Tasks",
     "organic-social": "Social",
   },
+  theme: accentTheme("#BB0C2F") ?? undefined,
 };
 
 /** Client configs by account id. Unknown clients fall back to DEFAULT_CLIENT. */
@@ -109,7 +115,7 @@ export function clientConfigFromAccess(stored: AccessClientConfig): ClientConfig
     brandIds: [],
     features,
     navLabels,
-    theme: stored.accent ? { "--cf-orange": stored.accent } : undefined,
+    theme: stored.accent ? (accentTheme(stored.accent) ?? undefined) : undefined,
   };
 }
 

@@ -273,12 +273,29 @@ rows.
 
 ## Deployment
 
-The live demo runs on **Netlify** (`netlify.toml`, `@netlify/plugin-nextjs`) only
-because it was the quickest way to get Campfire a clickable link. The plan's
-target is **Vercel**. Either works; the app is standard Next.js. Environment
-variables needed: `NEXT_PUBLIC_SUPABASE_URL`,
+The live demo runs on **Vercel**: <https://campfire-hub.vercel.app> (team
+"Dan's projects", project `campfire-hub`, **Hobby** plan for now). It builds from
+the `claude/kind-ramanujan-4de8qd` branch against the **London Supabase** project
+(`jozmrjieivbdtttdjfnv`, `eu-west-2`). Netlify is retired (the account ran out of
+build credits); `netlify.toml` can be deleted once nobody relies on it.
+
+Environment variables needed: `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the `DEMO_LOGIN_*` set (only where a
-demo is wanted).
+demo is wanted). They are set in Vercel for Production and Preview.
+
+Two things to know about how production updates:
+
+1. **The Vercel Production Branch is not yet set to the working branch.** So a
+   push to `claude/kind-ramanujan-4de8qd` builds a **preview**, not production,
+   and the live URL does not move on its own. Until this is fixed, production is
+   updated by redeploying the latest build to production (Vercel dashboard →
+   the deployment → Promote / Redeploy to Production). **Fix it once** in
+   Vercel → Settings → Git → Production Branch (set it to the working branch, or
+   merge the work to `main` and deploy that); then pushes go live automatically.
+2. **Region.** `vercel.json` pins `lhr1` (London) to sit next to the database.
+   Region pinning needs a **Pro** plan; on Hobby, functions run in the US
+   regardless, which reintroduces the cross-region hop (see compliance below).
+   Upgrading to Pro activates London.
 
 ## Wella One feedback
 
@@ -310,8 +327,9 @@ From the plan, still unanswered:
 well (RLS isolation, audit log, data minimisation, data export, and 30-day
 erasure of archived data via `purge_archived()`), and the obligations still open
 for GDPR, UK GDPR, CCPA/CPRA and cookies. One thing to flag early: the demo
-currently processes data across regions (database in London, Netlify functions in
-Ohio) until hosting moves to Vercel in London. The binding documents (Terms,
+processes data across regions while on Vercel's **Hobby** plan (database in
+London, functions in the US). `vercel.json` pins London (`lhr1`), which takes
+effect on **Pro**; upgrading removes the hop. The binding documents (Terms,
 Privacy, DPA, Cookie Policy) are seeded as **drafts in `/legal`** for Alex to
 edit and publish, but the substance must be drafted or reviewed by a lawyer;
 **Alex signs each off** before publishing.
@@ -324,4 +342,5 @@ edit and publish, but the substance must be drafted or reviewed by a lawyer;
 - [ ] Keep every new page/route in `routes.ts` with its permission, and call its
       guard. `npm run verify` fails if you don't.
 - [ ] Turn the demo off wherever real client data lands.
-- [ ] Move hosting to Vercel if that's the decision.
+- [ ] Set the Vercel Production Branch (or merge to `main`) so pushes go live;
+      upgrade to Pro to activate the London region.

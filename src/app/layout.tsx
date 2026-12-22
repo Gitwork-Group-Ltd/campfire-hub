@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   title: "Campfire Hub",
   description: "Campfire's client hub: approvals, delivery and performance in one place.",
   robots: { index: false, follow: false },
+  // Served as a plain static file from /public, not an App Router metadata
+  // route (those 404 on Vercel under cacheComponents). SVG works in every
+  // current browser; the mark tints to brand orange.
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
 };
 
 /**

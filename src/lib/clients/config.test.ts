@@ -53,7 +53,12 @@ describe("client config resolution", () => {
     // Unknown features and labels are dropped, not trusted.
     expect(config.features).toEqual(["home", "campaigns"]);
     expect(config.navLabels).toEqual({ campaigns: "Programmes" });
-    expect(config.theme).toEqual({ "--cf-orange": "#123456" });
+    // One stored hex drives the whole accent set. A dark accent gets light
+    // (white) text on its fills, so solid buttons and the active nav stay legible.
+    expect(config.theme?.["--cf-orange"]).toBe("#123456");
+    expect(config.theme?.["--cf-on-accent"]).toBe("#FFFFFF");
+    expect(config.theme).toHaveProperty("--cf-orange-text");
+    expect(config.theme).toHaveProperty("--cf-orange-300");
   });
 
   it("enforces the stored config: a feature not enabled is blocked", () => {

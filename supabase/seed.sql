@@ -77,16 +77,18 @@ insert into public.account_members (account_id, user_id, is_lead) values
 -- performance, invoices; "Work" shown as "My Tasks", "Organic social" as
 -- "Social"). L'Oréal is a leaner set, to show the feature toggles make a real
 -- difference between two clients on the same product.
-insert into public.client_configs (account_id, display_name, workspace_label, kind, features, nav_labels) values
+insert into public.client_configs (account_id, display_name, workspace_label, kind, features, nav_labels, accent) values
   (
     '00000000-0000-4000-b000-0000000000d1', 'Wella One', 'Wella One', 'client',
     array['home', 'work', 'organic-social', 'campaigns', 'scope', 'reports', 'approvers', 'invoices'],
-    '{"work": "My Tasks", "organic-social": "Social"}'::jsonb
+    '{"work": "My Tasks", "organic-social": "Social"}'::jsonb,
+    '#BB0C2F'
   ),
   (
     '00000000-0000-4000-b000-0000000000d2', 'L''Oréal', 'L''Oréal', 'client',
     array['home', 'work', 'organic-social', 'campaigns', 'reports', 'approvers'],
-    '{"organic-social": "Social"}'::jsonb
+    '{"organic-social": "Social"}'::jsonb,
+    null
   );
 
 -- Demo integration connections, so the Integrations admin area shows a realistic
