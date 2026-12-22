@@ -345,13 +345,24 @@ a {
  * light components used elsewhere are untouched. Tokens only.
  * ======================================================================== */
 .signin {
+  /* Light by default, like the rest of the hub. The --cf-*-dark / -on-dark
+     token names mean "raised surface / primary content" here, not literally a
+     dark background; we remap them to light values exactly as .hub does, so the
+     sign-in matches the product instead of opting out of the light theme. */
+  --cf-surface-dark: var(--cf-white);
+  --cf-surface-dark-2: var(--cf-light-200);
+  --cf-on-dark: var(--cf-ink);
+  --cf-on-dark-secondary: var(--cf-ink-secondary);
+  --cf-on-dark-muted: var(--cf-ink-muted);
+  --cf-border-on-dark: color-mix(in srgb, var(--cf-ink) 12%, transparent);
+
   position: relative;
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: var(--cf-space-8) var(--cf-space-4);
-  background: var(--cf-ink);
-  color: var(--cf-on-dark);
+  background: var(--cf-paper);
+  color: var(--cf-ink);
   overflow: hidden;
 }
 
@@ -365,7 +376,7 @@ a {
   transform: translateX(-50%);
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--cf-orange) 24%, transparent) 0%,
+    color-mix(in srgb, var(--cf-orange) 16%, transparent) 0%,
     transparent 62%
   );
   pointer-events: none;
@@ -416,10 +427,11 @@ a {
 }
 
 .signin-card {
-  background: var(--cf-surface-dark-2);
+  background: var(--cf-white);
   border: 1px solid var(--cf-border-on-dark);
   border-radius: var(--cf-radius-lg);
   padding: var(--cf-space-8) var(--cf-space-6);
+  box-shadow: 0 1px 2px rgb(27 13 2 / 0.05), 0 12px 28px -18px rgb(27 13 2 / 0.22);
 }
 
 .signin-title {
