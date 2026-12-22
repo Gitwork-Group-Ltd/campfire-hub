@@ -3452,3 +3452,41 @@ textarea.hub-input {
   gap: var(--cf-space-4);
   align-items: center;
 }
+
+/* --- Workspace admin forms (Settings: keys, invitations, export) ---------- */
+.admin-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+.admin-form-row {
+  display: flex;
+  gap: var(--cf-space-3);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.admin-form-row .hub-field {
+  flex: 1 1 240px;
+  margin: 0;
+}
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--cf-space-3);
+  align-items: end;
+}
+.admin-form-grid .hub-field {
+  margin: 0;
+}
+.admin-key-reveal {
+  display: block;
+  margin-top: var(--cf-space-2);
+  padding: var(--cf-space-2) var(--cf-space-3);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-sm);
+  font-family: var(--cf-font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--cf-on-dark);
+  word-break: break-all;
+}
