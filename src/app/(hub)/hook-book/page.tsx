@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { Images } from "lucide-react";
+import { Clapperboard } from "lucide-react";
 import { Card, PageHeader, PageSkeleton } from "@/components/hub/ui";
 import { requirePage } from "@/lib/auth/guard";
 
-export default function LookBookPage() {
+export default function HookBookPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <Section />
@@ -12,23 +12,23 @@ export default function LookBookPage() {
 }
 
 async function Section() {
-  await requirePage("/look-book");
+  await requirePage("/hook-book");
 
   return (
     <div className="hub-section-gap">
       <PageHeader
-        title="Look book"
-        subtitle="A curated board of the creative we've made for each client: the posts, stills and films, in one place to browse and share."
+        title="Hook Book"
+        subtitle="The hooks working right now on the top TikTok Shop videos, grouped by type, so brands and their affiliates can see what to copy."
       />
       <Card>
         <div className="hub-coming">
           <span className="hub-coming-icon" aria-hidden="true">
-            <Images size={22} strokeWidth={1.6} />
+            <Clapperboard size={22} strokeWidth={1.6} />
           </span>
           <div>
             <p className="hub-card-label">Coming soon</p>
             <p className="hub-subline">
-              This space is reserved. We&apos;ll build it out once the format is agreed.
+              This space is reserved. We&apos;ll build it out once the brief lands.
             </p>
           </div>
         </div>

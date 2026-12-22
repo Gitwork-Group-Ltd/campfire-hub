@@ -53,7 +53,7 @@ export const ROUTES = {
   "/clients": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Clients" } },
   "/clients/theme": { rule: { access: "permission", permission: "accounts.manage" } },
   "/integrations": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Integrations" } },
-  "/look-book": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Look book", soon: true } },
+  "/hook-book": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Hook Book", soon: true } },
   "/settings": { rule: { access: "permission", permission: "integrations.manage" } },
   "/developers": { rule: { access: "permission", permission: "api.keys" } },
   // The living component catalogue. Internal: same gate as Settings.
