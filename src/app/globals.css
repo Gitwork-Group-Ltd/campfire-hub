@@ -3106,6 +3106,602 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 /* ---------------------------------------------------------------------------
+ * Clients admin: compact branded cards + the onboarding wizard.
+ * A card and the wizard both set the client's accent as inline CSS variables
+ * (accentTheme), so --cf-orange / --cf-on-accent / --cf-orange-text retint the
+ * piece to the brand. Everything below reads those tokens, never a raw colour.
+ * ------------------------------------------------------------------------- */
+.cw-cardgrid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--cf-space-4);
+}
+
+.cw-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  width: 100%;
+  padding: var(--cf-space-5);
+  text-align: left;
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--cf-motion-fast) var(--cf-ease),
+    box-shadow var(--cf-motion-fast) var(--cf-ease),
+    transform var(--cf-motion-fast) var(--cf-ease);
+}
+
+.cw-card-accent {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--cf-orange);
+}
+
+.cw-card:hover {
+  border-color: color-mix(in srgb, var(--cf-orange) 45%, var(--cf-border));
+  box-shadow: var(--cf-shadow-float);
+  transform: translateY(-2px);
+}
+
+.cw-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+.cw-card-avatar {
+  flex: none;
+}
+
+.cw-card-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.cw-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cf-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-card-meta {
+  font-size: 12px;
+  color: var(--cf-ink-muted);
+}
+
+.hub-chip.cw-chip-live {
+  background: color-mix(in srgb, var(--cf-orange) 16%, var(--cf-white));
+  border-color: color-mix(in srgb, var(--cf-orange) 32%, transparent);
+  color: var(--cf-orange-text);
+}
+
+.cw-card-sees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+}
+
+.hub-chip.cw-minichip {
+  padding: 2px var(--cf-space-2);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.cw-more {
+  align-self: center;
+  font-size: 11px;
+  color: var(--cf-ink-muted);
+}
+
+.cw-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-3);
+  margin-top: auto;
+  padding-top: var(--cf-space-3);
+  border-top: 1px solid var(--cf-border);
+}
+
+.cw-card-manager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  min-width: 0;
+  font-size: 12px;
+  color: var(--cf-ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-card-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-1);
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cf-orange-text);
+}
+
+/* ---- Wizard ---- */
+.cw {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+/* Sticky progress header: the modal body scrolls under it. */
+.cw-steps {
+  position: sticky;
+  top: calc(-1 * var(--cf-space-6));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  list-style: none;
+  margin: calc(-1 * var(--cf-space-6)) calc(-1 * var(--cf-space-6)) 0;
+  padding: var(--cf-space-4) var(--cf-space-6) var(--cf-space-3);
+  background: var(--cf-surface-dark);
+}
+
+.cw-step {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  flex: 1;
+}
+
+.cw-step:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin-left: var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-border);
+  transition: background var(--cf-motion) var(--cf-ease);
+}
+
+.cw-step.is-done:not(:last-child)::after {
+  background: var(--cf-orange);
+}
+
+.cw-step-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: var(--cf-radius-pill);
+  border: 1px solid var(--cf-border);
+  background: var(--cf-light-300);
+  color: var(--cf-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--cf-motion-fast) var(--cf-ease),
+    color var(--cf-motion-fast) var(--cf-ease),
+    border-color var(--cf-motion-fast) var(--cf-ease);
+}
+
+.cw-step.is-current .cw-step-dot,
+.cw-step.is-done .cw-step-dot {
+  background: var(--cf-orange);
+  border-color: var(--cf-orange);
+  color: var(--cf-on-accent);
+}
+
+.cw-step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cf-on-dark-muted);
+  white-space: nowrap;
+}
+
+.cw-step.is-current .cw-step-label {
+  color: var(--cf-on-dark);
+}
+
+@media (max-width: 560px) {
+  .cw-step:not(.is-current) .cw-step-label {
+    display: none;
+  }
+}
+
+.cw-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+  min-height: 236px;
+}
+
+.cw-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cw-h {
+  margin: 0;
+  font-family: var(--cf-font-serif);
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--cf-on-dark);
+}
+
+.cw-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.cw-brandpreview {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+}
+
+.cw-bp-id {
+  display: flex;
+  flex-direction: column;
+}
+
+.cw-bp-name {
+  font-weight: 600;
+  color: var(--cf-ink);
+}
+
+.cw-bp-sub {
+  font-size: 12px;
+  color: var(--cf-ink-muted);
+}
+
+/* Theme step: controls beside a live mini-hub preview. */
+.cw-theme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cf-space-5);
+  align-items: start;
+}
+
+.cw-theme-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+
+.cw-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+}
+
+.cw-pick .hub-input {
+  flex: 1;
+  text-transform: uppercase;
+}
+
+.cw-swatch-input {
+  width: 46px;
+  height: 44px;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-white);
+  cursor: pointer;
+}
+
+.cw-swatch-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.cw-swatch-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.cw-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+}
+
+.cw-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-1) var(--cf-space-3);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-white);
+  font-size: 12px;
+  color: var(--cf-ink-secondary);
+  cursor: pointer;
+  transition: border-color var(--cf-motion-fast) var(--cf-ease);
+}
+
+.cw-preset:hover {
+  border-color: var(--cf-ink-muted);
+}
+
+.cw-preset.is-active {
+  border-color: var(--cf-orange);
+  background: color-mix(in srgb, var(--cf-orange) 10%, var(--cf-white));
+  color: var(--cf-ink);
+}
+
+.cw-preset-dot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: var(--cf-radius-pill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000000 12%, transparent);
+}
+
+.cw-contrast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.cw-contrast-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  font-size: 12px;
+}
+
+.cw-cc-label {
+  flex: 1;
+  color: var(--cf-on-dark-secondary);
+}
+
+.cw-cc-ratio {
+  color: var(--cf-on-dark-muted);
+}
+
+.cw-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cw-verdict.is-pass {
+  background: color-mix(in srgb, var(--cf-status-ok) 16%, transparent);
+  color: var(--cf-status-ok);
+}
+
+.cw-verdict.is-fail {
+  background: color-mix(in srgb, var(--cf-status-bad) 16%, transparent);
+  color: var(--cf-status-bad);
+}
+
+/* Live mini-hub preview. Retinted by inline accent vars on .cw-pv. */
+.cw-pv {
+  display: flex;
+  min-height: 158px;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-white);
+  overflow: hidden;
+}
+
+.cw-pv-side {
+  width: 92px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-3);
+  background: var(--cf-surface-dark-2);
+  border-right: 1px solid var(--cf-border-on-dark);
+}
+
+.cw-pv-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+}
+
+.cw-pv-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cw-pv-brandname {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cf-on-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-pv-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cw-pv-nav span {
+  padding: var(--cf-space-1) var(--cf-space-2);
+  border-radius: var(--cf-radius-sm);
+  font-size: 11px;
+  color: var(--cf-on-dark-secondary);
+}
+
+.cw-pv-nav span.is-active {
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-weight: 500;
+}
+
+.cw-pv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+}
+
+.cw-pv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-2);
+}
+
+.cw-pv-h {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-ink);
+}
+
+.cw-pv-badge {
+  padding: 2px var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cw-pv-meter {
+  height: 6px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-light-300);
+  overflow: hidden;
+}
+
+.cw-pv-meter span {
+  display: block;
+  height: 100%;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+}
+
+.cw-pv-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  margin-top: auto;
+}
+
+.cw-pv-btn {
+  padding: var(--cf-space-1) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cw-pv-link {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cf-orange-text);
+}
+
+.cw-feature-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.cw-sees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.cw-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+}
+
+.cw-review-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+.cw-review-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.cw-review-name {
+  font-weight: 600;
+  color: var(--cf-ink);
+}
+
+.cw-review-meta {
+  font-size: 12px;
+  color: var(--cf-ink-muted);
+}
+
+.cw-swatch {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000000 12%, transparent);
+}
+
+/* Sticky footer bar: Back on the left, the primary action on the right. */
+.cw-foot {
+  position: sticky;
+  bottom: calc(-1 * var(--cf-space-6));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cf-space-3);
+  margin: var(--cf-space-2) calc(-1 * var(--cf-space-6)) calc(-1 * var(--cf-space-6));
+  padding: var(--cf-space-4) var(--cf-space-6);
+  background: var(--cf-surface-dark);
+  border-top: 1px solid var(--cf-border-on-dark);
+}
+
+@media (max-width: 620px) {
+  .cw-theme {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------
  * Motion utilities. One set of named entrances, driven by the --cf-motion-*
  * tokens, so overlays and surfaces animate the same way everywhere. Prefers-
  * reduced-motion turns them (and all transitions) off.

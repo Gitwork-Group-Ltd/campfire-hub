@@ -53,8 +53,13 @@ function contrast(a: string, b: string): number {
 }
 
 /** Ink or white, whichever reads better on this background. */
-function bestTextOn(bg: string): string {
+export function bestTextOn(bg: string): string {
   return contrast(bg, WHITE) >= contrast(bg, INK) ? WHITE : INK;
+}
+
+/** WCAG contrast ratio between two hex colours (1–21). Exposed for previews. */
+export function contrastRatio(a: string, b: string): number {
+  return contrast(a, b);
 }
 
 /** Blend `hex` toward `toward` by `amount` (0–1). */

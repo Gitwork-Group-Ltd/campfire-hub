@@ -12,7 +12,7 @@ type NewClientInput = {
   name: string;
   workspaceLabel?: string;
   features: string[];
-  managerId?: string;
+  managerId?: string | null;
   accent?: string;
 };
 
@@ -58,6 +58,66 @@ export async function createClientAction(input: NewClientInput): Promise<ActionR
   if (input.managerId) {
     const assigned = await assignManagerInternal(supabase, account.id, input.managerId);
     if (!assigned.ok) return assigned;
+  }
+
+  revalidatePath("/clients");
+  return { ok: true };
+}
+
+type UpdateClientInput = {
+  name: string;
+  workspaceLabel?: string;
+  features: string[];
+  /** A staff id to assign, "" to clear the current lead, or undefined to leave it. */
+  managerId?: string | null;
+  accent?: string;
+};
+
+/** Update an existing client's brand, features, accent and manager in one save. */
+export async function updateClientAction(accountId: string, input: UpdateClientInput): Promise<ActionResult> {
+  await requirePermission("accounts.manage");
+
+  const features = (input.features ?? []).filter(isFeatureKey);
+  const errors = validateNewClient({
+    name: input.name ?? "",
+    workspaceLabel: input.workspaceLabel ?? "",
+    accent: input.accent ?? "",
+    features,
+  });
+  const firstError = errors.name ?? errors.workspaceLabel ?? errors.accent ?? errors.features;
+  if (firstError) return { ok: false, error: firstError };
+
+  const name = input.name.trim();
+  const workspaceLabel = input.workspaceLabel?.trim() || name;
+  const accent = input.accent?.trim();
+  // Keep the stored order stable and known.
+  const ordered = FEATURE_KEYS.filter((f) => features.includes(f));
+
+  const supabase = await createClient();
+
+  const { error: configError } = await supabase
+    .from("client_configs")
+    .update({
+      display_name: name,
+      workspace_label: workspaceLabel,
+      features: ordered,
+      accent: accent || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("account_id", accountId);
+  if (configError) return { ok: false, error: "The changes did not save. Try again." };
+
+  if (input.managerId) {
+    const assigned = await assignManagerInternal(supabase, accountId, input.managerId);
+    if (!assigned.ok) return assigned;
+  } else if (input.managerId === "" || input.managerId === null) {
+    // Explicitly cleared: drop the current lead, leave the rest alone.
+    const { error: clearError } = await supabase
+      .from("account_members")
+      .update({ is_lead: false })
+      .eq("account_id", accountId)
+      .eq("is_lead", true);
+    if (clearError) return { ok: false, error: "Could not update the account manager. Try again." };
   }
 
   revalidatePath("/clients");
