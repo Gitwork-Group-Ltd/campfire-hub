@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { Card, CardHead, EmptyState, Meter, Stack, StatusBadge, brandMeterTone } from "./ui";
-import { BrandFilter, type ChipOption } from "./ui-client";
+import { BrandFilter } from "./ui-client";
 import { brandName, type Campaign } from "@/lib/demo/data";
+import { filterByStatus, statusChips } from "@/lib/demo/status-filter";
 
 /**
  * The campaigns grid with a working status filter. The page stays a server
@@ -12,17 +13,8 @@ import { brandName, type Campaign } from "@/lib/demo/data";
 export function CampaignsBoard({ items }: { items: Campaign[] }) {
   const [active, setActive] = useState("all");
 
-  const shown = useMemo(
-    () => (active === "all" ? items : items.filter((c) => c.status.label === active)),
-    [active, items],
-  );
-
-  // One chip per status actually present, plus "Everyone".
-  const labels = [...new Set(items.map((c) => c.status.label))];
-  const options: ChipOption[] = [
-    { value: "all", label: "Everyone", count: items.length },
-    ...labels.map((l) => ({ value: l, label: l, count: items.filter((c) => c.status.label === l).length })),
-  ];
+  const shown = useMemo(() => filterByStatus(items, active), [active, items]);
+  const options = useMemo(() => statusChips(items, "Everyone"), [items]);
 
   return (
     <Stack gap="tight">

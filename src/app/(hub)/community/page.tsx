@@ -1,19 +1,15 @@
 import { Suspense } from "react";
 import {
   BrandBar,
-  DataTable,
-  EmptyState,
   HeroHeader,
   PageSkeleton,
   SectionHeader,
   Stack,
   StatCard,
-  StatusBadge,
-  Tag,
-  rowCells,
 } from "@/components/hub/ui";
+import { CommunityBoard } from "@/components/hub/community-board";
 import { requirePage } from "@/lib/auth/guard";
-import { BRANDS, COMMUNITY_FLAGS, COMMUNITY_SUMMARY, brandName } from "@/lib/demo/data";
+import { BRANDS, COMMUNITY_FLAGS, COMMUNITY_SUMMARY } from "@/lib/demo/data";
 
 export default function Page() {
   return (
@@ -60,24 +56,7 @@ async function Section() {
 
       <Stack gap="snug">
         <SectionHeader title="Flagged to you" subtitle="What your community managers want you to see or decide." />
-        {COMMUNITY_FLAGS.length === 0 ? (
-          <EmptyState title="Nothing flagged" note="Your community managers will raise anything that needs you here." />
-        ) : (
-          <DataTable
-            columns={["Issue", "Brand", "Channel", "Category", "Raised", "Owner", "Status"]}
-            rows={COMMUNITY_FLAGS.map((f) =>
-              rowCells(
-                <span className="hub-cell-strong">{f.title}</span>,
-                brandName(f.brand),
-                <span className="hub-cell-sub">{f.channel}</span>,
-                <Tag>{f.category}</Tag>,
-                <span className="hub-cell-sub">{f.raised}</span>,
-                f.owner,
-                <StatusBadge label={f.status.label} tone={f.status.tone} />,
-              ),
-            )}
-          />
-        )}
+        <CommunityBoard flags={COMMUNITY_FLAGS} />
       </Stack>
     </div>
   );
