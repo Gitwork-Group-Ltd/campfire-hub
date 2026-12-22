@@ -43,6 +43,7 @@ export const ROUTES = {
   "/work": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Work" } },
   "/organic-social": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Organic social" } },
   "/campaigns": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Campaigns" } },
+  "/community": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Community" } },
   "/scope": { rule: { access: "permission", permission: "delivery.view" }, nav: { label: "Scope & delivery" } },
   "/reports": { rule: { access: "permission", permission: "performance.view" }, nav: { label: "Reports" } },
   "/team": { rule: { access: "permission", permission: "delivery.edit" }, nav: { label: "Team" } },

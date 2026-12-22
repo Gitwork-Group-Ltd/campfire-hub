@@ -23,6 +23,7 @@ export type FeatureKey =
   | "work"
   | "organic-social"
   | "campaigns"
+  | "community"
   | "creators"
   | "scope"
   | "reports"
@@ -44,6 +45,10 @@ export const FEATURES = {
   work: { label: "Work", routes: ["/work"] },
   "organic-social": { label: "Organic social", routes: ["/organic-social"] },
   campaigns: { label: "Campaigns", routes: ["/campaigns"] },
+  // Community management: flagging comment-section issues and sentiment to the
+  // client (a Wella request). The CMs work the inbox; the hub surfaces what the
+  // client should see or decide.
+  community: { label: "Community", routes: ["/community"] },
   // Planned (Wella action plan, Creators C01–C05). No route yet; listed so a
   // client config and the roadmap can refer to it before it is built.
   creators: { label: "Creators", routes: [] },

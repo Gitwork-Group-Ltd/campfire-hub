@@ -79,7 +79,7 @@ export const WELLA: ClientConfig = {
   workspaceLabel: "Wella One",
   kind: "client",
   brandIds: ["wella", "harbour", "vera", "fieldday", "norr", "ode"],
-  features: ["home", "work", "organic-social", "campaigns", "scope", "reports", "approvers", "invoices"],
+  features: ["home", "work", "organic-social", "campaigns", "community", "scope", "reports", "approvers", "invoices"],
   navLabels: {
     work: "My Tasks",
     "organic-social": "Social",

@@ -125,6 +125,7 @@ describe("navFor", () => {
       "/work",
       "/organic-social",
       "/campaigns",
+      "/community",
       "/scope",
       "/reports",
       "/team",

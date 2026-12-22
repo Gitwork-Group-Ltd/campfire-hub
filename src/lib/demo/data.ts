@@ -104,6 +104,35 @@ export const POSTS: Post[] = [
   { day: 31, time: "16:00", brand: "wella", platform: "Instagram", caption: "Make it you — 2026 in hair", status: { label: "Scheduled", tone: "neutral" } },
 ];
 
+// Community management: issues the CMs spot in the comments and inbox that the
+// client should see or decide on. All invented, never a real brand or person.
+export type CommunityFlag = {
+  title: string;
+  brand: string;
+  channel: string;
+  category: string;
+  raised: string;
+  owner: string;
+  status: { label: string; tone: Tone };
+};
+
+export const COMMUNITY_FLAGS: CommunityFlag[] = [
+  { title: "Allergic-reaction claim on the Bold Lip reel — escalated", brand: "vera", channel: "Instagram", category: "Complaint", raised: "Thu 17 Dec", owner: "Priya Nair", status: { label: "Awaiting client", tone: "bad" } },
+  { title: "Rise in colour-damage comments under Ultimate Repair", brand: "wella", channel: "Instagram", category: "Sentiment", raised: "Wed 16 Dec", owner: "Jess Okoro", status: { label: "Awaiting client", tone: "warn" } },
+  { title: "Repeated “where do I buy this?” on F1 posts", brand: "wella", channel: "TikTok", category: "Opportunity", raised: "Tue 15 Dec", owner: "Marco Silva", status: { label: "Open", tone: "neutral" } },
+  { title: "Fans asking for Studio Sessions merch", brand: "ode", channel: "YouTube", category: "Opportunity", raised: "Tue 15 Dec", owner: "Marco Silva", status: { label: "Open", tone: "neutral" } },
+  { title: "Negative sentiment on gifting price point", brand: "harbour", channel: "Instagram", category: "Sentiment", raised: "Mon 14 Dec", owner: "Jess Okoro", status: { label: "Open", tone: "neutral" } },
+  { title: "Creator tagged the wrong shade in a caption — corrected", brand: "wella", channel: "Instagram", category: "Correction", raised: "Mon 14 Dec", owner: "Priya Nair", status: { label: "Resolved", tone: "ok" } },
+];
+
+// What the CMs logged this month, so the client sees the time behind the work
+// (Wella track this in a sheet today). Invented demo figures.
+export const COMMUNITY_SUMMARY = {
+  hoursLogged: "18.5",
+  commentsHandled: "1,240",
+  responseTime: "2.4h",
+};
+
 export type Report = {
   period: string;
   brand: string;
