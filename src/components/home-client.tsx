@@ -1,8 +1,20 @@
 import type { Access } from "@/lib/auth/access";
 import { navFor } from "@/lib/auth/nav";
-import { FeatureTile, FeatureTileGrid, SectionHeader, Stack, StatCard } from "@/components/hub/ui";
+import {
+  Card,
+  CardHead,
+  FeatureTile,
+  FeatureTileGrid,
+  Meter,
+  SectionHeader,
+  Stack,
+  StatCard,
+  StatusBadge,
+  brandMeterTone,
+} from "@/components/hub/ui";
 import { FEATURE_ICONS } from "@/lib/clients/feature-icons";
 import { featureForRoute } from "@/lib/clients/features";
+import { CAMPAIGNS, brandName } from "@/lib/demo/data";
 
 /**
  * The client Home. A client sees only their own brand's world: what is waiting
@@ -26,6 +38,10 @@ export function HomeClient({ access }: { access: Access }) {
     if (!feature) return [];
     return [{ href: item.href, label: item.label, icon: FEATURE_ICONS[feature] }];
   });
+
+  // A topline view of the campaigns in flight, so Home answers "where are we?"
+  // at a glance (a Wella ask, H05). Live and in-build first, three at most.
+  const inFlight = CAMPAIGNS.filter((c) => c.status.tone === "ok" || c.status.tone === "warn").slice(0, 3);
 
   return (
     <div className="hub-section-gap">
@@ -63,6 +79,30 @@ export function HomeClient({ access }: { access: Access }) {
           foot={<p className="hub-subline">Your December performance report</p>}
         />
       </div>
+
+      {inFlight.length > 0 ? (
+        <Stack gap="snug">
+          <SectionHeader title="Campaigns in flight" subtitle="Where your live campaigns are against plan." />
+          <div className="hub-grid hub-grid-3">
+            {inFlight.map((c) => (
+              <Card key={c.name}>
+                <Stack gap="tight">
+                  <CardHead
+                    title={c.name}
+                    sub={`${brandName(c.brand)} · ${c.window}`}
+                    flush
+                    end={<StatusBadge label={c.status.label} tone={c.status.tone} />}
+                  />
+                  <Meter pct={c.pacing} tone={brandMeterTone(c.pacing)} />
+                  <p className="hub-cell-sub">
+                    {c.deliverables} delivered · {c.pacing}% of plan
+                  </p>
+                </Stack>
+              </Card>
+            ))}
+          </div>
+        </Stack>
+      ) : null}
 
       {tiles.length > 0 ? (
         <Stack gap="snug">
