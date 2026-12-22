@@ -69,18 +69,19 @@ describe("a client user cannot see another client's data", () => {
 
 describe("staff scope", () => {
   it("an account manager without see-all sees only assigned accounts", async () => {
+    // Amir manages Test Client One and is the lead on L'Oréal, and nothing else.
     const { rows } = await asUser(USERS.accountManager, "select id from public.accounts order by id");
-    expect(rows.map((r) => r.id)).toEqual([ACCOUNTS.one]);
+    expect(rows.map((r) => r.id)).toEqual([ACCOUNTS.one, ACCOUNTS.loreal]);
   });
 
   it("the owner sees every account, demo included", async () => {
     const { rows } = await asUser(USERS.owner, "select count(*)::int as n from public.accounts");
-    expect(rows[0].n).toBe(3);
+    expect(rows[0].n).toBe(4);
   });
 
   it("the admin demo persona (see-all) sees every account", async () => {
     const { rows } = await asUser(USERS.demoAdmin, "select count(*)::int as n from public.accounts");
-    expect(rows[0].n).toBe(3);
+    expect(rows[0].n).toBe(4);
   });
 
   it("the staff demo persona sees only Wella One", async () => {
