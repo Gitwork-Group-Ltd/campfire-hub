@@ -52,6 +52,7 @@ external and not built. Wiring each is described below.
 | MCP server | **Not built** | §5 below |
 | Knowledge Engine (second brain / VPS) | **Groundwork only** | §6 below |
 | Invitations + outbound email | **Not built** (external) | plan phase 1 |
+| Legal / data protection (GDPR, CCPA, …) | **Posture documented; needs counsel + Alex** | `docs/compliance.md` |
 
 "Built + tested" means `npm run verify` covers it (154 unit + 52 database tests
 at time of writing). "Not built (external)" means it needs a system or an
@@ -258,6 +259,17 @@ From the plan, still unanswered:
 5. Should clients see money (invoices, spend)? Who on the client side?
 6. Which tools and which integrations go live first?
 7. Who uses the MCP server first, staff or clients?
+
+## Compliance and data protection
+
+`docs/compliance.md` sets out Hub's data-protection posture: what it already does
+well (RLS isolation, audit log, data minimisation), and the obligations and
+decisions for GDPR, UK GDPR, CCPA/CPRA and cookies. Two things to flag early: the
+**right to erasure** sits in tension with the "archive, don't delete" rule and
+needs its own path, and the demo currently processes data across regions
+(database in London, Netlify functions in Ohio) until hosting moves to Vercel in
+London. The binding documents (Terms, Privacy, DPA, Cookie Policy) must be
+drafted or reviewed by a lawyer; **Alex signs each off**.
 
 ## Picking it up: a short checklist
 
