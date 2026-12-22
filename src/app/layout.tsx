@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   // Served as a plain static file from /public, not an App Router metadata
   // route (those 404 on Vercel under cacheComponents). SVG works in every
   // current browser; the mark tints to brand orange.
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+  icons: { icon: [{ url: "/campfire-mark.svg", type: "image/svg+xml" }] },
 };
 
 /**

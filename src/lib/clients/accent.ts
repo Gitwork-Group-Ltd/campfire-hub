@@ -92,7 +92,14 @@ export type AccentTokens = {
 export function accentTheme(hexRaw: string): AccentTokens | null {
   const rgb = parseHex(hexRaw);
   if (!rgb) return null;
-  const accent = toHex(rgb);
+  let accent = toHex(rgb);
+  // Accessibility floor for a weak brand colour: text on the accent fill must
+  // stay legible for ANY hex. If the better of white/ink text can't reach
+  // AA-large (3:1) on the raw accent — a muddy mid-tone that would look gross —
+  // darken toward ink until it does. The hue is kept; only the lightness moves.
+  for (let i = 0; i < 12 && contrast(accent, bestTextOn(accent)) < 3; i++) {
+    accent = mix(accent, INK, 0.08);
+  }
   // Accent-as-text must stay legible on the lighter of the two light surfaces.
   const text = contrast(accent, PAPER) >= 4.5 ? accent : darkenUntilAA(accent, PAPER, 4.5);
   return {

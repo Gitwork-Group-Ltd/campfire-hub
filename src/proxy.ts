@@ -67,6 +67,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next.js internals and the favicon.
-  matcher: ["/((?!_next/|__nextjs|favicon\\.ico$).*)"],
+  // Everything except Next.js internals and static assets served from /public
+  // (the favicon, brand mark, images, fonts). Those carry no protected data, so
+  // they bypass the registry — pages and API routes never end in these
+  // extensions, so this does not open a hole in "blocked unless allowed".
+  matcher: [
+    "/((?!_next/|__nextjs|.*\\.(?:ico|svg|png|jpg|jpeg|gif|webp|avif|txt|xml|woff2?|ttf|otf)$).*)",
+  ],
 };

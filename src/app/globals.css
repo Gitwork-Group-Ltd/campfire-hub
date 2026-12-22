@@ -676,7 +676,7 @@ a {
   flex: 0 0 36px;
   border-radius: var(--cf-radius-pill);
   background: var(--cf-orange);
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1244,6 +1244,7 @@ a {
 
 .hub-day.is-done {
   background: var(--cf-orange);
+  color: var(--cf-on-accent);
 }
 
 /* Progress bar */
@@ -1372,7 +1373,7 @@ a {
 .tone-fill-ok { background: var(--cf-status-ok); }
 .tone-fill-warn { background: var(--cf-status-warn); }
 .tone-fill-bad { background: var(--cf-status-bad); }
-.tone-fill-accent { background: var(--cf-orange); }
+.tone-fill-accent { background: var(--cf-orange); color: var(--cf-on-accent); }
 .tone-fill-neutral { background: var(--cf-on-dark-muted); }
 
 /* Data table */
@@ -1496,7 +1497,7 @@ a {
 }
 
 .hub-switch.is-on .hub-switch-knob {
-  background: var(--cf-ink);
+  background: var(--cf-on-accent);
   transform: translateX(18px);
 }
 
@@ -2119,6 +2120,7 @@ textarea.hub-input {
 .hub-timeline-step.is-active {
   background: var(--cf-orange);
   border-color: transparent;
+  color: var(--cf-on-accent);
 }
 
 .hub-timeline-label {
@@ -2129,7 +2131,7 @@ textarea.hub-input {
 
 .hub-timeline-step.is-active .hub-timeline-label,
 .hub-timeline-step.is-active .hub-timeline-state {
-  color: var(--cf-ink);
+  color: var(--cf-on-accent);
 }
 
 .hub-timeline-state {
@@ -2141,7 +2143,7 @@ textarea.hub-input {
 }
 
 .hub-timeline-step.is-active .hub-dot {
-  background: var(--cf-ink);
+  background: var(--cf-on-accent);
 }
 
 /* ---- Tabs ---- */
@@ -2984,6 +2986,7 @@ textarea.hub-input {
 .hub-feature-toggle[aria-pressed="true"] .hub-feature-check {
   background: var(--cf-orange);
   border-color: var(--cf-orange);
+  color: var(--cf-on-accent);
 }
 
 .hub-feature-name {
