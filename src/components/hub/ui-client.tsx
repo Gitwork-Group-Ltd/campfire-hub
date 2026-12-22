@@ -40,6 +40,45 @@ export function Tabs({ tabs }: { tabs: TabItem[] }) {
   );
 }
 
+// --- Filter chips (interactive) --------------------------------------------
+
+export type ChipOption = { value: string; label: string; count?: number };
+
+/**
+ * A clickable row of filter chips, one active at a time. Controlled: pass the
+ * `active` value and handle `onChange`. Same look as the static FilterChips in
+ * ui.tsx, so a presentational chip row can be swapped for a working filter
+ * without the page changing shape.
+ */
+export function BrandFilter({
+  options,
+  active,
+  onChange,
+  label = "Filter",
+}: {
+  options: ChipOption[];
+  active: string;
+  onChange: (value: string) => void;
+  label?: string;
+}) {
+  return (
+    <div className="hub-chiprow" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className={`hub-fchip${o.value === active ? " is-active" : ""}`}
+          aria-pressed={o.value === active}
+          onClick={() => onChange(o.value)}
+        >
+          {o.label}
+          {o.count !== undefined ? <span className="hub-fchip-count">{o.count}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // --- Segmented toggle ------------------------------------------------------
 
 /** A pill segmented control that swaps between panels (Delivered / Live, List / Board). */

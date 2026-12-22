@@ -203,17 +203,21 @@ export type Tool = {
   status: { label: string; tone: Tone };
   /** When set, the tool name links out to it (opens in a new tab). */
   url?: string;
+  /** The tool's domain, used to pull its favicon as a small logo. */
+  site?: string;
+  /** One line on what the tool is for. */
+  blurb?: string;
 };
 
 export const TOOLS: Tool[] = [
-  { name: "Spark", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" }, url: "https://staging-campfire-dashboard.vercel.app/" },
-  { name: "CreatorLab", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" } },
-  { name: "Later", category: "Creative", signIn: "Shared login", scope: "All clients", status: { label: "Live", tone: "ok" } },
-  { name: "Frame.io", category: "Creative", signIn: "Ask your account manager", scope: "Per account", status: { label: "Live", tone: "ok" } },
-  { name: "Slack Connect", category: "Comms", signIn: "Invite only", scope: "Per account", status: { label: "Live", tone: "ok" } },
-  { name: "Google Drive", category: "Creative", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" } },
-  { name: "Xero", category: "Finance", signIn: "Google SSO", scope: "Campfire only", status: { label: "Live", tone: "ok" } },
-  { name: "Brandwatch", category: "Reporting", signIn: "Ask your account manager", scope: "Campfire only", status: { label: "Coming soon", tone: "warn" } },
+  { name: "Spark", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" }, url: "https://staging-campfire-dashboard.vercel.app/", site: "staging-campfire-dashboard.vercel.app", blurb: "Campfire's own performance dashboard." },
+  { name: "CreatorLab", category: "Reporting", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" }, blurb: "Influencer performance and benchmarking." },
+  { name: "Later", category: "Creative", signIn: "Shared login", scope: "All clients", status: { label: "Live", tone: "ok" }, site: "later.com", blurb: "Social scheduling and content calendar." },
+  { name: "Frame.io", category: "Creative", signIn: "Ask your account manager", scope: "Per account", status: { label: "Live", tone: "ok" }, site: "frame.io", blurb: "Video review and approvals." },
+  { name: "Slack Connect", category: "Comms", signIn: "Invite only", scope: "Per account", status: { label: "Live", tone: "ok" }, site: "slack.com", blurb: "Shared channels with each client team." },
+  { name: "Google Drive", category: "Creative", signIn: "Google SSO", scope: "Campfire + clients", status: { label: "Live", tone: "ok" }, site: "drive.google.com", blurb: "Shared drives and asset handover." },
+  { name: "Xero", category: "Finance", signIn: "Google SSO", scope: "Campfire only", status: { label: "Live", tone: "ok" }, site: "xero.com", blurb: "Invoicing and spend." },
+  { name: "Brandwatch", category: "Reporting", signIn: "Ask your account manager", scope: "Campfire only", status: { label: "Coming soon", tone: "warn" }, site: "brandwatch.com", blurb: "Social listening and audience insight." },
 ];
 
 export type Integration = {

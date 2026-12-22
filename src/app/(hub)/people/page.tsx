@@ -1,5 +1,7 @@
 import { Suspense } from "react";
-import { PageSkeleton, Card, HeroHeader, InfoBanner, Rows, RowItem, SectionHeader, Stack, StatusBadge } from "@/components/hub/ui";
+import { PageSkeleton, HeroHeader, InfoBanner } from "@/components/hub/ui";
+import { PeopleBoard, type BoardPerson } from "@/components/hub/people-board";
+import type { ChipOption } from "@/components/hub/ui-client";
 import { requirePage } from "@/lib/auth/guard";
 import { BRANDS, PEOPLE, brandName } from "@/lib/demo/data";
 
@@ -14,10 +16,20 @@ export default function Page() {
 async function Section() {
   await requirePage("/people");
 
-  const byBrand = BRANDS.map((b) => ({
-    brand: b.id,
-    people: PEOPLE.filter((p) => p.brand === b.id),
-  })).filter((g) => g.people.length > 0);
+  const people: BoardPerson[] = PEOPLE.map((p) => ({
+    ...p,
+    brandLabel: brandName(p.brand),
+  }));
+
+  // Only brands that actually have a contact with a login get a chip.
+  const brands: ChipOption[] = [
+    { value: "all", label: "All brands", count: people.length },
+    ...BRANDS.map((b) => ({
+      value: b.id,
+      label: b.name,
+      count: people.filter((p) => p.brand === b.id).length,
+    })).filter((b) => b.count > 0),
+  ];
 
   return (
     <div className="hub-section-gap">
@@ -28,34 +40,7 @@ async function Section() {
         to add or remove someone.
       </InfoBanner>
 
-      {byBrand.map((g) => (
-        <Card key={g.brand}>
-          <Stack gap="tight">
-            <SectionHeader
-              title={
-                <>
-                  {brandName(g.brand)} <span className="hub-muted">({g.people.length})</span>
-                </>
-              }
-            />
-            <Rows>
-              {g.people.map((p) => (
-                <RowItem
-                  key={p.name}
-                  title={p.name}
-                  sub={p.role}
-                  end={
-                    <>
-                      <StatusBadge label={p.access.label} tone={p.access.tone} />
-                      <span className="hub-cell-sub">Last in {p.last}</span>
-                    </>
-                  }
-                />
-              ))}
-            </Rows>
-          </Stack>
-        </Card>
-      ))}
+      <PeopleBoard people={people} brands={brands} />
     </div>
   );
 }

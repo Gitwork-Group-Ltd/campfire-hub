@@ -234,6 +234,8 @@ type ButtonProps = {
   size?: "md" | "sm";
   /** If given, renders a link styled as a button. */
   href?: string;
+  /** With `href`, opens in a new tab (a plain external anchor, not a route). */
+  external?: boolean;
   type?: "button" | "submit";
   onClick?: () => void;
   disabled?: boolean;
@@ -249,6 +251,7 @@ export function Button({
   variant = "ghost",
   size = "md",
   href,
+  external = false,
   type = "button",
   onClick,
   disabled = false,
@@ -256,6 +259,27 @@ export function Button({
   const cls = [variant === "solid" ? "hub-btn-solid" : "hub-btn-ghost", size === "sm" ? "hub-btn-sm" : ""]
     .filter(Boolean)
     .join(" ");
+  if (href && external) {
+    return (
+      <a
+        href={disabled ? undefined : href}
+        className={cls}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(e) => {
+          if (disabled) {
+            e.preventDefault();
+            return;
+          }
+          onClick?.();
+        }}
+      >
+        {children}
+      </a>
+    );
+  }
   if (href) {
     return (
       <Link
@@ -706,19 +730,22 @@ export function FilterChips({ items }: { items: FilterChip[] }) {
   );
 }
 
-/** A person as a card: avatar, name, role and an optional sub-line. */
+/** A person as a card: avatar, name, role, an optional sub-line and actions. */
 export function PersonCard({
   initials,
   name,
   role,
   note,
   badge,
+  actions,
 }: {
   initials: string;
   name: string;
   role: string;
   note?: React.ReactNode;
   badge?: React.ReactNode;
+  /** A row of actions pinned to the foot of the card (e.g. ghost Buttons). */
+  actions?: React.ReactNode;
 }) {
   return (
     <div className="hub-card hub-person">
@@ -731,6 +758,7 @@ export function PersonCard({
         {badge ? <div className="hub-person-badge">{badge}</div> : null}
       </div>
       {note ? <p className="hub-subline">{note}</p> : null}
+      {actions ? <div className="hub-card-actions">{actions}</div> : null}
     </div>
   );
 }

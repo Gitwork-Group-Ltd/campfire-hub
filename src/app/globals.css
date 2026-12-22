@@ -2531,6 +2531,22 @@ textarea.hub-input {
   opacity: 0.8;
 }
 
+/* An interactive filter chip (a real button) reuses the chip look. */
+button.hub-fchip {
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  appearance: none;
+  transition: background var(--cf-motion-fast) var(--cf-ease),
+    border-color var(--cf-motion-fast) var(--cf-ease),
+    color var(--cf-motion-fast) var(--cf-ease);
+}
+
+button.hub-fchip:hover:not(.is-active) {
+  color: var(--cf-on-dark);
+  border-color: var(--cf-on-dark-muted);
+}
+
 /* Person card. */
 .hub-person {
   display: flex;
@@ -2547,6 +2563,61 @@ textarea.hub-input {
 /* Pushes a PersonCard's badge to the right edge of its head row. */
 .hub-person-badge {
   margin-left: auto;
+}
+
+/* A row of actions pinned to the foot of a card, above a quiet divider. */
+.hub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+  margin-top: auto;
+  padding-top: var(--cf-space-3);
+  border-top: 1px solid var(--cf-border-on-dark);
+}
+
+/* Tool card. */
+.hub-tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+
+.hub-tool-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+/* Square tile holding a tool's favicon, or its monogram when none loads. */
+.hub-tool-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-surface-dark-2);
+  border: 1px solid var(--cf-border-on-dark);
+  overflow: hidden;
+}
+
+.hub-tool-logo img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.hub-tool-logo-mono {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cf-on-dark-secondary);
+}
+
+.hub-tool-signin {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cf-on-dark-muted);
 }
 
 /* Segmented toggle. */
