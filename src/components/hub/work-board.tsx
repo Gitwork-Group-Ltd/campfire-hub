@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { EmptyState, RowItem, Rows, StatusBadge } from "./ui";
-import { BrandFilter, type ChipOption } from "./ui-client";
+import { BrandFilter } from "./ui-client";
 import { brandName, type Deliverable } from "@/lib/demo/data";
+import { filterWork, workFilterChips } from "@/lib/demo/work";
 
 /**
  * The Work list with a working status filter. Wella wanted to slice views rather
@@ -13,50 +14,11 @@ import { brandName, type Deliverable } from "@/lib/demo/data";
 export function WorkBoard({ items }: { items: Deliverable[] }) {
   const [active, setActive] = useState("all");
 
-  const shown = useMemo(
-    () =>
-      items.filter((d) => {
-        switch (active) {
-          case "overdue":
-            return d.status.tone === "bad";
-          case "review":
-            return d.status.label === "In review";
-          case "ontrack":
-            return d.status.label === "On track";
-          case "delivered":
-            return d.status.tone === "accent";
-          default:
-            return true;
-        }
-      }),
-    [active, items],
-  );
+  const shown = useMemo(() => filterWork(items, active), [active, items]);
 
-  const count = (value: string) => {
-    switch (value) {
-      case "overdue":
-        return items.filter((d) => d.status.tone === "bad").length;
-      case "review":
-        return items.filter((d) => d.status.label === "In review").length;
-      case "ontrack":
-        return items.filter((d) => d.status.label === "On track").length;
-      case "delivered":
-        return items.filter((d) => d.status.tone === "accent").length;
-      default:
-        return items.length;
-    }
-  };
-
-  // Keep a chip only when it would show something.
-  const options: ChipOption[] = [
-    { value: "all", label: "All" },
-    { value: "overdue", label: "Overdue" },
-    { value: "review", label: "In review" },
-    { value: "ontrack", label: "On track" },
-    { value: "delivered", label: "Delivered" },
-  ]
-    .map((o) => ({ ...o, count: count(o.value) }))
-    .filter((o) => o.value === "all" || o.count > 0);
+  // Keep a chip only when it would show something; logic and tests live in
+  // @/lib/demo/work.
+  const options = useMemo(() => workFilterChips(items), [items]);
 
   return (
     <div className="hub-section-gap">
