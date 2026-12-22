@@ -58,6 +58,7 @@ import {
   PageSkeleton,
   rowCells,
 } from "@/components/hub/ui";
+import { FiltersDemo } from "./filters-demo";
 import { requirePage } from "@/lib/auth/guard";
 import type { Tone } from "@/lib/demo/data";
 
@@ -287,12 +288,13 @@ async function Section() {
         </Rows>
       </Block>
 
-      <Block title="Meter & brand bar">
+      <Block title="Meter, brand bar & filter" note="BrandBar is display only; BrandFilter is the interactive, controlled version — click to toggle.">
         <div className="hub-ds-stack">
           <Meter pct={72} tone="accent" />
           <Meter pct={40} tone="warn" />
           <Meter pct={92} tone="ok" />
           <BrandBar brands={["Lumen Beauty", "Harbour & Hale", "Vera Wilde"]} />
+          <FiltersDemo />
         </div>
       </Block>
 
