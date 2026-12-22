@@ -133,6 +133,31 @@ export const COMMUNITY_SUMMARY = {
   responseTime: "2.4h",
 };
 
+// The creators producing content for each brand. A visual roster: a face, who
+// they are, and what they have made (a Wella ask, OS10). All invented.
+export type Creator = {
+  name: string;
+  handle: string;
+  brand: string;
+  platform: string;
+  followers: string;
+  posts: number;
+  status: { label: string; tone: Tone };
+};
+
+export const CREATORS: Creator[] = [
+  { name: "Maya Okonkwo", handle: "@mayaokonkwo", brand: "wella", platform: "Instagram", followers: "128k", posts: 12, status: { label: "Active", tone: "ok" } },
+  { name: "Leo Zhang", handle: "@leozhang.hair", brand: "wella", platform: "TikTok", followers: "540k", posts: 8, status: { label: "Active", tone: "ok" } },
+  { name: "Freya Lindqvist", handle: "@freyalindq", brand: "wella", platform: "Instagram", followers: "86k", posts: 5, status: { label: "Reactive", tone: "neutral" } },
+  { name: "Jonah Price", handle: "@jonahprice", brand: "wella", platform: "TikTok", followers: "410k", posts: 11, status: { label: "Active", tone: "ok" } },
+  { name: "Darius Bell", handle: "@dariusbell", brand: "harbour", platform: "TikTok", followers: "210k", posts: 9, status: { label: "Active", tone: "ok" } },
+  { name: "Noor Haddad", handle: "@noorhaddad", brand: "vera", platform: "Instagram", followers: "95k", posts: 7, status: { label: "New", tone: "accent" } },
+  { name: "Priya Varma", handle: "@priyavarma", brand: "vera", platform: "TikTok", followers: "150k", posts: 6, status: { label: "Active", tone: "ok" } },
+  { name: "Theo Marsh", handle: "@theomarsh", brand: "ode", platform: "YouTube", followers: "320k", posts: 4, status: { label: "Active", tone: "ok" } },
+  { name: "Callum Reid", handle: "@callumreid", brand: "fieldday", platform: "Instagram", followers: "48k", posts: 3, status: { label: "New", tone: "accent" } },
+  { name: "Sofia Marchetti", handle: "@sofiamarchetti", brand: "norr", platform: "Instagram", followers: "72k", posts: 5, status: { label: "Reactive", tone: "neutral" } },
+];
+
 export type Report = {
   period: string;
   brand: string;

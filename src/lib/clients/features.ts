@@ -49,9 +49,9 @@ export const FEATURES = {
   // client (a Wella request). The CMs work the inbox; the hub surfaces what the
   // client should see or decide.
   community: { label: "Community", routes: ["/community"] },
-  // Planned (Wella action plan, Creators C01–C05). No route yet; listed so a
-  // client config and the roadmap can refer to it before it is built.
-  creators: { label: "Creators", routes: [] },
+  // The creator roster for a client's brands: who is making content and what
+  // they have produced (a Wella ask for a visual UGC-creators overhaul).
+  creators: { label: "Creators", routes: ["/creators"] },
   scope: { label: "Scope & delivery", routes: ["/scope"] },
   reports: { label: "Reports", routes: ["/reports"] },
   team: { label: "Team", routes: ["/team"] },

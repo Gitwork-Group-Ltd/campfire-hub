@@ -83,7 +83,7 @@ insert into public.account_members (account_id, user_id, is_lead) values
 insert into public.client_configs (account_id, display_name, workspace_label, kind, features, nav_labels, accent) values
   (
     '00000000-0000-4000-b000-0000000000d1', 'Wella One', 'Wella One', 'client',
-    array['home', 'work', 'organic-social', 'campaigns', 'community', 'scope', 'reports', 'approvers', 'invoices'],
+    array['home', 'work', 'organic-social', 'campaigns', 'community', 'creators', 'scope', 'reports', 'approvers', 'invoices'],
     '{"work": "My Tasks", "organic-social": "Social"}'::jsonb,
     '#BB0C2F'
   ),

@@ -201,6 +201,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/organic-social": Share2,
   "/campaigns": Megaphone,
   "/community": MessagesSquare,
+  "/creators": Users,
   "/scope": Target,
   "/reports": BarChart3,
   "/team": Users,
