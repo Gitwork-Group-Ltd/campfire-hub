@@ -3407,6 +3407,28 @@ button.hub-fchip:hover:not(.is-active) {
   background: var(--cf-orange);
 }
 
+/* The rail dots double as a jump-to-step control. The button is just a hit area
+ * around the dot; the dot keeps all the visual state. */
+.cw-rail-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: var(--cf-space-2);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--cf-radius-pill);
+}
+
+.cw-rail-btn:hover .cw-rail-dot {
+  background: var(--cf-orange);
+}
+
+.cw-rail-btn:focus-visible {
+  outline: 2px solid var(--cf-orange);
+  outline-offset: 2px;
+}
+
 .cw-close {
   display: grid;
   place-items: center;
@@ -4111,6 +4133,12 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-foot-hint {
   font-size: 13px;
   color: var(--cf-on-dark-muted);
+}
+
+.cw-foot-next {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
 }
 
 /* Keep the primary action on-brand on hover: darken the accent rather than

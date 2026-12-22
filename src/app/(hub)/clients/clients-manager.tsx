@@ -293,6 +293,26 @@ function ClientWizard({
     setStep((s) => Math.min(s + 1, STEP_TITLES.length - 1));
   }
 
+  // Jump straight to a step (the rail, or "Skip to review"). Going back is free;
+  // going forward still clears each gate on the way, landing on the first one
+  // that fails with its error shown rather than skipping past it.
+  function goTo(target: number) {
+    if (target <= step) {
+      setStep(target);
+      return;
+    }
+    for (let s = step; s < target; s++) {
+      const field = gate[s];
+      if (field && errors[field]) {
+        markTouched(field);
+        setSubmitted(true);
+        setStep(s);
+        return;
+      }
+    }
+    setStep(target);
+  }
+
   function firstErrorStep(): number {
     if (errors.name) return 0;
     if (errors.accent) return 1;
@@ -374,7 +394,15 @@ function ClientWizard({
               className={`cw-rail-step${i === step ? " is-current" : ""}${i < step ? " is-done" : ""}`}
               aria-current={i === step ? "step" : undefined}
             >
-              <span className="cw-rail-dot" />
+              <button
+                type="button"
+                className="cw-rail-btn"
+                onClick={() => goTo(i)}
+                title={`${STEP_TITLES[i]} (step ${i + 1})`}
+                aria-label={`Go to step ${i + 1}: ${STEP_TITLES[i]}`}
+              >
+                <span className="cw-rail-dot" />
+              </button>
             </li>
           ))}
         </ol>
@@ -601,9 +629,16 @@ function ClientWizard({
           </span>
         )}
         {step < lastStep ? (
-          <Button variant="solid" onClick={goNext}>
-            Next <ChevronRight size={16} />
-          </Button>
+          <div className="cw-foot-next">
+            {step < lastStep - 1 ? (
+              <Button variant="ghost" onClick={() => goTo(lastStep)}>
+                Skip to review
+              </Button>
+            ) : null}
+            <Button variant="solid" onClick={goNext}>
+              Next <ChevronRight size={16} />
+            </Button>
+          </div>
         ) : (
           <Button variant="solid" onClick={submit}>
             <Palette size={16} /> {existing ? "Save changes" : "Create client"}
