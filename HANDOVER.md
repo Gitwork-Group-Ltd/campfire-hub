@@ -4,6 +4,10 @@ How to take this foundation and wire it to real data and services. Read
 `CLAUDE.md` first for the rules that must not be broken, and `DESIGN.md` for the
 brand constraints. This file is about picking the work up from here.
 
+New to the project? Start with [`docs/dev-handover.md`](docs/dev-handover.md): a
+short orientation note (the rules, how to run it, what's built, the order of
+work). This file is the per-feature manual it points to.
+
 ## What you're getting
 
 A working Next.js 16 + Supabase foundation with the hard parts done:
