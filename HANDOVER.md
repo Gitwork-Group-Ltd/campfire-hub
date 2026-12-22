@@ -47,14 +47,19 @@ external and not built. Wiring each is described below.
 | Audit log + `log_event()` | **Built + tested** | feature-domains migration |
 | Section pages reading live DB (not demo arrays) | **Not wired** (mechanical, recipe in `docs/data-model.md`) | per page |
 | Performance figures (CreatorLab .NET) | **Not built** (external) | §2 below |
-| Integration OAuth connect flows | **Not built** (external) | §3 below |
-| Hub REST API + API keys | **Not built** | §4 below |
+| Integration connect/disconnect (per client) | **Built** | `/integrations`, `client_integrations` |
+| Integration OAuth (real credentials) | **Not built** (external) | §3 below |
+| API key management (create/revoke) | **Built + tested** | Settings, `api_keys` |
+| Hub REST API (the endpoints keys authenticate) | **Not built** | §4 below |
 | MCP server | **Not built** | §5 below |
 | Knowledge Engine (second brain / VPS) | **Groundwork only** | §6 below |
-| Invitations + outbound email | **Not built** (external) | plan phase 1 |
-| Legal / data protection (GDPR, CCPA, …) | **Posture documented; needs counsel + Alex** | `docs/compliance.md` |
+| Invitations (admin UI, create/revoke) | **Built + tested** | Settings, `invitations` |
+| Outbound email (send the invite) | **Not built** (external) | plan phase 1 |
+| Legal documents admin (draft/edit/publish) | **Built + tested** | `/legal`, `legal_documents` |
+| Data export + 30-day erasure | **Built + tested** | Settings, `purge_archived()` |
+| Legal text + data-protection sign-off | **Needs counsel + Alex** | `docs/compliance.md` |
 
-"Built + tested" means `npm run verify` covers it (154 unit + 52 database tests
+"Built + tested" means `npm run verify` covers it (162 unit + 65 database tests
 at time of writing). "Not built (external)" means it needs a system or an
 answer that isn't in this repo yet (see "Open questions").
 
@@ -121,24 +126,31 @@ them real:
 This needs Alex's answers on the CreatorLab endpoints and how Hub authenticates
 to them (see "Open questions" below).
 
-### 3. Integrations (Settings → Integrations)
+### 3. Integrations (`/integrations`)
 
-The Integrations table is static. Real version:
+**Connect/disconnect is built.** The `/integrations` page lists each client and
+toggles connections, persisted in `client_integrations` with a status
+(connected / needs reconnect / failing). The catalogue of services is in
+`src/lib/integrations/catalogue.ts`.
 
-- Workspace connections (Slack, Google Drive, CreatorLab, accounting) set up once
-  by an Admin.
+What's left is the **real OAuth**: today a toggle just writes the status row.
+Replace `setIntegrationAction` with a real connect flow —
+
 - Account connections (a client's ad accounts) approved by the client via a
   short-lived link, so no one at Campfire handles their password.
-- Store tokens encrypted, refresh them, and surface state: connected, needs
-  reconnect, failing.
+- Store tokens encrypted, refresh them, keep surfacing the same three states.
 
 ### 4. API keys and the Hub API
 
-The API keys table is static. Real version: create keys in Settings, show the
-full key once, store only a hash, keep a prefix to tell keys apart, record last
-used, allow revoke. A key inherits its owner's permissions. Build the REST
-endpoints listed on the **Developers** page (`/developers`) over the same actions
-the website uses.
+**Key management is built.** Settings → API keys creates a key (the full
+`cfh_live_…` is shown once, only a SHA-256 hash is stored, a prefix is kept to
+tell keys apart), lists keys, and revokes them. RLS gates it on `api.keys`.
+
+What's left is the **API itself**: build the REST endpoints listed on the
+**Developers** page (`/developers`) over the same server actions the website
+uses, and a middleware that hashes the incoming bearer token, looks it up in
+`api_keys`, loads the owner's permissions, and stamps `last_used_at`. A key must
+never do more than its owner.
 
 ### 5. MCP server
 
@@ -164,12 +176,40 @@ place so the live engine slots in without changing callers.
   method signatures, set the two env vars. A "Knowledge Engine" integration is
   already in the catalogue, so it shows in Settings → Integrations.
 
+### 7. Legal documents (`/legal`, built)
+
+An admin area where Alex drafts, edits and publishes the platform's legal
+documents. `legal_documents` holds slug, title, markdown body, status, version
+and a "last updated" stamp (`updated_at` + `updated_by`). Five drafts are seeded
+(Terms, Privacy, Cookies, DPA, Acceptable Use) so he starts from a shape, not a
+blank page.
+
+- `/legal` (admin, `accounts.manage`): a card per document — edit the title and
+  body, set an effective date, **Save draft**, then **Publish**. Drafts stay
+  internal; publishing puts the document on its public page.
+- `/legal/[slug]` (public): the published version, rendered through a small,
+  injection-safe markdown subset (headings, bold, blockquote, paragraphs).
+- Still to build: **acceptance tracking** (who accepted which version, when).
+
+### 8. Invitations and data retention (Settings, built)
+
+- **Invitations**: Settings → Invitations invites a work email with a role,
+  optionally scoped to one client account; lists and revokes pending ones. Rows
+  land in `invitations`. The only missing piece is the **outbound email** (§ none
+  yet) and the sign-up-code flow that consumes the invite token.
+- **Data export**: Settings → Data & retention exports one account's data as JSON
+  (`exportAccountData`).
+- **Erasure**: archiving ends access at once; `purge_archived()` hard-deletes
+  archived accounts and people after 30 days. It is `service_role`-only — **wire
+  a daily job** to call it. See `docs/compliance.md` for the policy and the one
+  carve-out (invoices / tax retention) to confirm with counsel.
+
 ## Feature toggles
 
-`src/lib/demo/data.ts` `FEATURES` is a stand-in. Real version: a table of
-features switched on/off per account, with a default for new accounts. A
-switched-off feature should leave that account's sidebar **and** have its API
-routes refuse requests, not just be hidden.
+`src/lib/demo/data.ts` `FEATURES` is a stand-in, and the switches on Settings are
+presentational. Real version: a table of features switched on/off per account,
+with a default for new accounts. A switched-off feature should leave that
+account's sidebar **and** have its API routes refuse requests, not just be hidden.
 
 ## Swapping the backend (off Supabase)
 
@@ -263,13 +303,14 @@ From the plan, still unanswered:
 ## Compliance and data protection
 
 `docs/compliance.md` sets out Hub's data-protection posture: what it already does
-well (RLS isolation, audit log, data minimisation), and the obligations and
-decisions for GDPR, UK GDPR, CCPA/CPRA and cookies. Two things to flag early: the
-**right to erasure** sits in tension with the "archive, don't delete" rule and
-needs its own path, and the demo currently processes data across regions
-(database in London, Netlify functions in Ohio) until hosting moves to Vercel in
-London. The binding documents (Terms, Privacy, DPA, Cookie Policy) must be
-drafted or reviewed by a lawyer; **Alex signs each off**.
+well (RLS isolation, audit log, data minimisation, data export, and 30-day
+erasure of archived data via `purge_archived()`), and the obligations still open
+for GDPR, UK GDPR, CCPA/CPRA and cookies. One thing to flag early: the demo
+currently processes data across regions (database in London, Netlify functions in
+Ohio) until hosting moves to Vercel in London. The binding documents (Terms,
+Privacy, DPA, Cookie Policy) are seeded as **drafts in `/legal`** for Alex to
+edit and publish, but the substance must be drafted or reviewed by a lawyer;
+**Alex signs each off** before publishing.
 
 ## Picking it up: a short checklist
 

@@ -43,12 +43,12 @@ These are real, and worth stating in the eventual security/trust page:
 | # | Obligation | Decision / work needed |
 | --- | --- | --- |
 | 1 | Privacy notice & lawful basis | Write a Privacy Policy; state lawful basis per purpose. |
-| 2 | Right of access & portability | Build a per-subject data export (JSON) — a server action that gathers the subject's RLS-scoped rows. Seam is easy; the policy around it isn't. |
-| 3 | **Right to erasure** | **Conflicts with "archive, don't delete" (CLAUDE.md rule 5).** Archive ends *access* but keeps the data. An erasure request needs a hard-delete or anonymise path, with lawful retention exceptions (e.g. invoices for tax). Decide the policy, then build a distinct erasure route — don't quietly weaken the archive rule. |
+| 2 | Right of access & portability | **Built.** Settings → Data & retention exports one account's data as JSON (`exportAccountData`, gated on `accounts.manage`). The policy around who may request and how to verify them is still Alex's to set. |
+| 3 | **Right to erasure** | **Decided + built.** Archiving ends access at once; `purge_archived()` then hard-deletes archived accounts and people **30 days later**, with a JSON export available first. One carve-out to confirm with counsel: invoices and other records with a legal retention period (tax) may need to outlive the 30 days — if so, exclude them from the purge rather than weakening it. |
 | 4 | Cookies & consent (ePrivacy/CPRA) | Confirm Hub uses only essential session cookies. If any analytics/non-essential cookie is added, a consent banner + a consent log are required. |
 | 5 | **International transfers** | **Finding:** the database is in London (Supabase `eu-west-2`) but Netlify's functions run in **Ohio (`us-east-2`)** — an EU/UK→US transfer in processing. GDPR transfer rules (SCCs / adequacy) apply. Moving hosting to **Vercel in London** (already pending) largely removes this. Flag until then. |
 | 6 | Sub-processor DPAs & list | Sign DPAs with Supabase, the host, Google, CreatorLab, the Knowledge Engine; publish a sub-processor list. |
-| 7 | Retention schedule | Define retention per data type; add a retention/erasure job alongside `archived_at`. |
+| 7 | Retention schedule | **Partly built.** `purge_archived(interval)` deletes archived data past a cut-off (default 30 days) and is `service_role`-only. Still to do: **schedule it** (a daily cron / Supabase scheduled function calling `purge_archived()`), and confirm the per-type schedule, including the invoice carve-out in row 3. |
 | 8 | Breach process | Document the 72-hour notification path (who, how). The audit log aids detection. |
 | 9 | Client DPA | A Campfire↔client data-processing agreement. Campfire's current **Template Contract Agreement** is a client-services contract (good tone/entity template), **not** a DPA or a platform ToS — those are separate instruments. |
 | 10 | CCPA/CPRA specifics | Confirm Hub does not "sell/share" data (it shouldn't), add the required disclosures and a consumer-request route. |
@@ -61,15 +61,23 @@ client-facing **DPA**, **sub-processor list**, **Acceptable Use**. Base the tone
 and the Campfire entity details on the existing contract template; the substance
 is counsel's.
 
-## Engineering seams to build (once the above is decided)
+## Engineering seams — what's built, what's left
 
-- **Legal pages** under a public route group, versioned, with acceptance tracked
-  per user (who accepted which version, when) — mirrors the audit-log pattern.
-- **Data export** action (right of access / portability).
-- **Erasure / anonymise** path, separate from archive, with retention rules.
+Built this round:
+
+- **Legal documents**: `legal_documents` table + the `/legal` admin area. Alex
+  drafts, edits and publishes Terms, Privacy, Cookies, DPA and Acceptable Use;
+  published versions render at `/legal/<slug>`. Each carries a version and a
+  "last updated" stamp. Five drafts are seeded, ready for his words.
+- **Data export** (`exportAccountData`) in Settings → Data & retention.
+- **Erasure / retention**: `purge_archived()` hard-deletes archived data after
+  30 days; archive still ends access immediately.
+
+Still to build (small, once the policy is set):
+
+- **Acceptance tracking** — record who accepted which legal version and when
+  (mirrors the audit-log pattern). The versioning is in place; the capture isn't.
+- **Schedule the purge** — a daily job calling `purge_archived()`.
 - **Consent log** table + cookie banner, only if a non-essential cookie lands.
-- **Retention job** that acts on `archived_at` + the schedule.
 
-None of these is built yet. They're small to build once the policy is set — the
-blocker is the decisions and the legal text, not the code. Start them only after
-Alex and counsel have signed off the posture above.
+The blocker for the rest is the decisions and the legal text, not the code.
