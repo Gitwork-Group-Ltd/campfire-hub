@@ -1,17 +1,8 @@
 import { Suspense } from "react";
-import { PageSkeleton,
-  BrandBar,
-  Button,
-  FilterChips,
-  HeroHeader,
-  Rows,
-  RowItem,
-  StatTile,
-  StatTiles,
-  StatusBadge,
-} from "@/components/hub/ui";
+import { PageSkeleton, BrandBar, Button, HeroHeader, StatTile, StatTiles } from "@/components/hub/ui";
+import { WorkBoard } from "@/components/hub/work-board";
 import { requirePage } from "@/lib/auth/guard";
-import { BRANDS, DELIVERABLES, brandName } from "@/lib/demo/data";
+import { BRANDS, DELIVERABLES } from "@/lib/demo/data";
 
 export default function Page() {
   return (
@@ -45,32 +36,7 @@ async function Section() {
         <StatTile label="Delivered in Dec" value={String(delivered + 11)} note="+3 vs last month" tone="ok" />
       </StatTiles>
 
-      <FilterChips
-        items={[
-          { label: "All", count: DELIVERABLES.length, active: true },
-          { label: "Overdue", count: overdue },
-          { label: "In review", count: inReview },
-          { label: "On track", count: by("On track") },
-          { label: "Delivered", count: delivered },
-        ]}
-      />
-
-      <Rows>
-        {DELIVERABLES.map((d, i) => (
-          <RowItem
-            key={d.id}
-            index={String(i + 1).padStart(2, "0")}
-            title={d.title}
-            sub={`${brandName(d.brand)} · ${d.channel} · ${d.stage} · ${d.owner}`}
-            end={
-              <>
-                <span className="hub-cell-sub">{d.due}</span>
-                <StatusBadge label={d.status.label} tone={d.status.tone} />
-              </>
-            }
-          />
-        ))}
-      </Rows>
+      <WorkBoard items={DELIVERABLES} />
 
       <p className="hub-cell-sub">Source: Campfire Hub, as of Thu 17 Dec 10:22. Finished work stays for 90 days.</p>
     </div>
