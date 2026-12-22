@@ -2779,6 +2779,83 @@ textarea.hub-input {
   text-overflow: ellipsis;
 }
 
+/* Hover/focus preview of a calendar post (Wella OS04). The thumbnail is
+   decorative demo art; the real app shows the asset image. */
+.hub-cal-post:hover {
+  overflow: visible;
+  z-index: 20;
+}
+
+.hub-cal-preview {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--cf-space-2));
+  z-index: 20;
+  width: 232px;
+  max-width: 64vw;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-2);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-surface-dark);
+  border: 1px solid var(--cf-border-on-dark);
+  box-shadow: var(--cf-shadow-float);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--cf-motion-fast) var(--cf-ease),
+    transform var(--cf-motion-fast) var(--cf-ease);
+  pointer-events: none;
+}
+
+.hub-cal-post:hover .hub-cal-preview,
+.hub-cal-post:focus-within .hub-cal-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hub-cal-thumb {
+  height: 92px;
+  border-radius: var(--cf-radius-sm);
+  background: linear-gradient(135deg, var(--cf-orange), var(--cf-surface-dark-2));
+  display: flex;
+  align-items: flex-end;
+  padding: var(--cf-space-2);
+}
+
+.hub-cal-thumb-plat {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cf-on-dark);
+  background: color-mix(in srgb, var(--cf-ink) 72%, transparent);
+  padding: 2px var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+}
+
+.hub-cal-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-1);
+  align-items: flex-start;
+}
+
+.hub-cal-preview-cap {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cf-on-dark);
+}
+
+.hub-cal-preview-meta {
+  font-size: 11px;
+  color: var(--cf-on-dark-muted);
+}
+
 .hub-cal-legend {
   display: flex;
   flex-wrap: wrap;

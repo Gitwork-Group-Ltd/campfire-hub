@@ -107,6 +107,23 @@ async function Section() {
                         <span className="hub-cal-post-meta">
                           {brandName(p.brand)} · {p.platform}
                         </span>
+                        {/* Hover preview (OS04): a quick look at the post. The
+                            thumbnail is decorative demo art; the real app shows
+                            the asset. All text here is already in the cell. */}
+                        <div className="hub-cal-preview" aria-hidden="true">
+                          <div
+                            className={"hub-cal-thumb plat-" + p.platform.toLowerCase()}
+                          >
+                            <span className="hub-cal-thumb-plat">{p.platform}</span>
+                          </div>
+                          <div className="hub-cal-preview-body">
+                            <span className="hub-cal-preview-cap">{p.caption}</span>
+                            <span className="hub-cal-preview-meta">
+                              {brandName(p.brand)} · {p.time}
+                            </span>
+                            <StatusBadge label={p.status.label} tone={p.status.tone} />
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
