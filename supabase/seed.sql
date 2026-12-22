@@ -106,3 +106,66 @@ insert into public.client_integrations (account_id, integration_key, status, las
   ('00000000-0000-4000-b000-0000000000d2', 'meta',       'connected', now() - interval '1 hour'),
   ('00000000-0000-4000-b000-0000000000d2', 'gdrive',     'connected', now() - interval '5 days'),
   ('00000000-0000-4000-b000-0000000000d2', 'stripe',     'error',     now() - interval '3 days');
+
+-- ---------------------------------------------------------------------------
+-- Feature-domain demo data (brands, delivery, campaigns, calendar, reports,
+-- approvals, invoices, scope, contacts). Two accounts so client isolation is
+-- provable: Wella One (rich) and L'Oréal (lean). All invented.
+-- ---------------------------------------------------------------------------
+
+insert into public.brands (id, account_id, slug, name, lead) values
+  ('00000000-0000-4000-c000-000000000001', '00000000-0000-4000-b000-0000000000d1', 'wella',        'Wella Professionals', 'Priya Nair'),
+  ('00000000-0000-4000-c000-000000000002', '00000000-0000-4000-b000-0000000000d1', 'harbour',      'Harbour & Hale',      'Tom Fisher'),
+  ('00000000-0000-4000-c000-000000000003', '00000000-0000-4000-b000-0000000000d1', 'ode',          'Ode Studio',          'Jess Okoro'),
+  ('00000000-0000-4000-c000-0000000000d1', '00000000-0000-4000-b000-0000000000d2', 'loreal-paris', 'L''Oréal Paris',      'Amir Manager');
+
+insert into public.deliverables (account_id, brand_id, title, owner, channel, stage, due_date, status) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Ultimate Repair — creator reels (×4)', 'Jess Okoro', 'Instagram', 'Edit',  date '2026-12-18', 'in_review'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'F1 Academy takeover — hero film',      'Marco Silva','YouTube',   'Edit',  date '2026-12-19', 'due_soon'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Ultimate Color glaze — salon tutorial','Aisha Bello','TikTok',    'Shoot', date '2026-12-22', 'on_track'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000002', 'Gifting reel — 3× cutdowns',           'Marco Silva','Instagram', 'Review',date '2026-12-19', 'in_review'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000003', 'Always-on static pack',                'Tom Fisher', 'Instagram', 'Live',  null,              'delivered'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'Elvive — hero film',                   'Amir Manager','YouTube',  'Edit',  date '2026-12-20', 'on_track');
+
+insert into public.campaigns (account_id, brand_id, name, window_label, status, delivered_count, total_count) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Make It Strong',             'Nov – Jan', 'live',     11, 16),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Ultimate Color — 10 Weeks',  'Dec – Feb', 'live',      5, 12),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'F1 Academy Takeover',        'Dec',       'in_build',  2,  9),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000002', 'Gifting Edit',               'Dec',       'live',      6,  8),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'Elvive Relaunch',            'Jan',       'in_build',  1, 10);
+
+insert into public.content_posts (account_id, brand_id, scheduled_at, platform, caption, status) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', timestamptz '2026-12-01 09:00+00', 'Instagram', 'Ultimate Repair — the 90-second rescue', 'published'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', timestamptz '2026-12-17 17:00+00', 'Instagram', 'SS27 backstage — the undone wave',       'scheduled'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', timestamptz '2026-12-19 09:00+00', 'TikTok',    'Ask for Wella: find your shade',         'needs_approval'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', timestamptz '2026-12-18 10:00+00', 'Instagram', 'Elvive teaser',                          'scheduled');
+
+insert into public.reports (account_id, brand_id, period_label, reach, engagement, delta_pct, status) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'November 2026', 2100000, 168000,  26, 'published'),
+  ('00000000-0000-4000-b000-0000000000d1', null,                                   'December 2026', null,    null,   null, 'in_progress'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'November 2026', 1500000, 110000,  12, 'published');
+
+insert into public.approvals (account_id, brand_id, item, kind, waiting_on, status) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Ultimate Repair — creator reel v2', 'Campaign asset', 'Elena Marsh', 'waiting'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'F1 Academy — hero film v3',         'Campaign asset', 'Ravi Shah',   'changes_requested'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'Elvive — hero film v1',             'Campaign asset', 'Claire Dubois','waiting');
+
+insert into public.invoices (account_id, brand_id, number, period, amount_pence, due_date, status) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'CF-2041', 'December retainer',            2400000, date '2026-12-31', 'sent'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'CF-2039', 'Campaign — Make It Strong',    1650000, date '2027-01-02', 'sent'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'CF-2050', 'December retainer',            1800000, date '2026-12-31', 'sent');
+
+insert into public.scope_lines (account_id, brand_id, sold, delivered) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 16, 10.5),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000002',  8,  6),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000003',  4,  4),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 12,  3);
+
+insert into public.client_contacts (account_id, brand_id, name, role, access, last_active_at) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Elena Marsh', 'Brand director, UK',        'approver', now() - interval '2 hours'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-c000-000000000001', 'Ravi Shah',   'Social & influencer lead',  'approver', now() - interval '5 hours'),
+  ('00000000-0000-4000-b000-0000000000d2', '00000000-0000-4000-c000-0000000000d1', 'Claire Dubois','Brand manager',            'approver', now() - interval '1 day');
+
+insert into public.audit_log (account_id, actor_id, actor_email, action, target) values
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d2', 'demo-staff@example.com', 'approval.requested', 'Ultimate Repair — creator reel v2'),
+  ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d3', 'demo-wella@example.com', 'approval.changes_requested', 'F1 Academy — hero film v3');
