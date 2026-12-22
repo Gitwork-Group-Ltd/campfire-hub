@@ -44,12 +44,13 @@ columns are fixed; do not set your own grid gaps.
 
 | Component | Use it for |
 | --- | --- |
-| `DataTable` + `rowCells` | Every **columnar** table. One style; `rowCells(...)` builds a row's cells. |
+| `DataTable` + `rowCells` | Every **columnar** table. One style; `rowCells(...)` builds a row's cells. Reflows to one card per row on phones (first cell as the heading), so no table runs off the side. |
 | `Rows` + `RowItem` | Every **flat list** (invoices, people, approvals). `RowItem` takes `title`, `sub`, an optional leading `index`, and a right-hand `end` cluster. One padding and alignment everywhere. |
 | `Meter` | A single horizontal progress bar. A meter sitting in a `RowItem` `end` uses `hub-meter-cell is-row`. |
 | `StackedBar` | A multi-segment bar with an optional marker. |
 | `Timeline` | A horizontal step/stage track. |
-| `BrandBar` / `FilterChips` | A row of brand pills / filter chips. |
+| `BrandBar` / `FilterChips` | A row of brand pills / filter chips, **display only**. |
+| `BrandFilter` | An **interactive** filter-chip row (client, controlled): `options` (`{ value, label, count? }`), `active`, `onChange`, `label`. Buttons with `aria-pressed`; counts show when given. Use it to slice a list in place, as Work, Campaigns, Community, Creators and the social calendar do. |
 
 ## Forms
 
