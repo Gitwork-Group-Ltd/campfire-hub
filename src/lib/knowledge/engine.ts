@@ -97,11 +97,11 @@ export function getKnowledgeEngine(): KnowledgeEngine {
  * Send `account_id` on every request so the engine can enforce its own scope as
  * a second line, the way the database's RLS backs up the app's checks.
  */
-function createKnowledgeEngine(_cfg: KnowledgeConfig): KnowledgeEngine {
+function createKnowledgeEngine(cfg: KnowledgeConfig): KnowledgeEngine {
   const notBuilt = (): never => {
     throw new Error(
-      "Knowledge Engine client is configured but not implemented yet. Fill in " +
-        "createKnowledgeEngine() in src/lib/knowledge/engine.ts.",
+      `Knowledge Engine (${cfg.baseUrl}) is configured but its client isn't built yet. ` +
+        "Fill in createKnowledgeEngine() in src/lib/knowledge/engine.ts.",
     );
   };
   return { search: notBuilt, health: notBuilt };

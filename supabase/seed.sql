@@ -169,3 +169,36 @@ insert into public.client_contacts (account_id, brand_id, name, role, access, la
 insert into public.audit_log (account_id, actor_id, actor_email, action, target) values
   ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d2', 'demo-staff@example.com', 'approval.requested', 'Ultimate Repair — creator reel v2'),
   ('00000000-0000-4000-b000-0000000000d1', '00000000-0000-4000-a000-0000000000d3', 'demo-wella@example.com', 'approval.changes_requested', 'F1 Academy — hero film v3');
+
+-- ---------------------------------------------------------------------------
+-- Legal documents: DRAFT templates for Alex to edit and publish. Placeholder
+-- content only — the [bracketed] parts need real values and a lawyer's review.
+-- Nothing here is published; the public legal pages stay empty until Alex says so.
+-- ---------------------------------------------------------------------------
+insert into public.legal_documents (slug, title, body, status, version, updated_by) values
+  ('terms', 'Terms of Service',
+   E'# Terms of Service\n\n> DRAFT — not yet published. Pending legal review and Alex''s sign-off.\n\n**Last updated:** [date]\n\nThese terms govern use of Campfire Hub ("the Service"), operated by [Campfire legal entity], [address].\n\n## 1. Who may use the Service\nThe Service is invite-only, for Campfire staff and its clients. Accounts are personal and must not be shared.\n\n## 2. Acceptable use\n[Summarise, or cross-reference the Acceptable Use policy.]\n\n## 3. Client data and confidentiality\nEach client''s data is walled off from every other client. [State ownership, confidentiality and the Data Processing Agreement.]\n\n## 4. Availability, liability and termination\n[Service levels, limitation of liability, how access ends.]\n\n## 5. Governing law\n[Jurisdiction.]\n\n_Contact: [email]._',
+   'draft', 1, '00000000-0000-4000-a000-0000000000d1'),
+  ('privacy', 'Privacy Policy',
+   E'# Privacy Policy\n\n> DRAFT — not yet published. Pending legal review and Alex''s sign-off.\n\n**Last updated:** [date]\n\n[Campfire legal entity] is the controller for personal data in Campfire Hub.\n\n## What we collect\nName, work email, and in-app activity needed to run the Service. Sign-in is a one-time code; we store no passwords.\n\n## Why, and our lawful basis\n[Purpose and lawful basis per GDPR / UK GDPR.]\n\n## Your rights\nAccess, rectification, erasure, portability and objection. Archived data is deleted after 30 days; you can request an export first. [How to exercise rights.]\n\n## Sharing and sub-processors\nWe use [Supabase, hosting, email]. See the sub-processor list. We do not sell or share personal data for advertising.\n\n## International transfers\n[Where data is processed, and the safeguards.]\n\n## California (CCPA/CPRA)\n[Consumer rights and how to exercise them.]\n\n_Contact: [privacy email]._',
+   'draft', 1, '00000000-0000-4000-a000-0000000000d1'),
+  ('cookies', 'Cookie Policy',
+   E'# Cookie Policy\n\n> DRAFT — not yet published. Pending legal review and Alex''s sign-off.\n\n**Last updated:** [date]\n\nCampfire Hub uses only the cookies it needs to keep you signed in and secure. [Confirm: strictly necessary only.]\n\n## Essential cookies\nSession and security cookies. These cannot be turned off without breaking sign-in.\n\n## Analytics / non-essential\n[None today. If any are added, list them here and add a consent banner.]',
+   'draft', 1, '00000000-0000-4000-a000-0000000000d1'),
+  ('dpa', 'Data Processing Agreement',
+   E'# Data Processing Agreement\n\n> DRAFT — not yet published. Pending legal review and Alex''s sign-off.\n\n**Last updated:** [date]\n\nThis DPA forms part of the agreement between [Campfire legal entity] ("Processor") and the Client ("Controller") for personal data processed in Campfire Hub.\n\n## Subject matter and duration\n[Scope, duration.]\n\n## Nature and purpose\nHosting and processing the Client''s campaign, approval and contact data within the Service.\n\n## Security measures\nRow-level isolation per client, access control at every layer, an audit log, and 30-day deletion of archived data.\n\n## Sub-processors\n[List and the Client''s right to object.]\n\n## International transfers and sub-processor terms\n[SCCs / safeguards.]',
+   'draft', 1, '00000000-0000-4000-a000-0000000000d1'),
+  ('acceptable-use', 'Acceptable Use Policy',
+   E'# Acceptable Use Policy\n\n> DRAFT — not yet published. Pending legal review and Alex''s sign-off.\n\n**Last updated:** [date]\n\nDon''t use Campfire Hub to break the law, access another client''s data, share your account, or disrupt the Service. [Expand as needed.]',
+   'draft', 1, '00000000-0000-4000-a000-0000000000d1');
+
+-- API keys: demo rows (hashes are placeholders — real keys store a strong hash).
+insert into public.api_keys (name, prefix, token_hash, status, created_by, last_used_at) values
+  ('Scoro sync',       'cfh_live_9f2', 'demo-not-a-real-hash-1', 'active',  '00000000-0000-4000-a000-0000000000d1', now() - interval '2 minutes'),
+  ('Reporting export', 'cfh_live_4ab', 'demo-not-a-real-hash-2', 'active',  '00000000-0000-4000-a000-0000000000d1', now() - interval '1 day'),
+  ('Old Zapier hook',  'cfh_live_71c', 'demo-not-a-real-hash-3', 'revoked', '00000000-0000-4000-a000-0000000000d1', now() - interval '41 days');
+
+-- Invitations: one staff, one client-scoped, both pending.
+insert into public.invitations (email, role_id, account_id, status, invited_by) values
+  ('new.starter@campfire.example', 'team_member', null,                                   'pending', '00000000-0000-4000-a000-0000000000d1'),
+  ('brand.contact@wella.example',  'client_user', '00000000-0000-4000-b000-0000000000d1', 'pending', '00000000-0000-4000-a000-0000000000d1');

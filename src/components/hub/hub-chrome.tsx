@@ -16,6 +16,7 @@ import {
   Menu,
   Plug,
   Receipt,
+  Scale,
   Settings,
   Share2,
   Target,
@@ -208,5 +209,6 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/clients": Building2,
   "/integrations": Plug,
   "/hook-book": Clapperboard,
+  "/legal": Scale,
   "/settings": Settings,
 };

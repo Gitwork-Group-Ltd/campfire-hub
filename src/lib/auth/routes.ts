@@ -54,6 +54,7 @@ export const ROUTES = {
   "/clients/theme": { rule: { access: "permission", permission: "accounts.manage" } },
   "/integrations": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Integrations" } },
   "/hook-book": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Hook Book", soon: true } },
+  "/legal": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Legal" } },
   "/settings": { rule: { access: "permission", permission: "integrations.manage" } },
   "/developers": { rule: { access: "permission", permission: "api.keys" } },
   // The living component catalogue. Internal: same gate as Settings.
@@ -62,6 +63,7 @@ export const ROUTES = {
   // Pages — reachable, but not shown in the top nav.
   "/sign-in": { rule: { access: "public" } },
   "/no-access": { rule: { access: "public" } },
+  "/legal/[slug]": { rule: { access: "public" } },
   "/accounts": { rule: { access: "permission", permission: "accounts.view" } },
   "/accounts/[accountId]": { rule: { access: "permission", permission: "accounts.view" } },
 

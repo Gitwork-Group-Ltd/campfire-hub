@@ -2831,7 +2831,9 @@ textarea.hub-input {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--cf-on-dark);
+  /* The chip sits on the coloured thumbnail in both modes, so it stays a dark
+     pill with light text — --cf-paper, which does not flip with the theme. */
+  color: var(--cf-paper);
   background: color-mix(in srgb, var(--cf-ink) 72%, transparent);
   padding: 2px var(--cf-space-2);
   border-radius: var(--cf-radius-pill);
@@ -3320,4 +3322,133 @@ textarea.hub-input {
   opacity: 0.55;
   cursor: default;
   pointer-events: none;
+}
+
+/* --- Legal documents: admin editor --------------------------------------- */
+.legal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+.legal-doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+.legal-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cf-space-4);
+  flex-wrap: wrap;
+}
+.legal-doc-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+.legal-doc-title {
+  margin: 0;
+  font-family: var(--cf-font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cf-ink);
+}
+.legal-doc-updated {
+  font-size: 13px;
+  color: var(--cf-ink-muted);
+}
+.legal-doc .hub-input {
+  font-family: var(--cf-font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.legal-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cf-space-3);
+  align-items: center;
+}
+.legal-doc-msg {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.legal-doc-msg.is-ok {
+  color: var(--cf-status-ok);
+}
+.legal-doc-msg.is-bad {
+  color: var(--cf-status-bad);
+}
+.legal-doc-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cf-ink-muted);
+}
+
+/* --- Legal documents: public page ---------------------------------------- */
+.legal-public {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--cf-space-8) var(--cf-space-6);
+  color: var(--cf-ink);
+}
+.legal-public-masthead {
+  padding-bottom: var(--cf-space-5);
+  margin-bottom: var(--cf-space-6);
+  border-bottom: 1px solid var(--cf-border);
+}
+.legal-public-brand {
+  font-weight: 600;
+  color: var(--cf-ink);
+  text-decoration: none;
+}
+.legal-public-wordmark {
+  color: var(--cf-orange);
+}
+.legal-public-meta {
+  margin: var(--cf-space-2) 0 0;
+  font-size: 13px;
+  color: var(--cf-ink-muted);
+}
+.legal-public-body h1 {
+  font-family: var(--cf-font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0 0 var(--cf-space-5);
+  color: var(--cf-ink);
+}
+.legal-public-body h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: var(--cf-space-6) 0 var(--cf-space-3);
+  color: var(--cf-ink);
+}
+.legal-public-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: var(--cf-space-5) 0 var(--cf-space-2);
+  color: var(--cf-ink);
+}
+.legal-public-body p {
+  margin: 0 0 var(--cf-space-4);
+  line-height: 1.65;
+  color: var(--cf-ink-secondary);
+}
+.legal-public-body blockquote {
+  margin: 0 0 var(--cf-space-4);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  border-left: 3px solid var(--cf-orange);
+  background: var(--cf-surface-dark-2);
+  border-radius: var(--cf-radius-sm);
+  color: var(--cf-ink-secondary);
+  font-size: 14px;
+}
+.legal-public-empty {
+  text-align: center;
+  padding: var(--cf-space-8) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+  align-items: center;
 }
