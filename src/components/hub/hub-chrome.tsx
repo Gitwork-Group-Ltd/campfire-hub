@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Contact,
   Home,
+  Images,
   LayoutGrid,
   LogOut,
   type LucideIcon,
@@ -38,7 +39,7 @@ import { DemoSwitcher } from "./demo-switcher";
  * the account block and the demo persona switcher sit together at the BOTTOM.
  */
 
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; soon?: boolean };
 export type ChromeUser = { name: string; sub: string; initials: string };
 export type ChromeBrand = { name: string; nameMuted?: string | null; sub: string; mark: string };
 export type DemoControls = {
@@ -97,6 +98,7 @@ export function HubChrome({
               <Icon size={18} strokeWidth={1.8} />
             </span>
             <span>{item.label}</span>
+            {item.soon ? <span className="hub-nav-soon">Soon</span> : null}
           </Link>
         );
       })}
@@ -205,5 +207,6 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/tools": LayoutGrid,
   "/clients": Building2,
   "/integrations": Plug,
+  "/look-book": Images,
   "/settings": Settings,
 };

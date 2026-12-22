@@ -20,7 +20,8 @@ export function navFor(
     .filter(([id, entry]) => "nav" in entry && !id.includes("[") && authorize(id, "GET", state).ok)
     .map(([id, entry]) => {
       const feature = featureForRoute(id);
-      const label = feature ? labelForFeature(config, feature) : (entry as { nav: NavItem }).nav.label;
-      return { href: id, label };
+      const nav = (entry as { nav: NavItem }).nav;
+      const label = feature ? labelForFeature(config, feature) : nav.label;
+      return { href: id, label, soon: nav.soon };
     });
 }

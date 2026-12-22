@@ -45,7 +45,7 @@ export async function ChromeServer() {
     <>
       <ClientTheme />
       <HubChrome
-        items={items.map((i) => ({ href: i.href, label: i.label }))}
+        items={items.map((i) => ({ href: i.href, label: i.label, soon: i.soon }))}
         brand={brand}
         demo={demo}
         demoMode={demoMode}

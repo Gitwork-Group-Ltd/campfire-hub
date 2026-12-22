@@ -695,6 +695,37 @@ a {
   height: 18px;
 }
 
+/* "Soon" tag on a nav item that is announced but not built yet. */
+.hub-nav-soon {
+  margin-left: auto;
+  padding: 1px var(--cf-space-2);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-hover-overlay);
+  color: var(--cf-on-dark-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hub-nav a[aria-current="page"] .hub-nav-soon {
+  background: rgb(0 0 0 / 0.14);
+  color: inherit;
+}
+
+/* Coming-soon placeholder inside a Card. */
+.hub-coming { display: flex; align-items: center; gap: var(--cf-space-4); }
+.hub-coming-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-light-200);
+  border: 1px solid var(--cf-border-on-dark);
+  color: var(--cf-on-dark-secondary);
+}
+
 .hub-side-foot {
   margin-top: auto;
   display: flex;

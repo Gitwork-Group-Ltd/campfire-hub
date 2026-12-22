@@ -33,7 +33,7 @@ export type HttpMethod = (typeof HTTP_METHODS)[number];
 export type RouteEntry = RouteRule | { methods: Partial<Record<HttpMethod, RouteRule>> };
 
 /** Shown in the generated navigation. Products only: see "Clean sidebar rules" in the plan. */
-export type NavItem = { label: string };
+export type NavItem = { label: string; soon?: boolean };
 
 type Registry = Record<string, { rule: RouteEntry; nav?: NavItem }>;
 
@@ -53,6 +53,7 @@ export const ROUTES = {
   "/clients": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Clients" } },
   "/clients/theme": { rule: { access: "permission", permission: "accounts.manage" } },
   "/integrations": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Integrations" } },
+  "/look-book": { rule: { access: "permission", permission: "accounts.manage" }, nav: { label: "Look book", soon: true } },
   "/settings": { rule: { access: "permission", permission: "integrations.manage" } },
   "/developers": { rule: { access: "permission", permission: "api.keys" } },
   // The living component catalogue. Internal: same gate as Settings.
