@@ -3263,98 +3263,91 @@ button.hub-fchip:hover:not(.is-active) {
   background: var(--cf-surface-dark);
 }
 
-/* Top bar: a bold, full-width stepper and the close control. */
+/* Top bar: a slim, understated progress line. Only the current step is named. */
 .cw-top {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-5);
+  gap: var(--cf-space-6);
   padding: var(--cf-space-5) var(--cf-space-8);
   border-bottom: 1px solid var(--cf-border-on-dark);
 }
 
-.cw-steps {
-  flex: 1;
+.cw-top-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+  margin-right: auto;
+}
+
+.cw-top-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cf-on-dark-muted);
+}
+
+.cw-top-name {
+  font-family: var(--cf-font-serif);
+  font-size: 19px;
+  color: var(--cf-on-dark);
+}
+
+.cw-rail {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-3);
+  width: clamp(120px, 22vw, 220px);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.cw-step {
+.cw-rail-step {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-3);
   flex: 1;
 }
 
-.cw-step:not(:last-child)::after {
+.cw-rail-step:last-child {
+  flex: none;
+}
+
+.cw-rail-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-border);
+  transition: background var(--cf-motion) var(--cf-ease),
+    width var(--cf-motion) var(--cf-ease),
+    height var(--cf-motion) var(--cf-ease),
+    box-shadow var(--cf-motion) var(--cf-ease);
+}
+
+.cw-rail-step.is-done .cw-rail-dot,
+.cw-rail-step.is-current .cw-rail-dot {
+  background: var(--cf-orange);
+}
+
+.cw-rail-step.is-current .cw-rail-dot {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cf-orange) 20%, transparent);
+}
+
+.cw-rail-step:not(:last-child)::after {
   content: "";
   flex: 1;
   height: 2px;
-  margin-left: var(--cf-space-2);
+  margin: 0 var(--cf-space-2);
   border-radius: var(--cf-radius-pill);
   background: var(--cf-border);
   transition: background var(--cf-motion) var(--cf-ease);
 }
 
-.cw-step.is-done:not(:last-child)::after {
+.cw-rail-step.is-done:not(:last-child)::after {
   background: var(--cf-orange);
-}
-
-.cw-step-dot {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: var(--cf-radius-pill);
-  border: 1px solid var(--cf-border);
-  background: var(--cf-light-300);
-  color: var(--cf-ink-muted);
-  font-size: 14px;
-  font-weight: 700;
-  transition: background var(--cf-motion-fast) var(--cf-ease),
-    color var(--cf-motion-fast) var(--cf-ease),
-    border-color var(--cf-motion-fast) var(--cf-ease),
-    box-shadow var(--cf-motion-fast) var(--cf-ease);
-}
-
-.cw-step.is-current .cw-step-dot,
-.cw-step.is-done .cw-step-dot {
-  background: var(--cf-orange);
-  border-color: var(--cf-orange);
-  color: var(--cf-on-accent);
-}
-
-.cw-step.is-current .cw-step-dot {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cf-orange) 22%, transparent);
-}
-
-.cw-step-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.cw-step-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cf-on-dark-muted);
-}
-
-.cw-step-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--cf-on-dark-muted);
-  white-space: nowrap;
-}
-
-.cw-step.is-current .cw-step-label {
-  color: var(--cf-on-dark);
 }
 
 .cw-close {
@@ -3786,22 +3779,24 @@ button.hub-fchip:hover:not(.is-active) {
   color: var(--cf-status-bad);
 }
 
-/* Feature picker: bold, icon-led toggle cards that fill the stage. */
+/* Feature picker: minimal icon tiles. Icon above the label, a quiet accent
+ * ring and a small tick when on, no loud fill. */
 .cw-feats {
   align-self: center;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: var(--cf-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--cf-space-3);
   width: 100%;
 }
 
 .cw-feat {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--cf-space-4);
-  padding: var(--cf-space-5);
-  min-height: 92px;
+  padding: var(--cf-space-4);
+  min-height: 116px;
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-md);
   background: var(--cf-white);
@@ -3809,7 +3804,6 @@ button.hub-fchip:hover:not(.is-active) {
   text-align: left;
   cursor: pointer;
   transition: border-color var(--cf-motion-fast) var(--cf-ease),
-    background var(--cf-motion-fast) var(--cf-ease),
     transform var(--cf-motion-fast) var(--cf-ease-out),
     box-shadow var(--cf-motion-fast) var(--cf-ease);
 }
@@ -3822,15 +3816,14 @@ button.hub-fchip:hover:not(.is-active) {
 
 .cw-feat.is-on {
   border-color: var(--cf-orange);
-  background: color-mix(in srgb, var(--cf-orange) 8%, var(--cf-white));
   box-shadow: inset 0 0 0 1px var(--cf-orange);
 }
 
 .cw-feat-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: var(--cf-radius-sm);
   background: var(--cf-light-300);
@@ -3840,12 +3833,13 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 .cw-feat.is-on .cw-feat-icon {
-  background: var(--cf-orange);
-  color: var(--cf-on-accent);
+  background: color-mix(in srgb, var(--cf-orange) 14%, var(--cf-white));
+  color: var(--cf-orange-text);
 }
 
 .cw-feat-name {
-  font-size: 15px;
+  margin-top: auto;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -3856,13 +3850,9 @@ button.hub-fchip:hover:not(.is-active) {
   right: var(--cf-space-3);
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--cf-radius-pill);
-  background: var(--cf-orange);
-  color: var(--cf-on-accent);
+  color: var(--cf-orange-text);
   opacity: 0;
-  transform: scale(0.5);
+  transform: scale(0.6);
   transition: opacity var(--cf-motion-fast) var(--cf-ease),
     transform var(--cf-motion-fast) var(--cf-ease-out);
 }
@@ -4009,11 +3999,8 @@ button.hub-fchip:hover:not(.is-active) {
   .cw-title {
     font-size: 26px;
   }
-  .cw-step-text {
-    display: none;
-  }
-  .cw-step.is-current .cw-step-text {
-    display: flex;
+  .cw-top-name {
+    font-size: 17px;
   }
 }
 

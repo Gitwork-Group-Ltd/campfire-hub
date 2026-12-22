@@ -320,18 +320,18 @@ function ClientWizard({
   return (
     <div className="cw" style={accentVars(accent)}>
       <header className="cw-top">
-        <ol className="cw-steps" aria-label="Onboarding steps">
+        <div className="cw-top-meta">
+          <span className="cw-top-kicker">Step {step + 1} of {STEP_TITLES.length}</span>
+          <span className="cw-top-name">{STEP_TITLES[step]}</span>
+        </div>
+        <ol className="cw-rail" aria-label="Onboarding progress">
           {STEP_TITLES.map((t, i) => (
             <li
               key={t}
-              className={`cw-step${i === step ? " is-current" : ""}${i < step ? " is-done" : ""}`}
+              className={`cw-rail-step${i === step ? " is-current" : ""}${i < step ? " is-done" : ""}`}
               aria-current={i === step ? "step" : undefined}
             >
-              <span className="cw-step-dot">{i < step ? <Check size={15} strokeWidth={2.5} /> : i + 1}</span>
-              <span className="cw-step-text">
-                <span className="cw-step-kicker">Step {i + 1}</span>
-                <span className="cw-step-label">{t}</span>
-              </span>
+              <span className="cw-rail-dot" />
             </li>
           ))}
         </ol>
