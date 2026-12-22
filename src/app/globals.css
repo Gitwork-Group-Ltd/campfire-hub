@@ -3862,6 +3862,28 @@ button.hub-fchip:hover:not(.is-active) {
   transform: scale(1);
 }
 
+/* Features step shares the split layout: tiles on the left, live preview on
+ * the right. The tile grid scrolls within the column; the heading stays put. */
+.cw-split-feats .cw-screen-lead {
+  justify-content: flex-start;
+  gap: var(--cf-space-5);
+  overflow: hidden;
+}
+
+.cw-split-feats .cw-feats {
+  align-self: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cf-space-3);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--cf-space-1);
+}
+
+.cw-split-feats .cw-feat {
+  min-height: 104px;
+}
+
 .cw-sees {
   display: flex;
   align-items: center;

@@ -302,7 +302,6 @@ function ClientWizard({
 
   const ordered = (catalogue.map((c) => c.key) as FeatureKey[]).filter((k) => features.has(k));
   const seen = seenLabels(ordered);
-  const previewNav = seen.slice(0, 4);
   const managerName = staff.find((s) => s.userId === managerId)?.name;
 
   // Theme preview: real derivation, so the accessibility floor and on-accent
@@ -316,6 +315,41 @@ function ClientWizard({
   ];
 
   const lastStep = STEP_TITLES.length - 1;
+
+  // One live hub preview, shared by the Theme and Features steps. On Features
+  // the nav reflects the enabled products, so toggling a tile adds or removes a
+  // nav item in real time.
+  const navItems = seen.length > 0 ? seen.slice(0, 6) : ["Home", "Campaigns", "Reports"];
+  const hubPreview = (
+    <div className="cw-pv cw-pv-lg" style={previewVars} aria-hidden="true">
+      <div className="cw-pv-side">
+        <div className="cw-pv-brand">
+          <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
+          <span className="cw-pv-brandname">{name || "Brand"}</span>
+        </div>
+        <div className="cw-pv-nav">
+          {navItems.map((n, i) => (
+            <span key={n} className={`cf-animate-pop${i === 0 ? " is-active" : ""}`}>
+              {n}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="cw-pv-main">
+        <div className="cw-pv-row">
+          <span className="cw-pv-h">December campaign</span>
+          <span className="cw-pv-badge">Live</span>
+        </div>
+        <div className="cw-pv-meter">
+          <span style={{ width: "68%" }} />
+        </div>
+        <div className="cw-pv-actions">
+          <span className="cw-pv-btn">Approve</span>
+          <span className="cw-pv-link">View report</span>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="cw" style={accentVars(accent)}>
@@ -434,86 +468,44 @@ function ClientWizard({
                 })}
               </ul>
             </div>
-            <div className="cw-screen-aside">
-              <div className="cw-pv cw-pv-lg" style={previewVars} aria-hidden="true">
-                <div className="cw-pv-side">
-                  <div className="cw-pv-brand">
-                    <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
-                    <span className="cw-pv-brandname">{name || "Brand"}</span>
-                  </div>
-                  <div className="cw-pv-nav">
-                    {(previewNav.length ? previewNav : ["Home", "Campaigns", "Reports"]).map((n, i) => (
-                      <span key={n} className={i === 0 ? "is-active" : ""}>
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="cw-pv-main">
-                  <div className="cw-pv-row">
-                    <span className="cw-pv-h">December campaign</span>
-                    <span className="cw-pv-badge">Live</span>
-                  </div>
-                  <div className="cw-pv-meter">
-                    <span style={{ width: "68%" }} />
-                  </div>
-                  <div className="cw-pv-actions">
-                    <span className="cw-pv-btn">Approve</span>
-                    <span className="cw-pv-link">View report</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div className="cw-screen-aside">{hubPreview}</div>
           </section>
         ) : null}
 
         {step === 2 ? (
-          <section className="cw-screen cw-screen-features">
-            <div className="cw-screen-head">
+          <section className="cw-screen cw-screen-split cw-split-feats">
+            <div className="cw-screen-lead">
               <div>
                 <p className="cw-kicker">Features</p>
                 <h2 className="cw-title">What do they get?</h2>
               </div>
-              <p className="cw-lede">Turn on the products for this client. You can change this any time.</p>
-            </div>
-            {show("features") ? <p className="cw-fielderror">{show("features")}</p> : null}
-            <div className="cw-feats">
-              {catalogue.map((feature) => {
-                const on = features.has(feature.key);
-                const Icon = FEATURE_ICONS[feature.key] ?? LayoutGrid;
-                return (
-                  <button
-                    key={feature.key}
-                    type="button"
-                    className={`cw-feat${on ? " is-on" : ""}`}
-                    aria-pressed={on}
-                    onClick={() => toggle(feature.key)}
-                  >
-                    <span className="cw-feat-icon" aria-hidden="true">
-                      <Icon size={22} strokeWidth={1.75} />
-                    </span>
-                    <span className="cw-feat-name">{feature.label}</span>
-                    <span className="cw-feat-mark" aria-hidden="true">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="cw-sees">
-              <span className="hub-field-label">Client sees · {features.size} on</span>
-              <div className="hub-preview-chips">
-                {seen.length === 0 ? (
-                  <span className="hub-muted">Nothing yet. Turn on a feature.</span>
-                ) : (
-                  seen.map((labelText) => (
-                    <span key={labelText} className="hub-chip cw-minichip cf-animate-pop">
-                      {labelText}
-                    </span>
-                  ))
-                )}
+              <p className="cw-lede">Turn products on and off. The preview updates live.</p>
+              {show("features") ? <p className="cw-fielderror">{show("features")}</p> : null}
+              <div className="cw-feats">
+                {catalogue.map((feature) => {
+                  const on = features.has(feature.key);
+                  const Icon = FEATURE_ICONS[feature.key] ?? LayoutGrid;
+                  return (
+                    <button
+                      key={feature.key}
+                      type="button"
+                      className={`cw-feat${on ? " is-on" : ""}`}
+                      aria-pressed={on}
+                      onClick={() => toggle(feature.key)}
+                    >
+                      <span className="cw-feat-icon" aria-hidden="true">
+                        <Icon size={20} strokeWidth={1.75} />
+                      </span>
+                      <span className="cw-feat-name">{feature.label}</span>
+                      <span className="cw-feat-mark" aria-hidden="true">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
+            <div className="cw-screen-aside">{hubPreview}</div>
           </section>
         ) : null}
 
