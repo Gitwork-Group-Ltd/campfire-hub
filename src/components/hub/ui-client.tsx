@@ -118,8 +118,12 @@ export function Modal({
   open: boolean;
   onClose: () => void;
   title: string;
-  /** "lg" is the two-column width for forms; "md" for short dialogs. */
-  size?: "md" | "lg";
+  /**
+   * "md" for short dialogs, "lg" for two-column forms, "full" for an immersive
+   * near-full-screen takeover. "full" is chromeless: it drops the header bar, so
+   * the content owns the whole surface and provides its own close control.
+   */
+  size?: "md" | "lg" | "full";
   children: React.ReactNode;
 }) {
   // Close on Escape while open. Subscribing to a DOM event, not setting state in render.
@@ -133,21 +137,24 @@ export function Modal({
   }, [open, onClose]);
 
   if (!open) return null;
+  const full = size === "full";
   return (
-    <div className="hub-modal-overlay" onClick={onClose}>
+    <div className={`hub-modal-overlay${full ? " hub-modal-overlay-full" : ""}`} onClick={onClose}>
       <div
-        className={`hub-modal${size === "lg" ? " hub-modal-lg" : ""}`}
+        className={`hub-modal${size === "lg" ? " hub-modal-lg" : ""}${full ? " hub-modal-full" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="hub-modal-head">
-          <h2 className="hub-modal-title">{title}</h2>
-          <button type="button" className="hub-menu-btn" aria-label="Close" onClick={onClose}>
-            <X size={18} />
-          </button>
-        </div>
+        {full ? null : (
+          <div className="hub-modal-head">
+            <h2 className="hub-modal-title">{title}</h2>
+            <button type="button" className="hub-menu-btn" aria-label="Close" onClick={onClose}>
+              <X size={18} />
+            </button>
+          </div>
+        )}
         <div className="hub-modal-body">{children}</div>
       </div>
     </div>

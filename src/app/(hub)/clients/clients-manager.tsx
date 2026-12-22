@@ -1,14 +1,45 @@
 "use client";
 
 import {
+  BadgeCheck,
+  BarChart3,
   Check,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
+  Contact,
+  Home,
+  LayoutGrid,
+  Megaphone,
   Palette,
   Pencil,
   Plus,
+  Receipt,
+  Settings,
+  Share2,
+  Target,
+  Users,
+  UsersRound,
   UserCog,
+  X,
+  type LucideIcon,
 } from "lucide-react";
+
+const FEATURE_ICONS: Record<string, LucideIcon> = {
+  home: Home,
+  work: ClipboardList,
+  "organic-social": Share2,
+  campaigns: Megaphone,
+  creators: Users,
+  scope: Target,
+  reports: BarChart3,
+  team: UsersRound,
+  people: Contact,
+  approvers: BadgeCheck,
+  invoices: Receipt,
+  tools: LayoutGrid,
+  settings: Settings,
+};
 import { useRouter } from "next/navigation";
 import { type CSSProperties, useState, useTransition } from "react";
 import { Alert, Button, Field, Input, PageHeader, Select } from "@/components/hub/ui";
@@ -117,7 +148,7 @@ export function ClientsManager({
           open
           onClose={() => setWizard(null)}
           title={wizard.mode === "create" ? "New client" : (wizard.client.workspaceLabel ?? wizard.client.name)}
-          size="lg"
+          size="full"
         >
           <ClientWizard
             key={wizard.mode === "create" ? "new" : wizard.client.accountId}
@@ -271,6 +302,7 @@ function ClientWizard({
 
   const ordered = (catalogue.map((c) => c.key) as FeatureKey[]).filter((k) => features.has(k));
   const seen = seenLabels(ordered);
+  const previewNav = seen.slice(0, 4);
   const managerName = staff.find((s) => s.userId === managerId)?.name;
 
   // Theme preview: real derivation, so the accessibility floor and on-accent
@@ -287,127 +319,134 @@ function ClientWizard({
 
   return (
     <div className="cw" style={accentVars(accent)}>
-      <ol className="cw-steps" aria-label="Onboarding steps">
-        {STEP_TITLES.map((t, i) => (
-          <li
-            key={t}
-            className={`cw-step${i === step ? " is-current" : ""}${i < step ? " is-done" : ""}`}
-            aria-current={i === step ? "step" : undefined}
-          >
-            <span className="cw-step-dot">{i < step ? <Check size={13} strokeWidth={2.5} /> : i + 1}</span>
-            <span className="cw-step-label">{t}</span>
-          </li>
-        ))}
-      </ol>
+      <header className="cw-top">
+        <ol className="cw-steps" aria-label="Onboarding steps">
+          {STEP_TITLES.map((t, i) => (
+            <li
+              key={t}
+              className={`cw-step${i === step ? " is-current" : ""}${i < step ? " is-done" : ""}`}
+              aria-current={i === step ? "step" : undefined}
+            >
+              <span className="cw-step-dot">{i < step ? <Check size={15} strokeWidth={2.5} /> : i + 1}</span>
+              <span className="cw-step-text">
+                <span className="cw-step-kicker">Step {i + 1}</span>
+                <span className="cw-step-label">{t}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="cw-close" aria-label="Close" onClick={onCancel}>
+          <X size={20} />
+        </button>
+      </header>
 
-      <div key={step} className="cw-panel cf-animate-rise">
+      <div key={step} className="cw-body cf-animate-rise">
         {step === 0 ? (
-          <>
-            <div className="cw-lead">
-              <h3 className="cw-h">Who are we onboarding?</h3>
-              <p className="cw-sub">This is the brand name your client sees across their hub.</p>
+          <section className="cw-screen cw-screen-split">
+            <div className="cw-screen-lead">
+              <p className="cw-kicker">New client</p>
+              <h2 className="cw-title">Who are we onboarding?</h2>
+              <p className="cw-lede">Start with the brand name. It is what your client sees across their hub.</p>
+              <div className="cw-bigfield">
+                <Field label="Brand name" error={show("name")} count={{ value: name.length, max: CLIENT_NAME_MAX }}>
+                  <Input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onBlur={() => markTouched("name")}
+                    placeholder="L'Oréal"
+                    maxLength={CLIENT_NAME_MAX}
+                    aria-invalid={show("name") ? true : undefined}
+                    autoFocus
+                  />
+                </Field>
+              </div>
             </div>
-            <Field label="Brand name" error={show("name")} count={{ value: name.length, max: CLIENT_NAME_MAX }}>
-              <Input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onBlur={() => markTouched("name")}
-                placeholder="L'Oréal"
-                maxLength={CLIENT_NAME_MAX}
-                aria-invalid={show("name") ? true : undefined}
-                autoFocus
-              />
-            </Field>
-            <div className="cw-brandpreview" style={accentVars(accent)}>
-              <span className="hub-avatar cw-bp-avatar" aria-hidden="true">
-                {initialsOf(name || "·")}
-              </span>
-              <span className="cw-bp-id">
-                <span className="cw-bp-name">{name || "Brand name"}</span>
-                <span className="cw-bp-sub">Client hub</span>
-              </span>
+            <div className="cw-screen-aside">
+              <div className="cw-lockup">
+                <span className="cw-lockup-mark" aria-hidden="true">
+                  {initialsOf(name || "·")}
+                </span>
+                <span className="cw-lockup-name">{name || "Brand name"}</span>
+                <span className="cw-lockup-sub">Client hub</span>
+              </div>
             </div>
-          </>
+          </section>
         ) : null}
 
         {step === 1 ? (
-          <>
-            <div className="cw-lead">
-              <h3 className="cw-h">Pick their colour</h3>
-              <p className="cw-sub">The hub retints to the brand. We keep text legible for you, and show the contrast.</p>
-            </div>
-            <div className="cw-theme">
-              <div className="cw-theme-controls">
-                <Field
-                  label="Accent colour"
-                  error={show("accent")}
-                  hint="A 6-digit hex. Blank uses Campfire amber."
-                >
-                  <div className="cw-pick">
-                    <input
-                      type="color"
-                      className="cw-swatch-input"
-                      aria-label="Accent colour picker"
-                      value={previewAccent}
-                      onChange={(e) => {
-                        markTouched("accent");
-                        setAccent(e.target.value.toUpperCase());
-                      }}
-                    />
-                    <Input
-                      value={accent}
-                      onChange={(e) => setAccent(e.target.value)}
-                      onBlur={() => markTouched("accent")}
-                      placeholder={CAMPFIRE_AMBER}
-                      maxLength={7}
-                      spellCheck={false}
-                      aria-invalid={show("accent") ? true : undefined}
-                    />
-                  </div>
-                </Field>
-                <div className="cw-presets">
-                  {PRESETS.map((p) => (
-                    <button
-                      key={p.name}
-                      type="button"
-                      className={`cw-preset${accent.trim().toUpperCase() === p.accent ? " is-active" : ""}`}
-                      onClick={() => {
-                        markTouched("accent");
-                        setAccent(p.accent);
-                      }}
-                      aria-pressed={accent.trim().toUpperCase() === p.accent}
-                    >
-                      <span className="cw-preset-dot" style={{ background: p.accent }} aria-hidden="true" />
-                      {p.name}
-                    </button>
-                  ))}
+          <section className="cw-screen cw-screen-split">
+            <div className="cw-screen-lead">
+              <p className="cw-kicker">Theme</p>
+              <h2 className="cw-title">Pick their colour</h2>
+              <p className="cw-lede">The hub retints to the brand. We keep text legible for you, and show the contrast as you go.</p>
+              <Field label="Accent colour" error={show("accent")} hint="A 6-digit hex. Blank uses Campfire amber.">
+                <div className="cw-pick">
+                  <input
+                    type="color"
+                    className="cw-swatch-input"
+                    aria-label="Accent colour picker"
+                    value={previewAccent}
+                    onChange={(e) => {
+                      markTouched("accent");
+                      setAccent(e.target.value.toUpperCase());
+                    }}
+                  />
+                  <Input
+                    value={accent}
+                    onChange={(e) => setAccent(e.target.value)}
+                    onBlur={() => markTouched("accent")}
+                    placeholder={CAMPFIRE_AMBER}
+                    maxLength={7}
+                    spellCheck={false}
+                    aria-invalid={show("accent") ? true : undefined}
+                  />
                 </div>
-                <ul className="cw-contrast">
-                  {checks.map((c) => {
-                    const pass = c.ratio >= c.need;
-                    return (
-                      <li key={c.label} className="cw-contrast-row">
-                        <span className="cw-cc-label">{c.label}</span>
-                        <span className="cw-cc-ratio hub-tabular">{c.ratio.toFixed(2)}:1</span>
-                        <span className={`cw-verdict is-${pass ? "pass" : "fail"}`}>
-                          {pass ? <Check size={12} strokeWidth={2.5} /> : "!"} AA
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
+              </Field>
+              <div className="cw-presets">
+                {PRESETS.map((p) => (
+                  <button
+                    key={p.name}
+                    type="button"
+                    className={`cw-preset${accent.trim().toUpperCase() === p.accent ? " is-active" : ""}`}
+                    onClick={() => {
+                      markTouched("accent");
+                      setAccent(p.accent);
+                    }}
+                    aria-pressed={accent.trim().toUpperCase() === p.accent}
+                  >
+                    <span className="cw-preset-dot" style={{ background: p.accent }} aria-hidden="true" />
+                    {p.name}
+                  </button>
+                ))}
               </div>
-
-              <div className="cw-pv" style={previewVars} aria-hidden="true">
+              <ul className="cw-contrast">
+                {checks.map((c) => {
+                  const pass = c.ratio >= c.need;
+                  return (
+                    <li key={c.label} className="cw-contrast-row">
+                      <span className="cw-cc-label">{c.label}</span>
+                      <span className="cw-cc-ratio hub-tabular">{c.ratio.toFixed(2)}:1</span>
+                      <span className={`cw-verdict is-${pass ? "pass" : "fail"}`}>
+                        {pass ? <Check size={12} strokeWidth={2.5} /> : "!"} AA
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className="cw-screen-aside">
+              <div className="cw-pv cw-pv-lg" style={previewVars} aria-hidden="true">
                 <div className="cw-pv-side">
                   <div className="cw-pv-brand">
                     <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
                     <span className="cw-pv-brandname">{name || "Brand"}</span>
                   </div>
                   <div className="cw-pv-nav">
-                    <span className="is-active">Home</span>
-                    <span>Campaigns</span>
-                    <span>Reports</span>
+                    {(previewNav.length ? previewNav : ["Home", "Campaigns", "Reports"]).map((n, i) => (
+                      <span key={n} className={i === 0 ? "is-active" : ""}>
+                        {n}
+                      </span>
+                    ))}
                   </div>
                 </div>
                 <div className="cw-pv-main">
@@ -425,36 +464,44 @@ function ClientWizard({
                 </div>
               </div>
             </div>
-          </>
+          </section>
         ) : null}
 
         {step === 2 ? (
-          <>
-            <div className="cw-lead">
-              <h3 className="cw-h">What do they get?</h3>
-              <p className="cw-sub">Turn on the products for this client. You can change this any time.</p>
-            </div>
-            <Field label={`Features · ${features.size} on`} error={show("features")}>
-              <div className="hub-feature-grid cw-feature-grid">
-                {catalogue.map((feature) => {
-                  const on = features.has(feature.key);
-                  return (
-                    <button
-                      key={feature.key}
-                      type="button"
-                      className="hub-feature-toggle"
-                      aria-pressed={on}
-                      onClick={() => toggle(feature.key)}
-                    >
-                      <span className="hub-feature-check">{on ? <Check size={14} /> : null}</span>
-                      <span className="hub-feature-name">{feature.label}</span>
-                    </button>
-                  );
-                })}
+          <section className="cw-screen cw-screen-features">
+            <div className="cw-screen-head">
+              <div>
+                <p className="cw-kicker">Features</p>
+                <h2 className="cw-title">What do they get?</h2>
               </div>
-            </Field>
+              <p className="cw-lede">Turn on the products for this client. You can change this any time.</p>
+            </div>
+            {show("features") ? <p className="cw-fielderror">{show("features")}</p> : null}
+            <div className="cw-feats">
+              {catalogue.map((feature) => {
+                const on = features.has(feature.key);
+                const Icon = FEATURE_ICONS[feature.key] ?? LayoutGrid;
+                return (
+                  <button
+                    key={feature.key}
+                    type="button"
+                    className={`cw-feat${on ? " is-on" : ""}`}
+                    aria-pressed={on}
+                    onClick={() => toggle(feature.key)}
+                  >
+                    <span className="cw-feat-icon" aria-hidden="true">
+                      <Icon size={22} strokeWidth={1.75} />
+                    </span>
+                    <span className="cw-feat-name">{feature.label}</span>
+                    <span className="cw-feat-mark" aria-hidden="true">
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
             <div className="cw-sees">
-              <span className="hub-field-label">Client sees</span>
+              <span className="hub-field-label">Client sees · {features.size} on</span>
               <div className="hub-preview-chips">
                 {seen.length === 0 ? (
                   <span className="hub-muted">Nothing yet. Turn on a feature.</span>
@@ -467,48 +514,54 @@ function ClientWizard({
                 )}
               </div>
             </div>
-          </>
+          </section>
         ) : null}
 
         {step === 3 ? (
-          <>
-            <div className="cw-lead">
-              <h3 className="cw-h">Assign and review</h3>
-              <p className="cw-sub">Set the Campfire lead, then create the hub.</p>
-            </div>
-            <Field label="Account manager" optional hint="The Campfire lead for this client.">
-              <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
-                <option value="">{existing ? "Unassigned" : "Assign later"}</option>
-                {staff.map((s) => (
-                  <option key={s.userId} value={s.userId}>
-                    {s.name}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-
-            <div className="cw-review" style={accentVars(accent)}>
-              <div className="cw-review-head">
-                <span className="hub-avatar cw-bp-avatar" aria-hidden="true">
-                  {initialsOf(name || "·")}
-                </span>
-                <div className="cw-review-id">
-                  <div className="cw-review-name">{name || "Brand name"}</div>
-                  <div className="cw-review-meta">
-                    {features.size} feature{features.size === 1 ? "" : "s"} · {managerName ?? "no manager"}
-                  </div>
-                </div>
-                <span className="cw-swatch" style={{ background: previewAccent }} aria-hidden="true" />
+          <section className="cw-screen cw-screen-review">
+            <div className="cw-screen-head">
+              <div>
+                <p className="cw-kicker">Review</p>
+                <h2 className="cw-title">Assign and launch</h2>
               </div>
-              <div className="hub-preview-chips">
-                {seen.map((labelText) => (
-                  <span key={labelText} className="hub-chip cw-minichip">
-                    {labelText}
+              <p className="cw-lede">Set the Campfire lead, then {existing ? "save the changes" : "create the hub"}.</p>
+            </div>
+            <div className="cw-reviewgrid">
+              <div className="cw-review-brand">
+                <div className="cw-review-brandhead">
+                  <span className="cw-lockup-mark cw-review-mark" aria-hidden="true">
+                    {initialsOf(name || "·")}
                   </span>
-                ))}
+                  <div className="cw-review-id">
+                    <div className="cw-review-name">{name || "Brand name"}</div>
+                    <div className="cw-review-meta">
+                      {features.size} feature{features.size === 1 ? "" : "s"} · {managerName ?? "no manager yet"}
+                    </div>
+                  </div>
+                  <span className="cw-swatch" style={{ background: previewAccent }} aria-hidden="true" />
+                </div>
+                <div className="hub-preview-chips">
+                  {seen.map((labelText) => (
+                    <span key={labelText} className="hub-chip cw-minichip">
+                      {labelText}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="cw-review-side">
+                <Field label="Account manager" optional hint="The Campfire lead for this client.">
+                  <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
+                    <option value="">{existing ? "Unassigned" : "Assign later"}</option>
+                    {staff.map((s) => (
+                      <option key={s.userId} value={s.userId}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
               </div>
             </div>
-          </>
+          </section>
         ) : null}
       </div>
 
@@ -518,9 +571,9 @@ function ClientWizard({
             <ChevronLeft size={16} /> Back
           </Button>
         ) : (
-          <Button variant="ghost" onClick={onCancel}>
-            Cancel
-          </Button>
+          <span className="cw-foot-hint">
+            Step {step + 1} of {STEP_TITLES.length}
+          </span>
         )}
         {step < lastStep ? (
           <Button variant="solid" onClick={goNext}>

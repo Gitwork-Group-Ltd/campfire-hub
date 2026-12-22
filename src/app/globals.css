@@ -3235,31 +3235,57 @@ button.hub-fchip:hover:not(.is-active) {
   color: var(--cf-orange-text);
 }
 
-/* ---- Wizard ---- */
+/* ---- Onboarding wizard: full-screen takeover ----
+ * A chromeless, near-full-viewport modal. Each step is its own full-width
+ * designed screen, and the whole surface retints to the chosen accent (inline
+ * vars on .cw), so building a client feels branded from the first step. */
+.hub-modal-overlay-full {
+  padding: var(--cf-space-4);
+}
+
+.hub-modal-full {
+  max-width: 1200px;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: var(--cf-radius-md);
+}
+
+.hub-modal-full .hub-modal-body {
+  padding: 0;
+  overflow: hidden;
+}
+
 .cw {
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-5);
+  height: 100%;
+  background: var(--cf-surface-dark);
 }
 
-/* Sticky progress header: the modal body scrolls under it. */
-.cw-steps {
-  position: sticky;
-  top: calc(-1 * var(--cf-space-6));
-  z-index: 2;
+/* Top bar: a bold, full-width stepper and the close control. */
+.cw-top {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-2);
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-5) var(--cf-space-8);
+  border-bottom: 1px solid var(--cf-border-on-dark);
+}
+
+.cw-steps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
   list-style: none;
-  margin: calc(-1 * var(--cf-space-6)) calc(-1 * var(--cf-space-6)) 0;
-  padding: var(--cf-space-4) var(--cf-space-6) var(--cf-space-3);
-  background: var(--cf-surface-dark);
+  margin: 0;
+  padding: 0;
 }
 
 .cw-step {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-2);
+  gap: var(--cf-space-3);
   flex: 1;
 }
 
@@ -3280,18 +3306,19 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-step-dot {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   flex: none;
   border-radius: var(--cf-radius-pill);
   border: 1px solid var(--cf-border);
   background: var(--cf-light-300);
   color: var(--cf-ink-muted);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   transition: background var(--cf-motion-fast) var(--cf-ease),
     color var(--cf-motion-fast) var(--cf-ease),
-    border-color var(--cf-motion-fast) var(--cf-ease);
+    border-color var(--cf-motion-fast) var(--cf-ease),
+    box-shadow var(--cf-motion-fast) var(--cf-ease);
 }
 
 .cw-step.is-current .cw-step-dot,
@@ -3301,9 +3328,27 @@ button.hub-fchip:hover:not(.is-active) {
   color: var(--cf-on-accent);
 }
 
+.cw-step.is-current .cw-step-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cf-orange) 22%, transparent);
+}
+
+.cw-step-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.cw-step-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cf-on-dark-muted);
+}
+
 .cw-step-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--cf-on-dark-muted);
   white-space: nowrap;
 }
@@ -3312,82 +3357,149 @@ button.hub-fchip:hover:not(.is-active) {
   color: var(--cf-on-dark);
 }
 
-@media (max-width: 560px) {
-  .cw-step:not(.is-current) .cw-step-label {
-    display: none;
-  }
+.cw-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--cf-radius-pill);
+  border: 1px solid var(--cf-border-on-dark);
+  background: transparent;
+  color: var(--cf-on-dark-secondary);
+  cursor: pointer;
+  transition: background var(--cf-motion-fast) var(--cf-ease),
+    color var(--cf-motion-fast) var(--cf-ease);
 }
 
-.cw-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cf-space-4);
-  min-height: 236px;
-}
-
-.cw-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cw-h {
-  margin: 0;
-  font-family: var(--cf-font-serif);
-  font-size: 20px;
-  line-height: 1.1;
+.cw-close:hover {
+  background: var(--cf-hover-overlay);
   color: var(--cf-on-dark);
 }
 
-.cw-sub {
-  margin: 0;
-  font-size: 13px;
-  color: var(--cf-on-dark-secondary);
-}
-
-.cw-brandpreview {
+/* The step area: each step fills the modal, edge to edge, no dead bands. */
+.cw-body {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  gap: var(--cf-space-3);
-  padding: var(--cf-space-4);
-  background: var(--cf-white);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-md);
+  overflow: hidden;
+  padding: 0;
 }
 
-.cw-bp-id {
+.cw-screen {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Brand + Theme: a slim working column beside a full-bleed branded stage. */
+.cw-screen-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  height: 100%;
+}
+
+.cw-screen-lead {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: var(--cf-space-5);
+  padding: var(--cf-space-10) var(--cf-space-12);
+  overflow-y: auto;
 }
 
-.cw-bp-name {
+.cw-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cf-orange-text);
+}
+
+.cw-title {
+  margin: 0;
+  font-family: var(--cf-font-serif);
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--cf-on-dark);
+}
+
+.cw-lede {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cf-on-dark-secondary);
+  max-width: 46ch;
+}
+
+.cw-bigfield .hub-input {
+  min-height: 54px;
+  font-size: 18px;
+}
+
+.cw-screen-aside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--cf-space-12);
+  overflow-y: auto;
+  border-left: 1px solid var(--cf-border-on-dark);
+  background:
+    radial-gradient(
+      130% 100% at 100% 0%,
+      color-mix(in srgb, var(--cf-orange) 20%, transparent),
+      transparent 58%
+    ),
+    color-mix(in srgb, var(--cf-orange) 7%, var(--cf-surface-dark));
+}
+
+/* Brand lockup preview */
+.cw-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cf-space-5);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--cf-space-16) var(--cf-space-10);
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-lg);
+  box-shadow: var(--cf-shadow-float);
+}
+
+.cw-lockup-mark {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.cw-lockup-name {
+  font-size: 26px;
   font-weight: 600;
   color: var(--cf-ink);
+  text-align: center;
 }
 
-.cw-bp-sub {
-  font-size: 12px;
+.cw-lockup-sub {
+  font-size: 13px;
   color: var(--cf-ink-muted);
 }
 
-/* Theme step: controls beside a live mini-hub preview. */
-.cw-theme {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--cf-space-5);
-  align-items: start;
-}
-
-.cw-theme-controls {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cf-space-4);
-}
-
+/* Theme controls */
 .cw-pick {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-2);
+  gap: var(--cf-space-3);
 }
 
 .cw-pick .hub-input {
@@ -3396,16 +3508,15 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 .cw-swatch-input {
-  width: 46px;
-  height: 44px;
+  width: 56px;
+  height: 52px;
   flex: none;
-  padding: 2px;
+  padding: 3px;
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-sm);
   background: var(--cf-white);
   cursor: pointer;
 }
-
 .cw-swatch-input::-webkit-color-swatch-wrapper {
   padding: 0;
 }
@@ -3424,11 +3535,11 @@ button.hub-fchip:hover:not(.is-active) {
   display: inline-flex;
   align-items: center;
   gap: var(--cf-space-2);
-  padding: var(--cf-space-1) var(--cf-space-3);
+  padding: var(--cf-space-2) var(--cf-space-3);
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-pill);
   background: var(--cf-white);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cf-ink-secondary);
   cursor: pointer;
   transition: border-color var(--cf-motion-fast) var(--cf-ease);
@@ -3445,8 +3556,8 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 .cw-preset-dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   flex: none;
   border-radius: var(--cf-radius-pill);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #000000 12%, transparent);
@@ -3454,18 +3565,19 @@ button.hub-fchip:hover:not(.is-active) {
 
 .cw-contrast {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: var(--cf-space-1) 0 0;
+  padding: var(--cf-space-4) 0 0;
+  border-top: 1px solid var(--cf-border);
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-2);
+  gap: var(--cf-space-3);
 }
 
 .cw-contrast-row {
   display: flex;
   align-items: center;
   gap: var(--cf-space-3);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .cw-cc-label {
@@ -3497,23 +3609,30 @@ button.hub-fchip:hover:not(.is-active) {
   color: var(--cf-status-bad);
 }
 
-/* Live mini-hub preview. Retinted by inline accent vars on .cw-pv. */
+/* Live hub preview, sized up for the full-screen stage. */
 .cw-pv {
   display: flex;
-  min-height: 158px;
+  width: 100%;
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-md);
   background: var(--cf-white);
   overflow: hidden;
+  box-shadow: var(--cf-shadow-float);
+}
+
+.cw-pv-lg {
+  width: 100%;
+  max-width: 580px;
+  min-height: 380px;
 }
 
 .cw-pv-side {
-  width: 92px;
+  width: 148px;
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-3);
-  padding: var(--cf-space-3);
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-4);
   background: var(--cf-surface-dark-2);
   border-right: 1px solid var(--cf-border-on-dark);
 }
@@ -3527,18 +3646,18 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-pv-mark {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border-radius: var(--cf-radius-sm);
   background: var(--cf-orange);
   color: var(--cf-on-accent);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .cw-pv-brandname {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--cf-on-dark);
   overflow: hidden;
@@ -3549,13 +3668,13 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-pv-nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .cw-pv-nav span {
-  padding: var(--cf-space-1) var(--cf-space-2);
+  padding: var(--cf-space-2) var(--cf-space-3);
   border-radius: var(--cf-radius-sm);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cf-on-dark-secondary);
 }
 
@@ -3569,8 +3688,8 @@ button.hub-fchip:hover:not(.is-active) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-3);
-  padding: var(--cf-space-4);
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-6);
 }
 
 .cw-pv-row {
@@ -3581,22 +3700,22 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 .cw-pv-h {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--cf-ink);
 }
 
 .cw-pv-badge {
-  padding: 2px var(--cf-space-2);
+  padding: 3px var(--cf-space-2);
   border-radius: var(--cf-radius-pill);
   background: var(--cf-orange);
   color: var(--cf-on-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
 .cw-pv-meter {
-  height: 6px;
+  height: 8px;
   border-radius: var(--cf-radius-pill);
   background: var(--cf-light-300);
   overflow: hidden;
@@ -3612,49 +3731,188 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-pv-actions {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-3);
+  gap: var(--cf-space-4);
   margin-top: auto;
 }
 
 .cw-pv-btn {
-  padding: var(--cf-space-1) var(--cf-space-3);
+  padding: var(--cf-space-2) var(--cf-space-4);
   border-radius: var(--cf-radius-sm);
   background: var(--cf-orange);
   color: var(--cf-on-accent);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .cw-pv-link {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--cf-orange-text);
 }
 
-.cw-feature-grid {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+/* Features + Review: full-height screens that fill top to bottom. */
+.cw-screen-features,
+.cw-screen-review {
+  display: grid;
+  gap: var(--cf-space-6);
+  height: 100%;
+  padding: var(--cf-space-10) var(--cf-space-12);
+  overflow-y: auto;
+}
+
+.cw-screen-features {
+  grid-template-rows: auto 1fr auto;
+}
+
+.cw-screen-review {
+  grid-template-rows: auto 1fr;
+}
+
+.cw-screen-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cf-space-5);
+  flex-wrap: wrap;
+}
+
+.cw-screen-head .cw-lede {
+  max-width: 40ch;
+}
+
+.cw-fielderror {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cf-status-bad);
+}
+
+/* Feature picker: bold, icon-led toggle cards that fill the stage. */
+.cw-feats {
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--cf-space-4);
+  width: 100%;
+}
+
+.cw-feat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-5);
+  min-height: 92px;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-white);
+  color: var(--cf-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--cf-motion-fast) var(--cf-ease),
+    background var(--cf-motion-fast) var(--cf-ease),
+    transform var(--cf-motion-fast) var(--cf-ease-out),
+    box-shadow var(--cf-motion-fast) var(--cf-ease);
+}
+
+.cw-feat:hover {
+  border-color: var(--cf-ink-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--cf-shadow-float);
+}
+
+.cw-feat.is-on {
+  border-color: var(--cf-orange);
+  background: color-mix(in srgb, var(--cf-orange) 8%, var(--cf-white));
+  box-shadow: inset 0 0 0 1px var(--cf-orange);
+}
+
+.cw-feat-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-light-300);
+  color: var(--cf-ink-secondary);
+  transition: background var(--cf-motion-fast) var(--cf-ease),
+    color var(--cf-motion-fast) var(--cf-ease);
+}
+
+.cw-feat.is-on .cw-feat-icon {
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+}
+
+.cw-feat-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cw-feat-mark {
+  position: absolute;
+  top: var(--cf-space-3);
+  right: var(--cf-space-3);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--cf-motion-fast) var(--cf-ease),
+    transform var(--cf-motion-fast) var(--cf-ease-out);
+}
+
+.cw-feat.is-on .cw-feat-mark {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .cw-sees {
   display: flex;
-  flex-direction: column;
-  gap: var(--cf-space-2);
+  align-items: center;
+  gap: var(--cf-space-4);
+  flex-wrap: wrap;
+  padding-top: var(--cf-space-5);
+  border-top: 1px solid var(--cf-border);
 }
 
-.cw-review {
+.cw-reviewgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--cf-space-6);
+  height: 100%;
+  align-items: stretch;
+}
+
+.cw-review-brand {
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-3);
-  padding: var(--cf-space-4);
+  justify-content: space-between;
+  gap: var(--cf-space-6);
+  height: 100%;
+  padding: var(--cf-space-8);
   background: var(--cf-white);
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-md);
+  box-shadow: var(--cf-shadow-float);
 }
 
-.cw-review-head {
+.cw-review-brandhead {
   display: flex;
   align-items: center;
-  gap: var(--cf-space-3);
+  gap: var(--cf-space-4);
+}
+
+.cw-review-mark {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+  border-radius: var(--cf-radius-md);
 }
 
 .cw-review-id {
@@ -3663,41 +3921,99 @@ button.hub-fchip:hover:not(.is-active) {
 }
 
 .cw-review-name {
+  font-size: 22px;
   font-weight: 600;
   color: var(--cf-ink);
 }
 
 .cw-review-meta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--cf-ink-muted);
 }
 
 .cw-swatch {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: var(--cf-radius-sm);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #000000 12%, transparent);
 }
 
-/* Sticky footer bar: Back on the left, the primary action on the right. */
+.cw-review-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+  height: 100%;
+  padding: var(--cf-space-8);
+  border: 1px solid var(--cf-border-on-dark);
+  border-radius: var(--cf-radius-md);
+  background: color-mix(in srgb, var(--cf-orange) 6%, var(--cf-surface-dark));
+}
+
+/* Footer */
 .cw-foot {
-  position: sticky;
-  bottom: calc(-1 * var(--cf-space-6));
-  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--cf-space-3);
-  margin: var(--cf-space-2) calc(-1 * var(--cf-space-6)) calc(-1 * var(--cf-space-6));
-  padding: var(--cf-space-4) var(--cf-space-6);
-  background: var(--cf-surface-dark);
+  padding: var(--cf-space-5) var(--cf-space-8);
   border-top: 1px solid var(--cf-border-on-dark);
+  background: var(--cf-surface-dark);
 }
 
-@media (max-width: 620px) {
-  .cw-theme {
+.cw-foot-hint {
+  font-size: 13px;
+  color: var(--cf-on-dark-muted);
+}
+
+/* Keep the primary action on-brand on hover: darken the accent rather than
+ * fall back to the amber ember shade, which the accent tokens don't override. */
+.cw .hub-btn-solid:hover {
+  background: color-mix(in srgb, var(--cf-orange) 86%, #000000);
+}
+
+/* Responsive: stack the split screens, go edge-to-edge on small screens. */
+@media (max-width: 900px) {
+  .hub-modal-overlay-full {
+    padding: 0;
+  }
+  .hub-modal-full {
+    max-width: none;
+    border-radius: 0;
+  }
+  .cw-top,
+  .cw-foot {
+    padding-left: var(--cf-space-5);
+    padding-right: var(--cf-space-5);
+  }
+  .cw-screen-split {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .cw-screen-split .cw-screen-aside {
+    order: 2;
+    border-left: none;
+    border-top: 1px solid var(--cf-border-on-dark);
+    padding: var(--cf-space-8);
+  }
+  .cw-screen-lead {
+    padding: var(--cf-space-8) var(--cf-space-6);
+  }
+  .cw-screen-features,
+  .cw-screen-review {
+    padding: var(--cf-space-8) var(--cf-space-6);
+  }
+  .cw-reviewgrid {
+    grid-template-columns: 1fr;
+  }
+  .cw-title {
+    font-size: 26px;
+  }
+  .cw-step-text {
+    display: none;
+  }
+  .cw-step.is-current .cw-step-text {
+    display: flex;
   }
 }
 
