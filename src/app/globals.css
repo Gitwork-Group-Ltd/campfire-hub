@@ -1717,11 +1717,11 @@ a {
   align-items: center;
   gap: var(--cf-space-3);
   padding: var(--cf-space-4);
-  border: 1px solid var(--cf-border);
+  border: 1px solid var(--cf-border-on-dark);
   border-radius: var(--cf-radius-md);
-  background: var(--cf-white);
+  background: var(--cf-surface-dark);
   text-decoration: none;
-  color: var(--cf-ink);
+  color: var(--cf-on-dark);
   transition:
     border-color var(--cf-motion) var(--cf-ease),
     transform var(--cf-motion) var(--cf-ease),
@@ -1740,7 +1740,7 @@ a {
   height: 40px;
   flex: none;
   border-radius: var(--cf-radius-sm);
-  background: color-mix(in srgb, var(--cf-orange) 14%, var(--cf-white));
+  background: color-mix(in srgb, var(--cf-orange) 14%, var(--cf-surface-dark));
   color: var(--cf-orange-text);
 }
 .hub-feature-tile-name {
@@ -1749,7 +1749,7 @@ a {
 }
 .hub-feature-tile-go {
   margin-left: auto;
-  color: var(--cf-ink-muted);
+  color: var(--cf-on-dark-muted);
   opacity: 0;
   transform: translateX(-4px);
   transition:
