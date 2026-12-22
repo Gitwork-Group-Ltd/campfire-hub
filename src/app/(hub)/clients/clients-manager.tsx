@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Plus, UserCog } from "lucide-react";
+import { Check, Palette, Plus, UserCog } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Alert, Button, Field, Input, PageHeader, Select } from "@/components/hub/ui";
@@ -51,9 +51,14 @@ export function ClientsManager({
         title="Clients"
         subtitle="Onboard a client, turn features on or off, and assign an account manager. Changes take effect for that client straight away."
         action={
-          <Button variant="solid" onClick={() => setNewOpen(true)}>
-            <Plus size={16} /> New client
-          </Button>
+          <>
+            <Button variant="ghost" href="/clients/theme">
+              <Palette size={16} /> Brand theme
+            </Button>
+            <Button variant="solid" onClick={() => setNewOpen(true)}>
+              <Plus size={16} /> New client
+            </Button>
+          </>
         }
       />
 
