@@ -87,6 +87,9 @@ export function SocialCalendar({
                     {postsOn(day).map((p, j) => (
                       <div key={j} className="hub-cal-post">
                         <span className={"hub-cal-post-bar tone-fill-" + p.status.tone} />
+                        {/* The coloured bar carries the status by sight; name it for
+                            screen readers so it is not colour-alone. */}
+                        <span className="hub-sr-only">{p.status.label}</span>
                         <span className="hub-cal-post-time">{p.time}</span>
                         <span className="hub-cal-post-cap">{p.caption}</span>
                         <span className="hub-cal-post-meta">

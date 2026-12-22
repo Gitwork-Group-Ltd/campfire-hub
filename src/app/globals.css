@@ -1166,6 +1166,21 @@ a {
   gap: var(--cf-space-3);
 }
 
+/* Visually hidden, still read by screen readers. Use for a label that the eye
+   gets from layout or colour but assistive tech would otherwise miss, e.g. a
+   status that a chip of colour conveys on its own. The standard clip pattern. */
+.hub-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* The one section heading: the 20px title that leads a block within a page.
  * (The 28px page title is .hub-page-title; the serif display title is the
  * HeroHeader.) Use the SectionHeader component, not a hand-rolled h2. */

@@ -86,6 +86,12 @@ in both the form and the action.
 `lucide-react` only. Import the named icon; never hand-draw an SVG path. Nav
 icons are mapped in `hub-chrome.tsx` — add the route's icon there.
 
+## Accessibility
+
+`hub-sr-only` hides text visually but keeps it for screen readers. Use it to name
+something the eye gets from colour or layout alone, e.g. a status shown only as a
+coloured bar. Don't use it to hide real content.
+
 ## Motion
 
 Use the tokens and utility classes, never ad-hoc durations:
