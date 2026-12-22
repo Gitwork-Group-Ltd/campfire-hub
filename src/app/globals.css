@@ -3661,14 +3661,36 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-pv-nav {
   display: flex;
   flex-direction: column;
-  gap: 3px;
 }
 
+/* Every product is rendered; off ones collapse to nothing. A tile toggle moves
+ * an item between the two states, so it slides in when turned on and out when
+ * turned off, both ways. */
 .cw-pv-nav span {
-  padding: var(--cf-space-2) var(--cf-space-3);
+  overflow: hidden;
+  white-space: nowrap;
+  max-height: 0;
+  padding: 0 var(--cf-space-3);
   border-radius: var(--cf-radius-sm);
   font-size: 12px;
   color: var(--cf-on-dark-secondary);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    max-height var(--cf-motion) var(--cf-ease),
+    opacity var(--cf-motion) var(--cf-ease),
+    transform var(--cf-motion) var(--cf-ease),
+    padding var(--cf-motion) var(--cf-ease),
+    margin var(--cf-motion) var(--cf-ease);
+}
+
+.cw-pv-nav span.is-on {
+  max-height: 36px;
+  padding-top: var(--cf-space-2);
+  padding-bottom: var(--cf-space-2);
+  margin-bottom: 3px;
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .cw-pv-nav span.is-active {

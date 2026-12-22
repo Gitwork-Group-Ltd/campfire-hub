@@ -77,6 +77,29 @@ function seenLabels(features: FeatureKey[], navLabels: Record<string, string> = 
   return features.map((key) => navLabels[key] ?? FEATURES[key].label);
 }
 
+// The hub preview's nav. Every product is always in the DOM; CSS collapses the
+// ones that are off, so a product animates in when turned on and out when turned
+// off, both ways, with no mount/unmount gymnastics. The first on product is the
+// active (highlighted) nav item.
+function PreviewNav({ catalogue, enabled }: { catalogue: CatalogueItem[]; enabled: Set<FeatureKey> }) {
+  const firstOn = catalogue.find((c) => enabled.has(c.key))?.key;
+  return (
+    <div className="cw-pv-nav">
+      {catalogue.map((c) => {
+        const on = enabled.has(c.key);
+        return (
+          <span
+            key={c.key}
+            className={`${on ? "is-on" : ""}${c.key === firstOn ? " is-active" : ""}`}
+          >
+            {c.label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ClientsManager({
   clients,
   staff,
@@ -319,7 +342,6 @@ function ClientWizard({
   // One live hub preview, shared by the Theme and Features steps. On Features
   // the nav reflects the enabled products, so toggling a tile adds or removes a
   // nav item in real time.
-  const navItems = seen.length > 0 ? seen.slice(0, 6) : ["Home", "Campaigns", "Reports"];
   const hubPreview = (
     <div className="cw-pv cw-pv-lg" style={previewVars} aria-hidden="true">
       <div className="cw-pv-side">
@@ -327,13 +349,7 @@ function ClientWizard({
           <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
           <span className="cw-pv-brandname">{name || "Brand"}</span>
         </div>
-        <div className="cw-pv-nav">
-          {navItems.map((n, i) => (
-            <span key={n} className={`cf-animate-pop${i === 0 ? " is-active" : ""}`}>
-              {n}
-            </span>
-          ))}
-        </div>
+        <PreviewNav catalogue={catalogue} enabled={features} />
       </div>
       <div className="cw-pv-main">
         <div className="cw-pv-row">
