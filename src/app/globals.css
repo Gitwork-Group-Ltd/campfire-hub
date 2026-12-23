@@ -3887,8 +3887,16 @@ button.hub-fchip:hover:not(.is-active) {
 
 /* Every product is rendered; off ones collapse to nothing. A tile toggle moves
  * an item between the two states, so it slides in when turned on and out when
- * turned off, both ways. */
-.cw-pv-nav span {
+ * turned off, both ways. Each item is a button: clicking an on one picks the
+ * page the preview body shows. */
+.cw-pv-navitem {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
   max-height: 0;
@@ -3903,10 +3911,11 @@ button.hub-fchip:hover:not(.is-active) {
     opacity var(--cf-motion) var(--cf-ease),
     transform var(--cf-motion) var(--cf-ease),
     padding var(--cf-motion) var(--cf-ease),
-    margin var(--cf-motion) var(--cf-ease);
+    margin var(--cf-motion) var(--cf-ease),
+    background var(--cf-motion) var(--cf-ease);
 }
 
-.cw-pv-nav span.is-on {
+.cw-pv-navitem.is-on {
   max-height: 36px;
   padding-top: var(--cf-space-2);
   padding-bottom: var(--cf-space-2);
@@ -3915,7 +3924,21 @@ button.hub-fchip:hover:not(.is-active) {
   transform: translateX(0);
 }
 
-.cw-pv-nav span.is-active {
+.cw-pv-navitem.is-on:not(.is-active):hover {
+  background: color-mix(in srgb, var(--cf-on-dark) 8%, transparent);
+  color: var(--cf-on-dark);
+}
+
+.cw-pv-navitem:disabled {
+  cursor: default;
+}
+
+.cw-pv-navitem:focus-visible {
+  outline: 2px solid var(--cf-orange);
+  outline-offset: 2px;
+}
+
+.cw-pv-navitem.is-active {
   background: var(--cf-orange);
   color: var(--cf-on-accent);
   font-weight: 500;
@@ -3985,6 +4008,182 @@ button.hub-fchip:hover:not(.is-active) {
   font-size: 13px;
   font-weight: 500;
   color: var(--cf-orange-text);
+}
+
+/* Preview page illustrations: abstract shapes that stand in for each page's
+ * content. These live on the preview's always-light "screen" (.cw-pv), so they
+ * use the same light tokens the rest of the preview does. */
+.cw-pv-skel {
+  display: block;
+  height: 8px;
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-light-300);
+}
+.cw-pv-skel.is-num {
+  height: 14px;
+  background: color-mix(in srgb, var(--cf-ink) 22%, transparent);
+}
+.cw-pv-skel.is-cap {
+  height: 6px;
+}
+.cw-pv-skel.is-amt {
+  height: 10px;
+  margin-left: auto;
+  background: color-mix(in srgb, var(--cf-ink) 20%, transparent);
+}
+
+.cw-pv-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cf-space-3);
+}
+.cw-pv-tiles.is-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.cw-pv-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-3);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+  background: color-mix(in srgb, var(--cf-ink) 4%, var(--cf-white));
+}
+
+.cw-pv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+.cw-pv-li {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+.cw-pv-li .cw-pv-skel {
+  flex: 1;
+}
+.cw-pv-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cf-orange);
+}
+.cw-pv-pill {
+  width: 34px;
+  height: 14px;
+  flex: none;
+  border-radius: var(--cf-radius-pill);
+  background: color-mix(in srgb, var(--cf-orange) 24%, var(--cf-light-300));
+}
+.cw-pv-pill.is-wide {
+  width: 48px;
+}
+.cw-pv-check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--cf-orange) 30%, var(--cf-light-300));
+}
+
+.cw-pv-cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.cw-pv-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--cf-light-300);
+}
+.cw-pv-cell.is-on {
+  background: var(--cf-orange);
+}
+
+.cw-pv-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cf-space-2);
+  height: 92px;
+}
+.cw-pv-bar {
+  flex: 1;
+  border-radius: var(--cf-radius-sm) var(--cf-radius-sm) 0 0;
+  background: color-mix(in srgb, var(--cf-orange) 60%, var(--cf-light-300));
+}
+
+.cw-pv-avs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--cf-space-4) var(--cf-space-3);
+}
+.cw-pv-avwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cf-space-2);
+}
+.cw-pv-av {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cf-orange) 28%, var(--cf-light-300));
+}
+.cw-pv-av.is-sm {
+  width: 22px;
+  height: 22px;
+}
+
+.cw-pv-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--cf-space-3);
+}
+.cw-pv-toolcard {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-3);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-sm);
+  background: color-mix(in srgb, var(--cf-ink) 4%, var(--cf-white));
+}
+.cw-pv-toolcard .cw-pv-skel {
+  flex: 1;
+}
+.cw-pv-toolicon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  background: color-mix(in srgb, var(--cf-orange) 26%, var(--cf-light-300));
+}
+
+.cw-pv-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+.cw-pv-formrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+.cw-pv-input {
+  height: 30px;
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid var(--cf-border);
+  background: var(--cf-white);
+}
+
+.cw-pv-blank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+  margin: auto 0;
 }
 
 /* Features + Review: full-height screens that fill top to bottom. */
@@ -4254,12 +4453,52 @@ button.hub-fchip:hover:not(.is-active) {
 .cw-review-side {
   display: flex;
   flex-direction: column;
-  gap: var(--cf-space-4);
+  gap: var(--cf-space-5);
   height: 100%;
   padding: var(--cf-space-8);
   border: 1px solid var(--cf-border-on-dark);
   border-radius: var(--cf-radius-md);
   background: color-mix(in srgb, var(--cf-orange) 6%, var(--cf-surface-dark));
+}
+
+/* Review: the left card is the live, clickable hub preview filling the plane;
+ * the right card carries the launch facts, so neither sits half-empty. */
+.cw-review-previewcard {
+  justify-content: stretch;
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-5);
+}
+.cw-review-previewcard .cw-pv {
+  max-width: none;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.cw-review-hint {
+  font-size: 13px;
+  color: var(--cf-ink-muted);
+  text-align: center;
+}
+.cw-review-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+.cw-review-chipmark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-orange);
+  color: var(--cf-on-accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+.cw-review-note {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--cf-on-dark-muted);
 }
 
 /* Footer */

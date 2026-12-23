@@ -45,35 +45,288 @@ function seenLabels(features: FeatureKey[], navLabels: Record<string, string> = 
   return features.map((key) => navLabels[key] ?? FEATURES[key].label);
 }
 
+// A skeleton bar: the building block of every preview-page illustration.
+function Bar({ w, className = "" }: { w: string; className?: string }) {
+  return <span className={`cw-pv-skel ${className}`} style={{ width: w }} />;
+}
+
 // The hub preview's nav. Every product is always in the DOM; CSS collapses the
 // ones that are off, so a product animates in when turned on and out when turned
-// off, both ways, with no mount/unmount gymnastics. The first on product is the
-// active (highlighted) nav item.
+// off, both ways, with no mount/unmount gymnastics. Clicking an enabled item
+// selects which page the preview body illustrates; off items are inert.
 function PreviewNav({
   catalogue,
   enabled,
   labels = {},
+  active,
+  onSelect,
 }: {
   catalogue: CatalogueItem[];
   enabled: Set<FeatureKey>;
   labels?: Record<string, string>;
+  active: FeatureKey | undefined;
+  onSelect: (key: FeatureKey) => void;
 }) {
-  const firstOn = catalogue.find((c) => enabled.has(c.key))?.key;
   return (
-    <div className="cw-pv-nav">
+    <div className="cw-pv-nav" aria-label="Preview the hub pages">
       {catalogue.map((c) => {
         const on = enabled.has(c.key);
+        const label = labels[c.key]?.trim() || c.label;
         return (
-          <span
+          <button
             key={c.key}
-            className={`${on ? "is-on" : ""}${c.key === firstOn ? " is-active" : ""}`}
+            type="button"
+            className={`cw-pv-navitem${on ? " is-on" : ""}${c.key === active ? " is-active" : ""}`}
+            aria-pressed={c.key === active}
+            aria-label={`Preview the ${label} page`}
+            aria-hidden={on ? undefined : true}
+            tabIndex={on ? 0 : -1}
+            disabled={!on}
+            onClick={() => onSelect(c.key)}
           >
-            {labels[c.key]?.trim() || c.label}
-          </span>
+            {label}
+          </button>
         );
       })}
     </div>
   );
+}
+
+// A small, abstract illustration standing in for each page's content, so the
+// preview shows what kind of thing the client lands on rather than a blank
+// panel. Shapes only, no data: a representation of the page.
+function PreviewContent({ page, label }: { page: FeatureKey | undefined; label: string }) {
+  const head = (title: string, badge?: string) => (
+    <div className="cw-pv-row">
+      <span className="cw-pv-h">{title}</span>
+      {badge ? <span className="cw-pv-badge">{badge}</span> : null}
+    </div>
+  );
+
+  switch (page) {
+    case undefined:
+      return (
+        <div className="cw-pv-blank">
+          <Bar w="55%" className="is-num" />
+          <Bar w="80%" />
+          <Bar w="68%" />
+        </div>
+      );
+
+    case "campaigns":
+      return (
+        <>
+          {head("December campaign", "Live")}
+          <div className="cw-pv-meter">
+            <span style={{ width: "68%" }} />
+          </div>
+          <div className="cw-pv-tiles is-2">
+            <div className="cw-pv-tile">
+              <Bar w="60%" className="is-cap" />
+              <Bar w="75%" className="is-num" />
+            </div>
+            <div className="cw-pv-tile">
+              <Bar w="55%" className="is-cap" />
+              <Bar w="65%" className="is-num" />
+            </div>
+          </div>
+          <div className="cw-pv-actions">
+            <span className="cw-pv-btn">Approve</span>
+            <span className="cw-pv-link">View report</span>
+          </div>
+        </>
+      );
+
+    case "home":
+      return (
+        <>
+          {head(label || "Overview")}
+          <div className="cw-pv-tiles">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="cw-pv-tile">
+                <Bar w="70%" className="is-cap" />
+                <Bar w="55%" className="is-num" />
+              </div>
+            ))}
+          </div>
+          <div className="cw-pv-meter">
+            <span style={{ width: "72%" }} />
+          </div>
+          <div className="cw-pv-list">
+            {["80%", "66%"].map((w) => (
+              <div key={w} className="cw-pv-li">
+                <span className="cw-pv-dot" />
+                <Bar w={w} />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "work":
+      return (
+        <>
+          {head(label || "Work")}
+          <div className="cw-pv-list">
+            {[
+              { w: "86%", pill: true },
+              { w: "72%", pill: false },
+              { w: "78%", pill: false },
+              { w: "64%", pill: true },
+            ].map((r) => (
+              <div key={r.w} className="cw-pv-li">
+                <span className="cw-pv-dot" />
+                <Bar w={r.w} />
+                {r.pill ? <span className="cw-pv-pill" /> : null}
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "organic-social":
+      return (
+        <>
+          {head(label || "Organic social")}
+          <div className="cw-pv-cal">
+            {Array.from({ length: 28 }).map((_, i) => (
+              <span key={i} className={`cw-pv-cell${[3, 5, 10, 14, 19, 23].includes(i) ? " is-on" : ""}`} />
+            ))}
+          </div>
+        </>
+      );
+
+    case "community":
+      return (
+        <>
+          {head(label || "Community")}
+          <div className="cw-pv-list">
+            {["82%", "70%", "76%"].map((w) => (
+              <div key={w} className="cw-pv-li">
+                <span className="cw-pv-pill is-wide" />
+                <Bar w={w} />
+                <span className="cw-pv-dot" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "creators":
+      return (
+        <>
+          {head(label || "Creators")}
+          <div className="cw-pv-avs">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="cw-pv-avwrap">
+                <span className="cw-pv-av" />
+                <Bar w="80%" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "reports":
+      return (
+        <>
+          {head(label || "Performance")}
+          <div className="cw-pv-bars">
+            {["40%", "62%", "48%", "80%", "58%", "72%"].map((h) => (
+              <span key={h} className="cw-pv-bar" style={{ height: h }} />
+            ))}
+          </div>
+          <div className="cw-pv-tiles is-2">
+            <div className="cw-pv-tile">
+              <Bar w="60%" className="is-cap" />
+              <Bar w="70%" className="is-num" />
+            </div>
+            <div className="cw-pv-tile">
+              <Bar w="55%" className="is-cap" />
+              <Bar w="62%" className="is-num" />
+            </div>
+          </div>
+        </>
+      );
+
+    case "scope":
+      return (
+        <>
+          {head(label || "Scope & delivery")}
+          <div className="cw-pv-list">
+            {["84%", "72%", "78%", "66%"].map((w) => (
+              <div key={w} className="cw-pv-li">
+                <span className="cw-pv-check" />
+                <Bar w={w} />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "invoices":
+      return (
+        <>
+          {head(label || "Invoices")}
+          <div className="cw-pv-list">
+            {["70%", "64%", "76%"].map((w) => (
+              <div key={w} className="cw-pv-li">
+                <Bar w={w} />
+                <Bar w="18%" className="is-amt" />
+                <span className="cw-pv-dot" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "tools":
+      return (
+        <>
+          {head(label || "Tools")}
+          <div className="cw-pv-cards">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="cw-pv-toolcard">
+                <span className="cw-pv-toolicon" />
+                <Bar w="70%" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "settings":
+      return (
+        <>
+          {head(label || "Settings")}
+          <div className="cw-pv-form">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="cw-pv-formrow">
+                <Bar w="30%" className="is-cap" />
+                <span className="cw-pv-input" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    default:
+      // team, people, approvers: a roster of people.
+      return (
+        <>
+          {head(label || "People")}
+          <div className="cw-pv-list">
+            {["74%", "68%", "80%"].map((w) => (
+              <div key={w} className="cw-pv-li">
+                <span className="cw-pv-av is-sm" />
+                <Bar w={w} />
+                <span className="cw-pv-pill" />
+              </div>
+            ))}
+          </div>
+        </>
+      );
+  }
 }
 
 export function ClientsManager({
@@ -250,6 +503,9 @@ function ClientWizard({
   const [managerId, setManagerId] = useState(existing?.lead?.userId ?? "");
   const [touched, setTouched] = useState<Set<string>>(() => new Set());
   const [submitted, setSubmitted] = useState(false);
+  // Which page the hub preview is illustrating. Clicking the preview sidebar
+  // sets it; if that feature is later turned off we fall back to the first on.
+  const [previewPage, setPreviewPage] = useState<FeatureKey>("home");
 
   const errors = validateNewClient({ name, workspaceLabel: "", accent, features });
   const show = (field: keyof NewClientErrors) => (submitted || touched.has(field) ? errors[field] : undefined);
@@ -337,7 +593,8 @@ function ClientWizard({
   }
 
   const ordered = (catalogue.map((c) => c.key) as FeatureKey[]).filter((k) => features.has(k));
-  const seen = seenLabels(ordered, labels);
+  const activePage: FeatureKey | undefined = features.has(previewPage) ? previewPage : ordered[0];
+  const activeLabel = activePage ? labels[activePage]?.trim() || FEATURES[activePage].label : "";
   const managerName = staff.find((s) => s.userId === managerId)?.name;
 
   // Theme preview: real derivation, so the accessibility floor and on-accent
@@ -356,26 +613,22 @@ function ClientWizard({
   // the nav reflects the enabled products, so toggling a tile adds or removes a
   // nav item in real time.
   const hubPreview = (
-    <div className="cw-pv cw-pv-lg" style={previewVars} aria-hidden="true">
+    <div className="cw-pv cw-pv-lg" style={previewVars}>
       <div className="cw-pv-side">
-        <div className="cw-pv-brand">
+        <div className="cw-pv-brand" aria-hidden="true">
           <span className="cw-pv-mark">{initialsOf(name || "B")}</span>
           <span className="cw-pv-brandname">{name || "Brand"}</span>
         </div>
-        <PreviewNav catalogue={catalogue} enabled={features} labels={labels} />
+        <PreviewNav
+          catalogue={catalogue}
+          enabled={features}
+          labels={labels}
+          active={activePage}
+          onSelect={setPreviewPage}
+        />
       </div>
-      <div className="cw-pv-main">
-        <div className="cw-pv-row">
-          <span className="cw-pv-h">December campaign</span>
-          <span className="cw-pv-badge">Live</span>
-        </div>
-        <div className="cw-pv-meter">
-          <span style={{ width: "68%" }} />
-        </div>
-        <div className="cw-pv-actions">
-          <span className="cw-pv-btn">Approve</span>
-          <span className="cw-pv-link">View report</span>
-        </div>
+      <div className="cw-pv-main" aria-hidden="true">
+        <PreviewContent page={activePage} label={activeLabel} />
       </div>
     </div>
   );
@@ -580,9 +833,15 @@ function ClientWizard({
               <p className="cw-lede">Set the Campfire lead, then {existing ? "save the changes" : "create the hub"}.</p>
             </div>
             <div className="cw-reviewgrid">
-              <div className="cw-review-brand">
-                <div className="cw-review-brandhead">
-                  <span className="cw-lockup-mark cw-review-mark" aria-hidden="true">
+              <div className="cw-review-brand cw-review-previewcard">
+                {hubPreview}
+                <p className="cw-review-hint">
+                  This is {name || "the brand"}&rsquo;s hub. Click the sidebar to preview each page.
+                </p>
+              </div>
+              <div className="cw-review-side">
+                <div className="cw-review-summary">
+                  <span className="cw-review-chipmark" aria-hidden="true">
                     {initialsOf(name || "·")}
                   </span>
                   <div className="cw-review-id">
@@ -593,15 +852,6 @@ function ClientWizard({
                   </div>
                   <span className="cw-swatch" style={{ background: previewAccent }} aria-hidden="true" />
                 </div>
-                <div className="hub-preview-chips">
-                  {seen.map((labelText) => (
-                    <span key={labelText} className="hub-chip cw-minichip">
-                      {labelText}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="cw-review-side">
                 <Field label="Account manager" optional hint="The Campfire lead for this client.">
                   <Select value={managerId} onChange={(e) => setManagerId(e.target.value)}>
                     <option value="">{existing ? "Unassigned" : "Assign later"}</option>
@@ -612,6 +862,11 @@ function ClientWizard({
                     ))}
                   </Select>
                 </Field>
+                <p className="cw-review-note">
+                  {existing
+                    ? "Saving updates their hub straight away."
+                    : "Creating sets up their hub. No invite email goes out yet."}
+                </p>
               </div>
             </div>
           </section>
